@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Hero Section</title>
+  <meta name="description" content="Advanced, professional hero section demo using Tailwind CSS and vanilla JavaScript." />
+
+  <!-- Tailwind CSS via CDN (Browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    /* Custom keyframes for subtle motion */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.04); }
+    }
+    @keyframes fade-up {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float-slow {
+      animation: float-slow 14s ease-in-out infinite;
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 10s ease-in-out infinite;
+    }
+    .animate-fade-up {
+      animation: fade-up 700ms ease-out forwards;
+    }
+
+    /* Glassmorphism utilities */
+    .glass-panel {
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 55%),
+                  linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .hero-gradient {
+      background: radial-gradient(circle at top left, rgba(96, 165, 250, 0.35), transparent 60%),
+                  radial-gradient(circle at top right, rgba(236, 72, 153, 0.25), transparent 55%),
+                  radial-gradient(circle at bottom, rgba(45, 212, 191, 0.2), transparent 55%),
+                  linear-gradient(145deg, #020617, #020617 45%, #020617);
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      mix-blend-mode: soft-light;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="n" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.8"/></svg>');
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 bg-slate-950 antialiased">
+  <div class="noise-overlay"></div>
+
+  <div class="relative min-h-screen hero-gradient overflow-hidden">
+    <!-- Decorative background orbs -->
+    <div class="pointer-events-none absolute -left-40 top-10 h-72 w-72 rounded-full bg-sky-500/25 blur-3xl animate-float-slow"></div>
+    <div class="pointer-events-none absolute -right-32 top-40 h-80 w-80 rounded-full bg-pink-500/20 blur-3xl animate-pulse-soft"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-[-8rem] mx-auto h-80 w-[32rem] rounded-[999px] bg-emerald-500/20 blur-3xl animate-float-slow" style="animation-delay:-4s"></div>
+
+    <!-- Navigation -->
+    <header id="site-nav" class="sticky top-0 z-30 border-b border-slate-800/60 bg-slate-950/40 backdrop-blur-xl transition-colors duration-300">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-500 shadow-lg shadow-sky-500/40">
+            <span class="text-xl font-semibold leading-none tracking-tight">A</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-300">Aperture</span>
+            <span class="text-xs text-slate-400/90">Experience Precision</span>
+          </div>
+        </div>
+
+        <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300/90 md:flex">
+          <a href="#hero" class="hover:text-slate-50 transition-colors">Overview</a>
+          <a href="#highlight" class="hover:text-slate-50 transition-colors">Platform</a>
+          <a href="#metrics" class="hover:text-slate-50 transition-colors">Impact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button class="hidden rounded-full border border-slate-700/80 px-4 py-1.5 text-xs font-medium text-slate-200 shadow-sm shadow-slate-900/70 transition hover:border-slate-500/90 hover:bg-slate-900/60 md:inline-flex">
+            Book a demo
+          </button>
+          <button id="cta-secondary" class="inline-flex items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/10 px-4 py-1.5 text-xs font-semibold text-sky-200 shadow-sm shadow-sky-900/60 transition hover:border-sky-300 hover:bg-sky-500/20">
+            Get started
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero main content -->
+    <main id="hero" class="relative z-10">
+      <div class="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:flex-row lg:items-center lg:gap-16 lg:px-8 lg:pt-20">
+        <!-- Left column -->
+        <section class="relative flex-1 space-y-8">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-slate-900/40 px-2.5 py-1 text-[11px] font-medium text-sky-100/90 shadow-md shadow-sky-900/70 backdrop-blur">
+            <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] text-emerald-200">●</span>
+            <span class="uppercase tracking-[0.18em]">Live insight engine</span>
+            <span class="h-1 w-1 rounded-full bg-sky-400/80"></span>
+            <span class="text-slate-300/90">Version 3.2 · Zero-config</span>
+          </div>
+
+          <div class="space-y-6">
+            <h1 class="max-w-xl text-balance text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl sm:leading-tight lg:text-6xl">
+              Operational clarity
+              <span class="block text-transparent bg-gradient-to-r from-sky-400 via-emerald-300 to-indigo-400 bg-clip-text">
+                at enterprise scale
+              </span>
+            </h1>
+
+            <p class="max-w-xl text-pretty text-sm leading-relaxed text-slate-300/90 sm:text-base">
+              Aperture unifies your fragmented data streams into a single adaptive surface.
+              See performance, risk, and opportunity evolve in real timebefore your teams need to ask.
+            </p>
+
+            <!-- Typewriter strip -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+              <div class="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-300 shadow-inner shadow-black/40">
+                <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                <span class="font-medium text-slate-200" id="typewriter-label">Today, teams ship</span>
+                <span id="typewriter" class="font-semibold text-sky-300"></span>
+                <span class="w-0.5 animate-pulse rounded bg-sky-300" id="typewriter-cursor"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 sm:gap-6">
+            <button id="cta-primary" class="group inline-flex items-center gap-2 rounded-full bg-sky-500 px-5 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-sky-500/40 transition hover:-translate-y-0.5 hover:bg-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:text-sm">
+              Launch interactive demo
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-950/10 text-[11px] transition group-hover:bg-slate-950/20">
+                ▶
+              </span>
+            </button>
+
+            <button id="cta-secondary-outline" class="inline-flex items-center gap-2 rounded-full border border-slate-600/80 bg-slate-950/40 px-4 py-2 text-xs font-medium text-slate-100 shadow-sm shadow-slate-900/80 transition hover:border-slate-400/80 hover:bg-slate-900/70 sm:text-sm">
+              Explore live metrics
+              <span class="text-slate-400">↗</span>
+            </button>
+
+            <div class="flex items-center gap-3 text-[11px] text-slate-400 sm:text-xs">
+              <div class="flex -space-x-2 [&>img]:inline-block [&>img]:h-7 [&>img]:w-7 [&>img]:rounded-full [&>img]:border [&>img]:border-slate-900/80">
+                <img src="https://avatars.dicebear.com/api/identicon/ops1.svg" alt="Customer avatar 1" />
+                <img src="https://avatars.dicebear.com/api/identicon/ops2.svg" alt="Customer avatar 2" />
+                <img src="https://avatars.dicebear.com/api/identicon/ops3.svg" alt="Customer avatar 3" />
+              </div>
+              <div class="leading-tight">
+                <p class="font-medium text-slate-200">600+ teams live this quarter</p>
+                <p>Onboarded in under 10 days on average.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics strip -->
+          <section id="metrics" class="mt-8 grid grid-cols-3 gap-4 max-w-md text-xs sm:text-sm">
+            <div class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 shadow-inner shadow-emerald-900/40">
+              <p class="text-[10px] font-medium uppercase tracking-[0.16em] text-emerald-200/90">Incident MTTR</p>
+              <p class="mt-1 text-lg font-semibold text-emerald-100 sm:text-xl">-42%</p>
+              <p class="mt-0.5 text-[11px] text-emerald-100/80">after 90 days</p>
+            </div>
+            <div class="rounded-2xl border border-sky-500/40 bg-sky-500/10 px-4 py-3 shadow-inner shadow-sky-900/40">
+              <p class="text-[10px] font-medium uppercase tracking-[0.16em] text-sky-100/90">Signal coverage</p>
+              <p class="mt-1 text-lg font-semibold text-sky-100 sm:text-xl">97.3%</p>
+              <p class="mt-0.5 text-[11px] text-sky-100/80">cross-domain</p>
+            </div>
+            <div class="rounded-2xl border border-indigo-500/40 bg-indigo-500/10 px-4 py-3 shadow-inner shadow-indigo-900/40">
+              <p class="text-[10px] font-medium uppercase tracking-[0.16em] text-indigo-100/90">Time to value</p>
+              <p class="mt-1 text-lg font-semibold text-indigo-100 sm:text-xl">14 days</p>
+              <p class="mt-0.5 text-[11px] text-indigo-100/80">median rollout</p>
+            </div>
+          </section>
+        </section>
+
+        <!-- Right column: 3D-ish preview panel -->
+        <aside id="highlight" class="relative flex-1 lg:max-w-md">
+          <div class="absolute -left-10 -top-6 h-32 w-32 rounded-full bg-gradient-to-br from-sky-300/40 via-blue-500/30 to-indigo-500/40 blur-3xl"></div>
+
+          <div class="glass-panel relative mx-auto max-w-md rounded-3xl p-5 shadow-2xl shadow-slate-950/80 ring-1 ring-slate-900/80">
+            <div class="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-3">
+              <div class="flex items-center gap-2 text-xs text-slate-300">
+                <div class="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900/80 text-[11px] text-sky-300">RT</div>
+                <span class="font-medium">Realtime command surface</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+                <span class="inline-flex h-1.5 w-6 rounded-full bg-emerald-400/90"></span>
+                <span>Latency &lt; 200ms</span>
+              </div>
+            </div>
+
+            <!-- Timeline preview -->
+            <div class="mt-4 space-y-4 text-xs">
+              <div class="flex items-center justify-between gap-2 rounded-2xl bg-slate-900/80 px-3 py-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-[11px] text-emerald-200">AI</span>
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">Predictive guardrail</p>
+                    <p class="text-[11px] text-slate-300">Traffic will breach SLO in ~43 minutes.</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-200">
+                  Auto-routed
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-2xl border border-slate-700/90 bg-slate-900/80 px-3 py-2">
+                  <p class="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400">North America</p>
+                  <p class="mt-1 text-sm font-semibold text-sky-200">+18.4%</p>
+                  <p class="mt-0.5 text-[11px] text-emerald-300">stable</p>
+                </div>
+                <div class="rounded-2xl border border-slate-700/90 bg-slate-900/80 px-3 py-2">
+                  <p class="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400">EMEA</p>
+                  <p class="mt-1 text-sm font-semibold text-amber-200">+32.1%</p>
+                  <p class="mt-0.5 text-[11px] text-amber-300">watch</p>
+                </div>
+                <div class="rounded-2xl border border-slate-700/90 bg-slate-900/80 px-3 py-2">
+                  <p class="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400">APAC</p>
+                  <p class="mt-1 text-sm font-semibold text-emerald-200">-6.3%</p>
+                  <p class="mt-0.5 text-[11px] text-emerald-300">cooling</p>
+                </div>
+              </div>
+
+              <!-- Sparkline-like rows -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-3 rounded-2xl border border-slate-800/80 bg-slate-950/60 px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex h-1 w-1 rounded-full bg-emerald-400"></span>
+                    <span class="text-[11px] text-slate-200">Service health index</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="flex h-1.5 w-16 overflow-hidden rounded-full bg-slate-800">
+                      <span class="w-3/4 bg-emerald-400"></span>
+                      <span class="w-1/4 bg-amber-400"></span>
+                    </div>
+                    <span class="text-[11px] font-medium text-emerald-200">92.7</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 rounded-2xl border border-slate-800/80 bg-slate-950/60 px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex h-1 w-1 rounded-full bg-sky-400"></span>
+                    <span class="text-[11px] text-slate-200">Automation coverage</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="flex h-1.5 w-16 overflow-hidden rounded-full bg-slate-800">
+                      <span class="w-2/3 bg-sky-400"></span>
+                      <span class="w-1/3 bg-slate-700"></span>
+                    </div>
+                    <span class="text-[11px] font-medium text-sky-200">68%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom strip -->
+              <div class="mt-2 flex items-center justify-between gap-2 rounded-2xl border border-slate-700/80 bg-gradient-to-r from-slate-950/80 via-slate-900/80 to-slate-950/80 px-3 py-2">
+                <div class="flex items-center gap-2 text-[11px] text-slate-200">
+                  <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/20 text-[9px] text-sky-300">∞</span>
+                  <span class="font-medium">Scenario sandbox</span>
+                </div>
+                <button class="rounded-full bg-sky-500/10 px-2.5 py-1 text-[10px] font-medium text-sky-200 ring-1 ring-sky-500/40 transition hover:bg-sky-500/20">
+                  Simulate spike
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Simple modal to respond to CTAs -->
+  <div id="demo-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/70 px-4 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-3xl border border-slate-700 bg-slate-950/95 p-6 shadow-2xl shadow-slate-950/80">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Live preview</p>
+          <h2 class="mt-2 text-lg font-semibold text-slate-50">This is a static hero demo</h2>
+        </div>
+        <button id="modal-close" class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-700/80 text-slate-400 transition hover:border-slate-500 hover:text-slate-100">✕</button>
+      </div>
+      <p class="mt-4 text-sm text-slate-300">
+        The primary call-to-action is wired to this lightweight modal. In a production environment, this is where you would
+        route users into onboarding, an interactive product tour, or a workspace selector.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          99.9% uptime simulation
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="modal-secondary" class="rounded-full border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-[11px] font-medium text-slate-100 transition hover:border-slate-500/80 hover:bg-slate-900">
+            View documentation
+          </button>
+          <button id="modal-primary" class="rounded-full bg-sky-500 px-4 py-1.5 text-[11px] font-semibold text-slate-950 shadow-lg shadow-sky-500/40 transition hover:bg-sky-400">
+            Continue to hero
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Typewriter effect for key outcomes
+    (function () {
+      const phrases = [
+        'release cycles 4× faster.',
+        'with 63% fewer incidents.',
+        'without adding headcount.',
+        'using your existing stack.',
+      ];
+      const labelEl = document.getElementById('typewriter-label');
+      const textEl = document.getElementById('typewriter');
+      const cursorEl = document.getElementById('typewriter-cursor');
+
+      if (!textEl || !cursorEl || !labelEl) return;
+
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let loopTimeout;
+
+      function type() {
+        const current = phrases[phraseIndex];
+        const visible = isDeleting
+          ? current.substring(0, charIndex - 1)
+          : current.substring(0, charIndex + 1);
+
+        textEl.textContent = visible;
+
+        if (!isDeleting && charIndex === current.length) {
+          // Pause at full text
+          isDeleting = true;
+          loopTimeout = setTimeout(type, 1600);
+        } else if (isDeleting && charIndex === 0) {
+          // Move to next phrase
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          loopTimeout = setTimeout(type, 300);
+        } else {
+          charIndex = isDeleting ? charIndex - 1 : charIndex + 1;
+          const baseDelay = isDeleting ? 26 : 40;
+          const jitter = Math.random() * 70;
+          loopTimeout = setTimeout(type, baseDelay + jitter);
+        }
+      }
+
+      // Start after initial delay
+      setTimeout(type, 700);
+
+      // Cleanup if needed when navigating away (best-effort in SPA context)
+      window.addEventListener('beforeunload', () => clearTimeout(loopTimeout));
+    })();
+
+    // Sticky nav background refinement on scroll
+    (function () {
+      const nav = document.getElementById('site-nav');
+      if (!nav) return;
+
+      function onScroll() {
+        const offset = window.scrollY || window.pageYOffset;
+        if (offset > 24) {
+          nav.classList.add('bg-slate-950/85', 'border-slate-800');
+        } else {
+          nav.classList.remove('bg-slate-950/85', 'border-slate-800');
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // CTA behaviors: smooth scroll + modal
+    (function () {
+      const ctaPrimary = document.getElementById('cta-primary');
+      const ctaSecondary = document.getElementById('cta-secondary');
+      const ctaSecondaryOutline = document.getElementById('cta-secondary-outline');
+      const metricsSection = document.getElementById('metrics');
+      const modal = document.getElementById('demo-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalPrimary = document.getElementById('modal-primary');
+      const modalSecondary = document.getElementById('modal-secondary');
+
+      function openModal() {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      if (ctaPrimary) {
+        ctaPrimary.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal();
+        });
+      }
+
+      if (ctaSecondary) {
+        ctaSecondary.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal();
+        });
+      }
+
+      if (ctaSecondaryOutline && metricsSection) {
+        ctaSecondaryOutline.addEventListener('click', (e) => {
+          e.preventDefault();
+          metricsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalPrimary) modalPrimary.addEventListener('click', closeModal);
+      if (modalSecondary && metricsSection) {
+        modalSecondary.addEventListener('click', () => {
+          closeModal();
+          setTimeout(() => {
+            metricsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 150);
+        });
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) {
+            closeModal();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

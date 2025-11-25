@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLITE Fashion - Premium Clothing Store</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #E8C967;
+            --dark: #0a0a0a;
+        }
+        
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Hero Slides */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .hero-slide .slide-image {
+            transform: scale(1.1);
+            transition: transform 8s ease-out;
+        }
+        
+        .hero-slide.active .slide-image {
+            transform: scale(1);
+        }
+        
+        /* Content animations */
+        .hero-content {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .hero-slide.active .hero-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-slide.active .hero-content.delay-1 { transition-delay: 0.2s; }
+        .hero-slide.active .hero-content.delay-2 { transition-delay: 0.4s; }
+        .hero-slide.active .hero-content.delay-3 { transition-delay: 0.6s; }
+        .hero-slide.active .hero-content.delay-4 { transition-delay: 0.8s; }
+        
+        /* Button effects */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background-size: 200% 100%;
+            background-position: 100% 0;
+        }
+        
+        .btn-luxury:hover {
+            background-position: 0 0;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .btn-luxury:hover::after {
+            left: 100%;
+        }
+        
+        .btn-outline {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: white;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+        
+        .btn-outline:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .btn-outline:hover {
+            color: #0a0a0a;
+        }
+        
+        /* Progress bar */
+        .progress-bar {
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: progress 6s linear forwards;
+        }
+        
+        @keyframes progress {
+            to { transform: scaleX(1); }
+        }
+        
+        .hero-slide.active .progress-bar {
+            animation: progress 6s linear forwards;
+        }
+        
+        /* Floating elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+        
+        .float { animation: float 4s ease-in-out infinite; }
+        .float-delay-1 { animation-delay: 0.5s; }
+        .float-delay-2 { animation-delay: 1s; }
+        
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        
+        /* Text reveal */
+        .text-reveal {
+            background: linear-gradient(90deg, var(--gold) 50%, transparent 50%);
+            background-size: 200% 100%;
+            background-position: 100% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+            transition: background-position 0.8s ease;
+        }
+        
+        .text-reveal:hover {
+            background-position: 0 0;
+        }
+        
+        /* Indicator styling */
+        .slide-indicator {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide-indicator.active {
+            width: 3rem;
+            background: var(--gold);
+        }
+        
+        /* Parallax effect */
+        .parallax-layer {
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradient-shift 3s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        
+        /* Decorative line */
+        .line-decoration {
+            width: 0;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hero-slide.active .line-decoration {
+            width: 80px;
+        }
+        
+        /* Video overlay pattern */
+        .pattern-overlay {
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        
+        /* Magnetic button effect */
+        .magnetic-btn {
+            transition: transform 0.3s ease;
+        }
+        
+        /* Split text animation */
+        @keyframes split-reveal {
+            from { 
+                clip-path: inset(0 100% 0 0);
+                opacity: 0;
+            }
+            to { 
+                clip-path: inset(0 0 0 0);
+                opacity: 1;
+            }
+        }
+        
+        .split-text {
+            animation: split-reveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Navigation hover effect */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Scroll indicator animation */
+        @keyframes scroll-bounce {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(8px); opacity: 0.5; }
+        }
+        
+        .scroll-indicator {
+            animation: scroll-bounce 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-montserrat bg-[#0a0a0a] overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="navbar">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-transparent pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-12 py-5">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="group flex items-center gap-2">
+                    <div class="w-10 h-10 border border-[#D4AF37] flex items-center justify-center group-hover:bg-[#D4AF37] transition-all duration-300">
+                        <span class="font-cormorant text-xl font-bold text-[#D4AF37] group-hover:text-black transition-colors">É</span>
+                    </div>
+                    <span class="font-cormorant text-2xl font-semibold text-white tracking-wider">ÉLITE</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="hidden lg:flex items-center gap-10">
+                    <a href="#" class="nav-link text-white/80 hover:text-white text-xs tracking-[0.2em] uppercase font-medium transition-colors">Collections</a>
+                    <a href="#" class="nav-link text-white/80 hover:text-white text-xs tracking-[0.2em] uppercase font-medium transition-colors">New Arrivals</a>
+                    <a href="#" class="nav-link text-white/80 hover:text-white text-xs tracking-[0.2em] uppercase font-medium transition-colors">Lookbook</a>
+                    <a href="#" class="nav-link text-white/80 hover:text-white text-xs tracking-[0.2em] uppercase font-medium transition-colors">About</a>
+                    <a href="#" class="nav-link text-white/80 hover:text-white text-xs tracking-[0.2em] uppercase font-medium transition-colors">Contact</a>
+                </div>
+                
+                <!-- Right Actions -->
+                <div class="flex items-center gap-5">
+                    <button class="text-white/80 hover:text-white transition-colors p-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                    <button class="text-white/80 hover:text-white transition-colors p-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </button>
+                    <button class="text-white/80 hover:text-white transition-colors p-2 relative">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-[#D4AF37] text-black text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+                    </button>
+                    <button class="lg:hidden text-white p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen overflow-hidden" id="heroSection">
+        <div id="heroContainer" class="relative w-full h-full">
+            
+            <!-- Slide 1 - Cinematic Image Hero -->
+            <div class="hero-slide active" data-slide="0">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&q=80" 
+                         alt="Luxury Fashion" 
+                         class="slide-image w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30"></div>
+                    <div class="absolute inset-0 pattern-overlay"></div>
+                </div>
+                
+                <div class="relative z-10 h-full flex items-center">
+                    <div class="max-w-7xl mx-auto px-6 lg:px-12 w-full">
+                        <div class="max-w-3xl">
+                            <!-- Tag line -->
+                            <div class="hero-content delay-1 flex items-center gap-4 mb-6">
+                                <div class="line-decoration h-px bg-[#D4AF37]"></div>
+                                <span class="text-[#D4AF37] text-xs tracking-[0.4em] uppercase font-medium">Autumn/Winter 2024</span>
+                            </div>
+                            
+                            <!-- Main headline -->
+                            <h1 class="hero-content delay-2 font-cormorant text-5xl md:text-7xl lg:text-8xl text-white font-semibold leading-[0.95] mb-6">
+                                Where Elegance<br>
+                                <span class="gradient-text">Meets Artistry</span>
+                            </h1>
+                            
+                            <!-- Description -->
+                            <p class="hero-content delay-3 text-white/60 text-base md:text-lg mb-10 max-w-xl leading-relaxed font-light">
+                                Discover our curated collection of timeless pieces, meticulously crafted for the discerning individual who appreciates the finer things in life.
+                            </p>
+                            
+                            <!-- CTA Buttons -->
+                            <div class="hero-content delay-4 flex flex-wrap gap-5">
+                                <button class="btn-luxury magnetic-btn bg-gradient-to-r from-[#D4AF37] via-[#E8C967] to-[#D4AF37] text-black px-10 py-4 font-semibold tracking-[0.15em] uppercase text-xs">
+                                    Explore Collection
+                                </button>
+                                <button class="btn-outline magnetic-btn relative z-10 text-white px-10 py-4 font-medium tracking-[0.15em] uppercase text-xs border border-white/30 hover:border-white">
+                                    View Lookbook
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating Elements -->
+                <div class="absolute right-12 top-1/3 hidden xl:block">
+                    <div class="hero-content delay-4 float">
+                        <div class="w-24 h-24 rounded-full border border-[#D4AF37]/30 flex items-center justify-center backdrop-blur-sm bg-white/5 pulse-glow">
+                            <span class="font-cormorant text-3xl font-bold text-white">NEW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 - Bold Text Hero -->
+            <div class="hero-slide" data-slide="1">
+                <div class="absolute inset-0">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#1a1a1a] to-[#0a0a0a]"></div>
+                    <!-- Animated background shapes -->
+                    <div class="absolute top-20 left-20 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-20 right-20 w-80 h-80 bg-[#D4AF37]/5 rounded-full blur-3xl"></div>
+                    <div class="absolute inset-0 pattern-overlay"></div>
+                </div>
+                
+                <div class="relative z-10 h-full flex items-center justify-center text-center">
+                    <div class="max-w-6xl mx-auto px-6">
+                        <!-- Exclusive tag -->
+                        <div class="hero-content delay-1 inline-flex items-center gap-3 px-6 py-2 border border-[#D4AF37]/30 rounded-full mb-8">
+                            <span class="w-2 h-2 bg-[#D4AF37] rounded-full animate-pulse"></span>
+                            <span class="text-[#D4AF37] text-xs tracking-[0.3em] uppercase font-medium">Exclusive Online Offer</span>
+                        </div>
+                        
+                        <!-- Big headline -->
+                        <h1 class="hero-content delay-2 font-cormorant text-6xl md:text-8xl lg:text-9xl text-white font-bold leading-none mb-2">
+                            <span class="gradient-text">50%</span> OFF
+                        </h1>
+                        
+                        <h2 class="hero-content delay-2 font-cormorant text-3xl md:text-5xl lg:text-6xl text-white/90 font-light mb-6 tracking-wide">
+                            THE ENTIRE COLLECTION
+                        </h2>
+                        
+                        <!-- Countdown or urgency -->
+                        <div class="hero-content delay-3 flex justify-center gap-8 mb-10">
+                            <div class="text-center">
+                                <span class="block font-cormorant text-4xl md:text-5xl font-bold text-white" id="days">03</span>
+                                <span class="text-white/40 text-xs tracking-[0.2em] uppercase">Days</span>
+                            </div>
+                            <div class="text-[#D4AF37] text-4xl font-light">:</div>
+                            <div class="text-center">
+                                <span class="block font-cormorant text-4xl md:text-5xl font-bold text-white" id="hours">18</span>
+                                <span class="text-white/40 text-xs tracking-[0.2em] uppercase">Hours</span>
+                            </div>
+                            <div class="text-[#D4AF37] text-4xl font-light">:</div>
+                            <div class="text-center">
+                                <span class="block font-cormorant text-4xl md:text-5xl font-bold text-white" id="minutes">45</span>
+                                <span class="text-white/40 text-xs tracking-[0.2em] uppercase">Mins</span>
+                            </div>
+                            <div class="text-[#D4AF37] text-4xl font-light">:</div>
+                            <div class="text-center">
+                                <span class="block font-cormorant text-4xl md:text-5xl font-bold text-white" id="seconds">22</span>
+                                <span class="text-white/40 text-xs tracking-[0.2em] uppercase">Secs</span>
+                            </div>
+                        </div>
+                        
+                        <p class="hero-content delay-3 text-white/50 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+                            Limited time only. Elevate your wardrobe with premium pieces at extraordinary prices.
+                        </p>
+                        
+                        <!-- CTA -->
+                        <div class="hero-content delay-4 flex flex-wrap justify-center gap-5">
+                            <button class="btn-luxury magnetic-btn bg-gradient-to-r from-[#D4AF37] via-[#E8C967] to-[#D4AF37] text-black px-12 py-5 font-bold tracking-[0.2em] uppercase text-sm rounded-full">
+                                Shop The Sale
+                            </button>
+                            <button class="btn-outline magnetic-btn relative z-10 text-white px-12 py-5 font-medium tracking-[0.2em] uppercase text-sm border-2 border-white/20 hover:border-[#D4AF37] rounded-full">
+                                See All Deals
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 - Visual/Appearance Hero -->
+            <div class="hero-slide" data-slide="2">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1920&q=80" 
+                         alt="Fashion Editorial" 
+                         class="slide-image w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20"></div>
+                    <div class="absolute inset-0 pattern-overlay"></div>
+                </div>
+                
+                <div class="relative z-10 h-full flex items-end pb-20 md:pb-28">
+                    <div class="max-w-7xl mx-auto px-6 lg:px-12 w-full">
+                        <div class="grid lg:grid-cols-2 gap-12 items-end">
+                            <!-- Content -->
+                            <div>
+                                <div class="hero-content delay-1 flex items-center gap-4 mb-4">
+                                    <div class="line-decoration h-px bg-[#D4AF37]"></div>
+                                    <span class="text-[#D4AF37] text-xs tracking-[0.4em] uppercase font-medium">Featured Collection</span>
+                                </div>
+                                
+                                <h1 class="hero-content delay-2 font-cormorant text-4xl md:text-6xl lg:text-7xl text-white font-semibold leading-[1] mb-5">
+                                    The New<br>
+                                    <span class="italic font-light">Definition of</span><br>
+                                    <span class="gradient-text">Luxury</span>
+                                </h1>
+                                
+                                <p class="hero-content delay-3 text-white/60 text-base md:text-lg mb-8 max-w-md leading-relaxed font-light">
+                                    Redefining contemporary fashion with sustainable elegance. Each piece tells a story of craftsmanship and innovation.
+                                </p>
+                                
+                                <div class="hero-content delay-4 flex flex-wrap gap-5">
+                                    <button class="btn-luxury magnetic-btn bg-white text-black px-10 py-4 font-semibold tracking-[0.15em] uppercase text-xs hover:bg-[#D4AF37]">
+                                        Discover Now
+                                    </button>
+                                    <button class="magnetic-btn text-white px-6 py-4 font-medium tracking-[0.15em] uppercase text-xs flex items-center gap-3 group">
+                                        <span class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-white/10 group-hover:border-[#D4AF37] transition-all">
+                                            <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                                            </svg>
+                                        </span>
+                                        Watch Film
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Stats -->
+                            <div class="hero-content delay-4 hidden lg:flex justify-end items-end gap-8">
+                                <div class="text-center float">
+                                    <div class="w-28 h-28 rounded-full bg-white/5 backdrop-blur-md flex flex-col items-center justify-center border border-white/10 mb-3 hover:border-[#D4AF37]/50 transition-colors">
+                                        <span class="font-cormorant text-3xl font-bold text-white">150+</span>
+                                        <span class="text-[#D4AF37] text-[10px] tracking-wider uppercase">Exclusive</span>
+                                    </div>
+                                    <p class="text-white/50 text-xs uppercase tracking-wider">Designer Brands</p>
+                                </div>
+                                <div class="text-center float float-delay-1">
+                                    <div class="w-28 h-28 rounded-full bg-white/5 backdrop-blur-md flex flex-col items-center justify-center border border-white/10 mb-3 hover:border-[#D4AF37]/50 transition-colors">
+                                        <span class="font-cormorant text-3xl font-bold text-white">5K+</span>
+                                        <span class="text-[#D4AF37] text-[10px] tracking-wider uppercase">Curated</span>
+                                    </div>
+                                    <p class="text-white/50 text-xs uppercase tracking-wider">Products</p>
+                                </div>
+                                <div class="text-center float float-delay-2">
+                                    <div class="w-28 h-28 rounded-full bg-white/5 backdrop-blur-md flex flex-col items-center justify-center border border-white/10 mb-3 hover:border-[#D4AF37]/50 transition-colors">
+                                        <span class="font-cormorant text-3xl font-bold text-white">50K</span>
+                                        <span class="text-[#D4AF37] text-[10px] tracking-wider uppercase">Happy</span>
+                                    </div>
+                                    <p class="text-white/50 text-xs uppercase tracking-wider">Customers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="absolute top-0 left-0 right-0 z-30 h-1 bg-white/10">
+            <div class="progress-bar h-full bg-gradient-to-r from-[#D4AF37] to-[#E8C967]" id="progressBar"></div>
+        </div>
+
+        <!-- Slide Indicators -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex items-center gap-4">
+            <span class="text-white/40 text-xs font-medium tracking-wider mr-4">01</span>
+            <button class="slide-indicator active w-12 h-1 bg-[#D4AF37] rounded-full" data-index="0"></button>
+            <button class="slide-indicator w-4 h-1 bg-white/30 hover:bg-white/50 rounded-full" data-index="1"></button>
+            <button class="slide-indicator w-4 h-1 bg-white/30 hover:bg-white/50 rounded-full" data-index="2"></button>
+            <span class="text-white/40 text-xs font-medium tracking-wider ml-4">03</span>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button id="prevSlide" class="absolute left-6 md:left-10 top-1/2 transform -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-white hover:bg-white/10 hover:border-[#D4AF37]/50 transition-all group">
+            <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <button id="nextSlide" class="absolute right-6 md:right-10 top-1/2 transform -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-white hover:bg-white/10 hover:border-[#D4AF37]/50 transition-all group">
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+            </svg>
+        </button>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 right-10 z-20 hidden lg:flex flex-col items-center gap-3">
+            <div class="scroll-indicator flex flex-col items-center">
+                <span class="text-white/40 text-[10px] tracking-[0.3em] uppercase mb-2 rotate-90 origin-center translate-y-6">Scroll</span>
+                <svg class="w-5 h-5 text-white/40 mt-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Side Social Links -->
+        <div class="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 hidden xl:flex flex-col gap-6">
+            <a href="#" class="text-white/40 hover:text-[#D4AF37] transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-white/40 hover:text-[#D4AF37] transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="text-white/40 hover:text-[#D4AF37] transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            </a>
+            <div class="w-px h-12 bg-white/20 mx-auto"></div>
+        </div>
+    </section>
+
+    <script>
+        // Hero Slider
+        const slides = document.querySelectorAll('.hero-slide');
+        const indicators = document.querySelectorAll('.slide-indicator');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const progressBar = document.getElementById('progressBar');
+        let currentSlide = 0;
+        let autoSlideInterval;
+        const slideInterval = 6000;
+
+        function updateSlideNumber() {
+            const numberDisplay = document.querySelector('.absolute.bottom-8.left-1\\/2 span:first-child');
+            if (numberDisplay) {
+                numberDisplay.textContent = String(currentSlide + 1).padStart(2, '0');
+            }
+        }
+
+        function goToSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(ind => {
+                ind.classList.remove('active');
+                ind.classList.remove('w-12', 'bg-[#D4AF37]');
+                ind.classList.add('w-4', 'bg-white/30');
+            });
+
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            indicators[index].classList.remove('w-4', 'bg-white/30');
+            indicators[index].classList.add('w-12', 'bg-[#D4AF37]');
+
+            currentSlide = index;
+            updateSlideNumber();
+            resetProgress();
+        }
+
+        function nextSlideFunc() {
+            const next = (currentSlide + 1) % slides.length;
+            goToSlide(next);
+        }
+
+        function prevSlideFunc() {
+            const prev = (currentSlide - 1 + slides.length) % slides.length;
+            goToSlide(prev);
+        }
+
+        function resetProgress() {
+            progressBar.style.animation = 'none';
+            progressBar.offsetHeight; // Trigger reflow
+            progressBar.style.animation = 'progress 6s linear forwards';
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlideFunc, slideInterval);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', () => {
+            nextSlideFunc();
+            resetAutoSlide();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlideFunc();
+            resetAutoSlide();
+        });
+
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                goToSlide(index);
+                resetAutoSlide();
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlideFunc();
+                resetAutoSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlideFunc();
+                resetAutoSlide();
+            }
+        });
+
+        // Touch support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlideFunc();
+                } else {
+                    prevSlideFunc();
+                }
+                resetAutoSlide();
+            }
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-black/90', 'backdrop-blur-xl', 'py-3');
+                navbar.classList.remove('py-5');
+            } else {
+                navbar.classList.remove('bg-black/90', 'backdrop-blur-xl', 'py-3');
+                navbar.classList.add('py-5');
+            }
+        });
+
+        // Pause on hover
+        const heroContainer = document.getElementById('heroContainer');
+        heroContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+            progressBar.style.animationPlayState = 'paused';
+        });
+
+        heroContainer.addEventListener('mouseleave', () => {
+            startAutoSlide();
+            progressBar.style.animationPlayState = 'running';
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const end = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000 + 18 * 60 * 60 * 1000 + 45 * 60 * 1000 + 22 * 1000);
+            const diff = end - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Simulated countdown (decrements for demo)
+        let secs = 22;
+        let mins = 45;
+        let hrs = 18;
+        let dys = 3;
+
+        setInterval(() => {
+            secs--;
+            if (secs < 0) {
+                secs = 59;
+                mins--;
+                if (mins < 0) {
+                    mins = 59;
+                    hrs--;
+                    if (hrs < 0) {
+                        hrs = 23;
+                        dys--;
+                        if (dys < 0) dys = 0;
+                    }
+                }
+            }
+            document.getElementById('seconds').textContent = String(secs).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(mins).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hrs).padStart(2, '0');
+            document.getElementById('days').textContent = String(dys).padStart(2, '0');
+        }, 1000);
+
+        // Start auto slide
+        startAutoSlide();
+        resetProgress();
+    </script>
+</body>
+</html>

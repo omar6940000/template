@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - Premium Fashion Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/seed/fashion1/1920/1080.jpg') center/cover;
+            will-change: transform;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .overlay-dark {
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+        
+        .countdown {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+        
+        .carousel-item {
+            scroll-snap-align: start;
+        }
+        
+        .nav-sticky {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pulse-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 nav-sticky">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <h1 class="text-2xl font-bold text-gradient font-display">LUXE</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">New Arrivals</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">Collections</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">Sale</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">About</a>
+                    <button class="relative">
+                        <i class="fas fa-shopping-bag text-gray-700 text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-gray-700 text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="parallax-bg" id="parallax-bg"></div>
+        <div class="overlay-dark absolute inset-0"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 floating">
+            <div class="bg-white/10 backdrop-blur-md rounded-full p-4 pulse-badge">
+                <span class="text-white font-semibold">NEW</span>
+            </div>
+        </div>
+        
+        <div class="absolute top-40 right-20 floating" style="animation-delay: 1s;">
+            <div class="bg-pink-500/20 backdrop-blur-md rounded-full p-4">
+                <i class="fas fa-percentage text-white text-2xl"></i>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="slide-in-left">
+                    <div class="mb-4">
+                        <span class="bg-pink-500 text-white px-4 py-2 rounded-full text-sm font-semibold inline-block">
+                            🔥 Limited Time Offer - 50% OFF
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 font-display text-shadow">
+                        Redefine Your
+                        <span class="block text-gradient">Style Statement</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+                        Discover our exclusive collection of premium fashion pieces designed to elevate your wardrobe. 
+                        Quality meets sophistication in every stitch.
+                    </p>
+                    
+                    <!-- Countdown Timer -->
+                    <div class="countdown rounded-lg p-4 mb-8 inline-block">
+                        <p class="text-white text-sm mb-2">Flash Sale Ends In:</p>
+                        <div class="flex space-x-4" id="countdown">
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-white" id="hours">00</span>
+                                <p class="text-xs text-gray-300">Hours</p>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-white">:</span>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-white" id="minutes">00</span>
+                                <p class="text-xs text-gray-300">Minutes</p>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-white">:</span>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-white" id="seconds">00</span>
+                                <p class="text-xs text-gray-300">Seconds</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToProducts()" class="btn-shine bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                            Shop Now <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        <button onclick="playVideo()" class="bg-white/20 backdrop-blur-md text-white border-2 border-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-all duration-300">
+                            <i class="fas fa-play mr-2"></i> Watch Collection
+                        </button>
+                    </div>
+                    
+                    <!-- Trust Indicators -->
+                    <div class="flex items-center space-x-8 mt-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-truck text-white mr-2"></i>
+                            <span class="text-white text-sm">Free Shipping</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt text-white mr-2"></i>
+                            <span class="text-white text-sm">Secure Payment</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-undo text-white mr-2"></i>
+                            <span class="text-white text-sm">Easy Returns</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Product Showcase -->
+                <div class="slide-in-right">
+                    <div class="relative">
+                        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8">
+                            <div class="carousel-container flex overflow-x-auto space-x-4 pb-4" id="product-carousel">
+                                <!-- Product 1 -->
+                                <div class="product-card carousel-item flex-shrink-0 bg-white rounded-2xl p-4 cursor-pointer" onclick="addToCart('Elegant Dress', 299)">
+                                    <div class="relative">
+                                        <img src="https://picsum.photos/seed/dress1/300/400.jpg" alt="Product" class="rounded-xl w-full h-64 object-cover">
+                                        <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">-40%</span>
+                                    </div>
+                                    <h3 class="font-semibold mt-3">Elegant Dress</h3>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <div>
+                                            <span class="text-gray-400 line-through text-sm">$299</span>
+                                            <span class="text-xl font-bold text-purple-600 ml-2">$179</span>
+                                        </div>
+                                        <button class="bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition">
+                                            <i class="fas fa-shopping-cart text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product 2 -->
+                                <div class="product-card carousel-item flex-shrink-0 bg-white rounded-2xl p-4 cursor-pointer" onclick="addToCart('Designer Jacket', 450)">
+                                    <div class="relative">
+                                        <img src="https://picsum.photos/seed/jacket1/300/400.jpg" alt="Product" class="rounded-xl w-full h-64 object-cover">
+                                        <span class="absolute top-2 right-2 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">NEW</span>
+                                    </div>
+                                    <h3 class="font-semibold mt-3">Designer Jacket</h3>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xl font-bold text-purple-600">$450</span>
+                                        <button class="bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition">
+                                            <i class="fas fa-shopping-cart text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product 3 -->
+                                <div class="product-card carousel-item flex-shrink-0 bg-white rounded-2xl p-4 cursor-pointer" onclick="addToCart('Luxury Handbag', 380)">
+                                    <div class="relative">
+                                        <img src="https://picsum.photos/seed/bag1/300/400.jpg" alt="Product" class="rounded-xl w-full h-64 object-cover">
+                                        <span class="absolute top-2 right-2 bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-bold">LIMITED</span>
+                                    </div>
+                                    <h3 class="font-semibold mt-3">Luxury Handbag</h3>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xl font-bold text-purple-600">$380</span>
+                                        <button class="bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition">
+                                            <i class="fas fa-shopping-cart text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <div class="text-white text-center">
+                <i class="fas fa-chevron-down text-2xl"></i>
+                <p class="text-sm mt-2">Scroll to explore</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 fade-in-up">
+                <div class="text-center group">
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-full p-6 inline-block mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-gem text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Premium Quality</h3>
+                    <p class="text-gray-600">Finest materials crafted with precision</p>
+                </div>
+                <div class="text-center group">
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-full p-6 inline-block mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-palette text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Trendy Designs</h3>
+                    <p class="text-gray-600">Stay ahead with latest fashion trends</p>
+                </div>
+                <div class="text-center group">
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-full p-6 inline-block mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-award text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Award Winning</h3>
+                    <p class="text-gray-600">Recognized for excellence in fashion</p>
+                </div>
+                <div class="text-center group">
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-full p-6 inline-block mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-heart text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Customer Love</h3>
+                    <p class="text-gray-600">10,000+ satisfied customers worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-6">
+        <div class="bg-white rounded-2xl max-w-4xl w-full">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h3 class="text-2xl font-bold">Our Collection</h3>
+                <button onclick="closeVideo()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="bg-gray-200 rounded-lg h-96 flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-play-circle text-6xl text-purple-600 mb-4"></i>
+                        <p class="text-gray-600">Fashion collection video would play here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300 z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="toast-message">Item added to cart!</span>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function startCountdown() {
+            const endTime = new Date().getTime() + (24 * 60 * 60 * 1000); // 24 hours from now
+            
+            setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+        
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.getElementById('parallax-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Cart functionality
+        let cartCount = 0;
+        
+        function addToCart(productName, price) {
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            showToast(`${productName} added to cart!`);
+        }
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.style.transform = 'translateY(0)';
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateY(100%)';
+            }, 3000);
+        }
+        
+        // Video modal
+        function playVideo() {
+            document.getElementById('videoModal').classList.remove('hidden');
+        }
+        
+        function closeVideo() {
+            document.getElementById('videoModal').classList.add('hidden');
+        }
+        
+        // Scroll to products
+        function scrollToProducts() {
+            document.querySelector('#product-carousel').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            // Implementation for mobile menu
+            showToast('Mobile menu would open here');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+        });
+        
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVideo();
+            }
+        });
+    </script>
+</body>
+</html>

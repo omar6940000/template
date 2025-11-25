@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Interiors · Interior Design Studio</title>
+  <meta name="description" content="Lumina Interiors is a boutique interior design studio crafting immersive, functional spaces for residential and commercial clients." />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    html, body {
+      scroll-behavior: smooth;
+    }
+    /* Hero floating cards */
+    @keyframes float-slow {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .float-slow {
+      animation: float-slow 8s ease-in-out infinite;
+    }
+
+    @keyframes fade-up {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fade-up 0.9s ease-out forwards; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      animation: marquee 35s linear infinite;
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-panel {
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.8), rgba(255,255,255,0.3));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .section-gradient {
+      background-image: radial-gradient(circle at top left, rgba(244, 244, 245, 1), rgba(228, 228, 231,0.7));
+    }
+
+    .project-card:hover .project-image {
+      transform: scale(1.05);
+    }
+
+    .pill-active {
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      color: white;
+    }
+
+    .theme-light {
+      background: #fafafa;
+      color: #020617;
+    }
+    .theme-dark {
+      background: #020617;
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body class="theme-light transition-colors duration-700 ease-out">
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 nav-blur bg-white/70 border-b border-slate-200/70 dark:border-slate-700/60 dark:bg-slate-950/60 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="#top" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-rose-400 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/30 group-hover:scale-105 group-hover:rotate-3 transition-transform">
+          LI
+        </div>
+        <div>
+          <p class="font-semibold tracking-tight text-slate-900 dark:text-slate-50">Lumina Interiors</p>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Interior Design Studio</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#projects" class="text-slate-700 dark:text-slate-200 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#services" class="text-slate-700 dark:text-slate-200 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Services</a>
+        <a href="#process" class="text-slate-700 dark:text-slate-200 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Process</a>
+        <a href="#studio" class="text-slate-700 dark:text-slate-200 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Studio</a>
+        <a href="#testimonials" class="text-slate-700 dark:text-slate-200 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Stories</a>
+        <a href="#contact" class="text-slate-700 dark:text-slate-200 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-slate-50 text-sm font-medium shadow-lg shadow-slate-900/20 hover:bg-slate-800 transition-colors">
+          Book a Consultation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-20">
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden section-gradient">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-32 -left-24 w-80 h-80 bg-indigo-200/60 rounded-full blur-3xl"></div>
+        <div class="absolute top-40 -right-32 w-96 h-96 bg-rose-200/60 rounded-full blur-3xl"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative">
+        <div class="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-center">
+          <!-- Hero copy -->
+          <div class="space-y-8 lg:space-y-10 fade-up">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200 shadow-sm shadow-slate-200/60 text-[11px] uppercase tracking-[0.2em] font-semibold text-slate-500">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Accepting projects for Q2 & Q3 · 2025
+            </div>
+            <div class="space-y-4">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+                Designing <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500">immersive interiors</span> that feel like you.
+              </h1>
+              <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl">
+                Lumina Interiors is a full-service interior design studio crafting warm, modern spaces for residences, boutique hospitality, and creative workspaces.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#projects" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-slate-900 text-slate-50 text-sm font-medium shadow-lg shadow-slate-900/30 hover:bg-slate-800 transition-colors">
+                Explore Signature Projects
+              </a>
+              <button id="heroPlayButton" class="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-slate-300/80 bg-white/80 text-sm font-medium text-slate-700 hover:border-slate-400 hover:bg-white transition-colors">
+                <span class="w-8 h-8 rounded-full bg-slate-900 text-slate-50 flex items-center justify-center text-xs">▶</span>
+                Watch 45s Studio Reel
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-6 text-xs text-slate-500 dark:text-slate-400">
+              <div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">72+ bespoke spaces</p>
+                <p>Residential, hospitality & commercial projects across 5 cities.</p>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">Concept to completion</p>
+                <p>From vision boards and spatial planning to styling & handover.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero visuals -->
+          <div class="relative h-[420px] sm:h-[480px] lg:h-[520px]">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 shadow-2xl shadow-slate-900/40 overflow-hidden">
+              <div class="absolute inset-0 opacity-70 mix-blend-screen" style="background-image: url('https://images.pexels.com/photos/6587845/pexels-photo-6587845.jpeg?auto=compress&cs=tinysrgb&w=1200'); background-size: cover; background-position: center;"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-slate-900/60"></div>
+
+              <div class="relative z-10 h-full flex flex-col justify-between p-6 sm:p-8 text-slate-50">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-slate-300">Featured residential</p>
+                    <p class="text-xl font-semibold">Aurora Loft Residence</p>
+                    <p class="text-xs text-slate-300 mt-1">2,100 sq ft · Brooklyn, NY · 2024</p>
+                  </div>
+                  <div class="flex flex-col items-end gap-1 text-right">
+                    <p class="text-[10px] uppercase tracking-[0.25em] text-slate-400">palette</p>
+                    <div class="flex gap-1.5">
+                      <span class="w-5 h-5 rounded-full bg-[#f5ebe0]"></span>
+                      <span class="w-5 h-5 rounded-full bg-[#b08968]"></span>
+                      <span class="w-5 h-5 rounded-full bg-[#7f5539]"></span>
+                      <span class="w-5 h-5 rounded-full bg-[#2b2d42]"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="grid grid-cols-3 gap-4 text-xs">
+                    <div class="glass-panel rounded-2xl p-3 border border-white/40 float-slow">
+                      <p class="text-[10px] uppercase tracking-[0.2em] text-slate-600">Scope</p>
+                      <p class="font-semibold text-slate-900 text-xs">Full-service design</p>
+                      <p class="text-[11px] text-slate-600 mt-1">Concept, sourcing, styling, art curation.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-3 border border-white/40 float-slow" style="animation-delay: 1.5s;">
+                      <p class="text-[10px] uppercase tracking-[0.2em] text-slate-600">Timeline</p>
+                      <p class="font-semibold text-slate-900 text-xs">5.5 months</p>
+                      <p class="text-[11px] text-slate-600 mt-1">Phased install to minimize disruption.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-3 border border-white/40 float-slow" style="animation-delay: 3s;">
+                      <p class="text-[10px] uppercase tracking-[0.2em] text-slate-600">Highlight</p>
+                      <p class="font-semibold text-slate-900 text-xs">Custom millwork</p>
+                      <p class="text-[11px] text-slate-600 mt-1">Integrated lighting & hidden storage.</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between text-[11px] text-slate-300">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-[url('https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=200')] bg-cover bg-center border border-white/60"></span>
+                      <span>"It feels like living in a boutique hotel we never want to leave."</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>Completed · 2024</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating mini cards -->
+            <div class="absolute -bottom-4 -left-2 sm:-left-8 w-40 sm:w-48 glass-panel rounded-2xl border border-slate-200 shadow-xl shadow-slate-900/20 p-3 float-slow" style="animation-delay: 0.8s;">
+              <p class="text-[10px] uppercase tracking-[0.28em] text-slate-500">Studio snapshot</p>
+              <p class="text-xs font-semibold text-slate-900 mt-1">Average ROI on design fee</p>
+              <p class="text-lg font-semibold text-emerald-600">3.4×</p>
+              <p class="text-[11px] text-slate-500 mt-1">Based on resale & rental value increase.</p>
+            </div>
+            <div class="absolute -top-6 right-0 sm:-right-3 w-40 sm:w-48 glass-panel rounded-2xl border border-slate-200 shadow-xl shadow-slate-900/20 p-3 float-slow" style="animation-delay: 2s;">
+              <p class="text-[10px] uppercase tracking-[0.28em] text-slate-500">Client satisfaction</p>
+              <div class="flex items-baseline justify-between mt-1">
+                <p class="text-2xl font-semibold text-slate-900">4.9</p>
+                <div class="flex gap-0.5 text-amber-400 text-xs">★★★★★</div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Across 50+ completed projects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clients marquee -->
+      <div class="border-t border-slate-200/80 bg-white/80 dark:bg-slate-950/70 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center gap-8 overflow-hidden">
+          <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 shrink-0">Featured in</p>
+          <div class="relative flex-1 overflow-hidden">
+            <div class="flex gap-12 whitespace-nowrap marquee-track">
+              <div class="flex items-center gap-12">
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Design Quarterly</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Modern Habitat</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Nordic Living</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">The Interior Edit</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Urban Nest</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Studio Atlas</span>
+              </div>
+              <div class="flex items-center gap-12" aria-hidden="true">
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Design Quarterly</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Modern Habitat</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Nordic Living</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">The Interior Edit</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Urban Nest</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-500">Studio Atlas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="bg-slate-950 text-slate-50 py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+          <div class="space-y-3 max-w-xl">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-emerald-300">Signature projects</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Spaces that balance warmth, light & function.</h2>
+            <p class="text-sm sm:text-base text-slate-300">Every project starts with how you live, work, and gather. We then layer in architecture, materiality, and emotion to bring your space to life.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+            <button class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/70 pill-active text-xs" data-filter="all">All</button>
+            <button class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/70 hover:bg-slate-800 transition-colors" data-filter="residential">Residential</button>
+            <button class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/70 hover:bg-slate-800 transition-colors" data-filter="hospitality">Hospitality</button>
+            <button class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/70 hover:bg-slate-800 transition-colors" data-filter="workspace">Workspace</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectGrid">
+          <!-- Project cards -->
+          <article class="project-card group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800/80 flex flex-col" data-type="residential">
+            <div class="relative h-52 overflow-hidden">
+              <div class="project-image absolute inset-0 bg-[url('https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center transition-transform duration-700"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-slate-900/80"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
+                <div>
+                  <p class="font-semibold">The Terracotta Penthouse</p>
+                  <p class="text-[11px] text-slate-300">Residential · 1,800 sq ft</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Color story</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Outdoor living</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col p-4 sm:p-5 gap-3 text-sm">
+              <p class="text-slate-300">A sun-drenched urban retreat layering terracotta, linen, and brushed brass to soften a high-rise footprint.</p>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-auto pt-2 border-t border-slate-800">
+                <span>Completed in 16 weeks</span>
+                <span>Brooklyn, NY</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800/80 flex flex-col" data-type="hospitality">
+            <div class="relative h-52 overflow-hidden">
+              <div class="project-image absolute inset-0 bg-[url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center transition-transform duration-700"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-slate-900/80"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
+                <div>
+                  <p class="font-semibold">Solstice Boutique Hotel</p>
+                  <p class="text-[11px] text-slate-300">Hospitality · 42 keys</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Lighting design</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">FF&E</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col p-4 sm:p-5 gap-3 text-sm">
+              <p class="text-slate-300">A multi-sensory hospitality experience balancing ambient lighting, scent, and tactility for restorative stays.</p>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-auto pt-2 border-t border-slate-800">
+                <span>ADR increase: 27%</span>
+                <span>Santa Fe, NM</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800/80 flex flex-col" data-type="workspace">
+            <div class="relative h-52 overflow-hidden">
+              <div class="project-image absolute inset-0 bg-[url('https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center transition-transform duration-700"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-slate-900/80"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
+                <div>
+                  <p class="font-semibold">Atlas Creative Studio</p>
+                  <p class="text-[11px] text-slate-300">Workspace · 6,400 sq ft</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Acoustic zoning</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Branding</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col p-4 sm:p-5 gap-3 text-sm">
+              <p class="text-slate-300">An adaptive studio blending focused work zones, communal lounges, and gallery-style display walls.</p>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-auto pt-2 border-t border-slate-800">
+                <span>Productivity up 19%</span>
+                <span>Portland, OR</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800/80 flex flex-col" data-type="residential">
+            <div class="relative h-52 overflow-hidden">
+              <div class="project-image absolute inset-0 bg-[url('https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center transition-transform duration-700"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-slate-900/80"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
+                <div>
+                  <p class="font-semibold">Juniper Lake House</p>
+                  <p class="text-[11px] text-slate-300">Residential · 3,200 sq ft</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Biophilic</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Custom joinery</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col p-4 sm:p-5 gap-3 text-sm">
+              <p class="text-slate-300">A lakeside family home that blurs inside and out with floor-to-ceiling glazing and natural textures.</p>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-auto pt-2 border-t border-slate-800">
+                <span>Energy use cut by 21%</span>
+                <span>Bend, OR</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800/80 flex flex-col" data-type="hospitality">
+            <div class="relative h-52 overflow-hidden">
+              <div class="project-image absolute inset-0 bg-[url('https://images.pexels.com/photos/6585751/pexels-photo-6585751.jpeg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center transition-transform duration-700"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-slate-900/80"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
+                <div>
+                  <p class="font-semibold">Bloom Coffee House</p>
+                  <p class="text-[11px] text-slate-300">Hospitality · 74 seats</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Brand concept</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Fixtures</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col p-4 sm:p-5 gap-3 text-sm">
+              <p class="text-slate-300">A neighborhood anchor defined by sculptural banquettes, layered lighting, and tactile materiality.</p>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-auto pt-2 border-t border-slate-800">
+                <span>Revenue up 34%</span>
+                <span>Seattle, WA</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800/80 flex flex-col" data-type="workspace">
+            <div class="relative h-52 overflow-hidden">
+              <div class="project-image absolute inset-0 bg-[url('https://images.pexels.com/photos/6457510/pexels-photo-6457510.jpeg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center transition-transform duration-700"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-slate-900/80"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
+                <div>
+                  <p class="font-semibold">Lumen Co-Working</p>
+                  <p class="text-[11px] text-slate-300">Workspace · 9,100 sq ft</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Wayfinding</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px]">Lighting</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col p-4 sm:p-5 gap-3 text-sm">
+              <p class="text-slate-300">A flexible co-working hub with layered acoustic zones and intuitive circulation paths.</p>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-auto pt-2 border-t border-slate-800">
+                <span>Occupancy 93%</span>
+                <span>Denver, CO</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm text-slate-300">
+          <p>Looking for full project portfolios or technical drawings? Reach out and we&apos;ll share a tailored selection for your project type and location.</p>
+          <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-700 hover:border-emerald-400 text-xs uppercase tracking-[0.18em]">
+            Request full case studies
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="bg-slate-50 dark:bg-slate-950/95 py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+          <div class="space-y-3 max-w-xl">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Services</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">From blank canvas to styled reveal.</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">We support projects at every scale, from one-room refreshes to ground-up collaborations with architects and builders.</p>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+            <p>Our minimum full-service engagement starts at $18,000. For consultations, styling, or remote design, contact us for a bespoke proposal.</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.1fr)] gap-8 lg:gap-10">
+          <!-- Left: service tiers -->
+          <div class="space-y-5">
+            <div class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/60 p-6 sm:p-7">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Tier I · Signature</p>
+                  <h3 class="text-xl font-semibold mt-1 text-slate-900 dark:text-slate-50">Full-Service Interior Design</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Holistic design from concept and space planning through construction coordination, sourcing, and final styling.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800">Most popular</span>
+              </div>
+              <div class="mt-4 grid sm:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-slate-300">
+                <ul class="space-y-1.5 list-disc list-inside">
+                  <li>Concept development & mood boards</li>
+                  <li>Space planning & 3D visualization</li>
+                  <li>Finish, fixture & furniture selection</li>
+                  <li>Custom millwork & built-in design</li>
+                </ul>
+                <ul class="space-y-1.5 list-disc list-inside">
+                  <li>Coordination with architects & trades</li>
+                  <li>Procurement & logistics oversight</li>
+                  <li>Styling, art & accessory curation</li>
+                  <li>On-site installation management</li>
+                </ul>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <p>Ideal for gut renovations, new builds, and multi-room transformations.</p>
+                <p>Investment: 12–20% of overall project budget.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-5 flex flex-col gap-3 text-sm">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Tier II</p>
+                  <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-50">Furnishing & Styling</h3>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 text-sm">For finished spaces needing a cohesive layer of furnishings, textiles, lighting, and art.</p>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside mt-1">
+                  <li>Room-by-room concepts</li>
+                  <li>Shoppable specifications</li>
+                  <li>Install day styling</li>
+                </ul>
+                <p class="mt-auto text-xs text-slate-500 dark:text-slate-400">Minimum: 2 rooms or $8,500 design fee.</p>
+              </div>
+              <div class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-5 flex flex-col gap-3 text-sm">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Tier III</p>
+                  <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-50">Virtual Design Intensives</h3>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 text-sm">Remote sessions tailored for DIY renovators seeking professional direction.</p>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside mt-1">
+                  <li>2–3 hour video consultations</li>
+                  <li>Recorded sessions & action plan</li>
+                  <li>1-week follow-up support</li>
+                </ul>
+                <p class="mt-auto text-xs text-slate-500 dark:text-slate-400">Starting at $950 per session.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: interactive sliders -->
+          <div class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-slate-900 text-slate-50 p-6 sm:p-7 shadow-2xl shadow-slate-900/40 flex flex-col gap-6">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Project planner</p>
+                <h3 class="text-xl font-semibold">Estimate your design journey.</h3>
+                <p class="text-sm text-slate-300 mt-1.5">Adjust the sliders to explore a typical timeline and engagement range for your project.</p>
+              </div>
+              <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] bg-white/5 border border-slate-700/60">Approximate ranges</span>
+            </div>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <div class="flex items-center justify-between mb-1.5 text-slate-300">
+                  <span>Scope of work</span>
+                  <span id="scopeLabel" class="font-medium">Whole home</span>
+                </div>
+                <input id="scopeRange" type="range" min="1" max="3" value="3" class="w-full accent-emerald-400">
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <span>Single room</span>
+                  <span>Key areas</span>
+                  <span>Whole home</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5 text-slate-300">
+                  <span>Construction involvement</span>
+                  <span id="constructionLabel" class="font-medium">Heavy</span>
+                </div>
+                <input id="constructionRange" type="range" min="1" max="3" value="3" class="w-full accent-emerald-400">
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <span>Cosmetic</span>
+                  <span>Moderate</span>
+                  <span>Heavy</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5 text-slate-300">
+                  <span>Decision speed</span>
+                  <span id="decisionLabel" class="font-medium">I like to sit with options</span>
+                </div>
+                <input id="decisionRange" type="range" min="1" max="3" value="2" class="w-full accent-emerald-400">
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <span>Fast-paced</span>
+                  <span>Thoughtful</span>
+                  <span>Deliberate</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 mt-2 grid sm:grid-cols-3 gap-4 text-sm">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Est. timeline</p>
+                <p id="timelineValue" class="text-lg font-semibold mt-1">6–8 months</p>
+                <p class="text-[11px] text-slate-400 mt-1">Concept through install, including contractor coordination.</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Design fee range</p>
+                <p id="feeValue" class="text-lg font-semibold mt-1">$38k–$58k</p>
+                <p class="text-[11px] text-slate-400 mt-1">Billed in phases aligned with project milestones.</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Support level</p>
+                <p id="supportValue" class="text-lg font-semibold mt-1">High-touch</p>
+                <p class="text-[11px] text-slate-400 mt-1">We&apos;re with you at every site visit and key decision.</p>
+              </div>
+            </div>
+
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-400 text-slate-900 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-emerald-300 transition-colors">
+              Email this snapshot to the studio
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section id="process" class="bg-white dark:bg-slate-950 py-20 lg:py-28 border-t border-slate-100 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+          <div class="space-y-3 max-w-xl">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Process</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">A clear roadmap from first call to final candle.</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">Our process is structured enough to keep your project moving, and flexible enough to make room for serendipity and new ideas.</p>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+            <p>You&apos;ll have a dedicated designer, project manager, and curated trade partners. We manage the moving parts so you can stay inspired—not overwhelmed.</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10">
+          <ol class="space-y-4 relative">
+            <div class="absolute top-2 bottom-2 left-3 sm:left-4 w-px bg-gradient-to-b from-emerald-300 via-slate-300 to-transparent pointer-events-none"></div>
+            <li class="relative pl-9 sm:pl-10 py-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors">
+              <div class="absolute left-1.5 sm:left-2 top-4 w-4 h-4 rounded-full bg-emerald-400 border-4 border-white dark:border-slate-950 shadow"></div>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Phase 01</p>
+              <h3 class="font-semibold text-slate-900 dark:text-slate-50">Discovery & vision mapping</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">We walk through your space (virtually or in person), discuss how you live and work, and clarify your aesthetic vocabulary.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Deliverables: vision questionnaire, inspiration boards, preliminary budget range.</p>
+            </li>
+            <li class="relative pl-9 sm:pl-10 py-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors">
+              <div class="absolute left-1.5 sm:left-2 top-4 w-4 h-4 rounded-full bg-emerald-400 border-4 border-white dark:border-slate-950 shadow"></div>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Phase 02</p>
+              <h3 class="font-semibold text-slate-900 dark:text-slate-50">Concept & spatial planning</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">We translate your priorities into floor plans, mood boards, and material palettes that balance function and feeling.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Deliverables: scaled floor plans, 3D studies, initial finish & furniture direction.</p>
+            </li>
+            <li class="relative pl-9 sm:pl-10 py-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors">
+              <div class="absolute left-1.5 sm:left-2 top-4 w-4 h-4 rounded-full bg-emerald-400 border-4 border-white dark:border-slate-950 shadow"></div>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Phase 03</p>
+              <h3 class="font-semibold text-slate-900 dark:text-slate-50">Design development & sourcing</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">We refine every selection, coordinate with trades, and prepare detailed documentation for seamless execution.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Deliverables: specification schedules, drawings, quotes, ordering roadmap.</p>
+            </li>
+            <li class="relative pl-9 sm:pl-10 py-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors">
+              <div class="absolute left-1.5 sm:left-2 top-4 w-4 h-4 rounded-full bg-emerald-400 border-4 border-white dark:border-slate-950 shadow"></div>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Phase 04</p>
+              <h3 class="font-semibold text-slate-900 dark:text-slate-50">Installation & styling</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">We coordinate deliveries, troubleshoot on site, and style every surface so your space feels layered, not staged.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Deliverables: styled reveal, care guide, final photo documentation.</p>
+            </li>
+          </ol>
+
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-50 p-6 sm:p-7 shadow-2xl shadow-slate-900/40 flex flex-col gap-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-slate-400">What to expect</p>
+            <div class="space-y-3 text-sm">
+              <p class="text-slate-200">We design with your long-term life in mind—kids growing up, teams expanding, new rituals forming.</p>
+              <p class="text-slate-300">To keep things smooth, we meet at key milestones rather than overloading you with micro-decisions. You&apos;ll always know what&apos;s next, what we need from you, and what&apos;s happening behind the scenes.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs mt-2">
+              <div class="rounded-2xl bg-white/5 border border-slate-700/80 p-3">
+                <p class="uppercase tracking-[0.18em] text-[10px] text-slate-400">Touchpoints</p>
+                <p class="text-lg font-semibold mt-1">6–9</p>
+                <p class="text-[11px] text-slate-400 mt-1">Average major meetings for full-service projects.</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-slate-700/80 p-3">
+                <p class="uppercase tracking-[0.18em] text-[10px] text-slate-400">Email load</p>
+                <p class="text-lg font-semibold mt-1">Minimal</p>
+                <p class="text-[11px] text-slate-400 mt-1">We consolidate decisions into clear, digestible rounds.</p>
+              </div>
+            </div>
+            <div class="mt-3 text-xs text-slate-400">
+              <p>We&apos;ll begin your project with a 30-minute discovery call to confirm scope and fit. If we&apos;re not the right studio, we&apos;ll happily recommend trusted peers.</p>
+            </div>
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-50 text-slate-900 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-emerald-400 hover:text-slate-950 transition-colors">
+              Schedule a discovery call
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO SECTION -->
+    <section id="studio" class="bg-slate-950 text-slate-50 py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row gap-10 items-start">
+          <div class="space-y-4 max-w-xl">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-emerald-300">Studio</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">A small, senior team with big-vision energy.</h2>
+            <p class="text-sm sm:text-base text-slate-300">Lumina Interiors is led by founder and principal designer Ava Reyes, supported by a compact team of designers, project managers, and trusted craftspeople.</p>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm mt-3">
+              <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Philosophy</p>
+                <p class="mt-1 text-slate-100">"Beautiful spaces are built on honest conversations and considered details—never trends alone."</p>
+              </div>
+              <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Studio values</p>
+                <ul class="mt-1 text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                  <li>Clarity over complexity</li>
+                  <li>Longevity over quick fixes</li>
+                  <li>Listening over assumptions</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 grid sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-5 items-stretch w-full">
+            <div class="relative rounded-3xl overflow-hidden bg-[url('https://images.pexels.com/photos/37347/office-sitting-technology-laptop.jpg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center min-h-[260px] shadow-2xl shadow-slate-900/40">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-slate-900/70"></div>
+              <div class="relative z-10 flex flex-col justify-end h-full p-5 sm:p-6">
+                <p class="text-xs uppercase tracking-[0.2em] text-emerald-300">Meet your designer</p>
+                <h3 class="text-xl font-semibold mt-1">Ava Reyes</h3>
+                <p class="text-xs text-slate-300">Principal designer · NCIDQ certified</p>
+                <p class="text-sm text-slate-200 mt-2">With a background in hospitality design and residential architecture, Ava blends narrative, light, and comfort in every project.</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="rounded-3xl bg-slate-900/80 border border-slate-800 p-4 text-sm h-full flex flex-col justify-between">
+                <div class="space-y-2">
+                  <p class="text-xs uppercase tracking-[0.2em] text-slate-400">At a glance</p>
+                  <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                    <li>10+ years in boutique and large-firm design</li>
+                    <li>Projects spanning five U.S. states and abroad</li>
+                    <li>Deep network of craftspeople and fabricators</li>
+                  </ul>
+                </div>
+                <div class="pt-3 border-t border-slate-800 mt-3 text-xs text-slate-400">
+                  <p>We currently take on 6–8 full-service projects per year to maintain deep involvement and quality control.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="bg-slate-50 dark:bg-slate-950/95 py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+          <div class="space-y-3 max-w-xl">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Client stories</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">Design that changes how you feel at home.</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">From young families to creative founders, we design spaces that make daily life feel calmer, lighter, and more intentional.</p>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+            <p>Here&apos;s what a few of our clients shared when we checked in six months after move-in.</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.1fr)] gap-8 lg:gap-10 items-stretch">
+          <!-- Carousel -->
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/70 p-6 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Six months later</p>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-50">How their spaces feel now.</h3>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <button id="testimonialPrev" class="w-7 h-7 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-900 hover:text-slate-50 dark:hover:bg-slate-50 dark:hover:text-slate-900 transition-colors">←</button>
+                <button id="testimonialNext" class="w-7 h-7 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-900 hover:text-slate-50 dark:hover:bg-slate-50 dark:hover:text-slate-900 transition-colors">→</button>
+              </div>
+            </div>
+
+            <div id="testimonialSlider" class="relative overflow-hidden flex-1">
+              <div class="whitespace-nowrap transition-transform duration-500 ease-out" id="testimonialTrack">
+                <!-- Slides will be injected via JS -->
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-xs text-slate-500 dark:text-slate-400">
+              <p id="testimonialMeta">01 / 03 · Residential</p>
+              <p>Tap arrows or wait—stories rotate every 10 seconds.</p>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-3xl bg-slate-900 text-slate-50 border border-slate-800 p-5 flex flex-col justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Home satisfaction</p>
+                <p class="text-3xl font-semibold mt-2">92%</p>
+                <p class="text-xs text-slate-300 mt-1">of clients say they feel noticeably calmer at home after their project wraps.</p>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-3">Based on optional, anonymous post-project surveys.</p>
+            </div>
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Referral rate</p>
+                <p class="text-3xl font-semibold mt-2 text-slate-900 dark:text-slate-50">78%</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">of new clients come from referrals or repeat collaborations.</p>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">We take on a limited number of projects so each one gets our full attention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="bg-slate-950 text-slate-50 py-20 lg:py-28 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
+          <div class="space-y-4">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-emerald-300">Start a project</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Let&apos;s design a space you&apos;ll love living in.</h2>
+            <p class="text-sm sm:text-base text-slate-300">Share a bit about your project, and we&apos;ll follow up within two business days with next steps and a link to schedule a discovery call.</p>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm mt-3">
+              <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Typical timelines</p>
+                <p class="mt-1 text-slate-100">12–24 weeks from concept to install for most projects.</p>
+              </div>
+              <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Locations</p>
+                <p class="mt-1 text-slate-100">Based in Seattle · working across the Pacific Northwest & select remote projects.</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-7 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1" for="name">Name</label>
+                <input id="name" name="name" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400" placeholder="First & last name" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1" for="email">Email</label>
+                <input id="email" name="email" type="email" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400" placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1" for="location">Project location</label>
+                <input id="location" name="location" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400" placeholder="City, neighborhood" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1" for="budget">Approx. investment</label>
+                <select id="budget" name="budget" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400">
+                  <option value="" class="bg-slate-900">Select a range</option>
+                  <option value="under-50" class="bg-slate-900">Under $50k</option>
+                  <option value="50-100" class="bg-slate-900">$50k–$100k</option>
+                  <option value="100-250" class="bg-slate-900">$100k–$250k</option>
+                  <option value="over-250" class="bg-slate-900">Over $250k</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1" for="scope">What are you hoping to design?</label>
+              <textarea id="scope" name="scope" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400" placeholder="Share rooms, timeline, and any must-haves."></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">How did you hear about us?</label>
+              <div class="grid sm:grid-cols-2 gap-2 text-xs text-slate-300">
+                <label class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer hover:border-emerald-400">
+                  <input type="checkbox" name="source" value="referral" class="accent-emerald-400" />
+                  <span>Referral from a friend</span>
+                </label>
+                <label class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer hover:border-emerald-400">
+                  <input type="checkbox" name="source" value="instagram" class="accent-emerald-400" />
+                  <span>Instagram or Pinterest</span>
+                </label>
+                <label class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer hover:border-emerald-400">
+                  <input type="checkbox" name="source" value="press" class="accent-emerald-400" />
+                  <span>Press or feature</span>
+                </label>
+                <label class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer hover:border-emerald-400">
+                  <input type="checkbox" name="source" value="search" class="accent-emerald-400" />
+                  <span>Search engine</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <p class="text-[11px] text-slate-400">We&apos;ll only use your details to respond to your inquiry—no newsletters or automated sequences.</p>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-emerald-400 text-slate-950 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-emerald-300 transition-colors">
+                Send inquiry
+              </button>
+            </div>
+            <p id="formMessage" class="text-xs text-emerald-300 h-4"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 text-slate-500 border-t border-slate-800 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>© <span id="year"></span> Lumina Interiors. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-slate-200 transition-colors">Back to top</a>
+        <a href="#" class="hover:text-slate-200 transition-colors">Instagram</a>
+        <a href="#" class="hover:text-slate-200 transition-colors">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS & SCRIPTS -->
+  <div id="reelModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity">
+    <div class="bg-slate-900 text-slate-50 rounded-3xl border border-slate-700 w-[90%] max-w-xl p-5 sm:p-7 shadow-2xl shadow-slate-900/70 relative">
+      <button id="reelClose" class="absolute top-3 right-3 w-8 h-8 rounded-full border border-slate-600 flex items-center justify-center text-slate-400 hover:bg-slate-800 hover:text-slate-50">✕</button>
+      <h3 class="text-lg font-semibold mb-2">Studio Reel (Preview)</h3>
+      <p class="text-sm text-slate-300 mb-4">Imagine a short film here that walks through our favorite spaces, textures, and before-and-after transformations. On your live site, this would embed a video from Vimeo or similar.</p>
+      <div class="aspect-video rounded-2xl overflow-hidden bg-[url('https://images.pexels.com/photos/6585762/pexels-photo-6585762.jpeg?auto=compress&cs=tinysrgb&w=1200')] bg-cover bg-center relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-slate-900/60 flex items-center justify-center">
+          <div class="w-16 h-16 rounded-full border-2 border-slate-100 flex items-center justify-center text-slate-100 text-2xl">▶</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        body.classList.remove('theme-light');
+        body.classList.add('theme-dark');
+        document.documentElement.classList.add('dark');
+        themeIcon.textContent = '☀';
+      } else {
+        body.classList.remove('theme-dark');
+        body.classList.add('theme-light');
+        document.documentElement.classList.remove('dark');
+        themeIcon.textContent = '☾';
+      }
+      localStorage.setItem('lumina-theme', theme);
+    }
+
+    const storedTheme = localStorage.getItem('lumina-theme');
+    if (storedTheme) {
+      applyTheme(storedTheme);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = body.classList.contains('theme-dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // Hero reel modal
+    const heroPlayButton = document.getElementById('heroPlayButton');
+    const reelModal = document.getElementById('reelModal');
+    const reelClose = document.getElementById('reelClose');
+
+    function openReel() {
+      reelModal.classList.remove('pointer-events-none');
+      requestAnimationFrame(() => {
+        reelModal.style.opacity = '1';
+      });
+    }
+
+    function closeReel() {
+      reelModal.style.opacity = '0';
+      setTimeout(() => reelModal.classList.add('pointer-events-none'), 250);
+    }
+
+    heroPlayButton.addEventListener('click', openReel);
+    reelClose.addEventListener('click', closeReel);
+    reelModal.addEventListener('click', (e) => {
+      if (e.target === reelModal) closeReel();
+    });
+
+    // Projects filter
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const projectCards = document.querySelectorAll('#projectGrid [data-type]');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.remove('pill-active'));
+        btn.classList.add('pill-active');
+
+        projectCards.forEach((card) => {
+          const match = type === 'all' || card.getAttribute('data-type') === type;
+          card.style.opacity = match ? '1' : '0.15';
+          card.style.transform = match ? 'scale(1)' : 'scale(0.98)';
+        });
+      });
+    });
+
+    // Services planner sliders
+    const scopeRange = document.getElementById('scopeRange');
+    const constructionRange = document.getElementById('constructionRange');
+    const decisionRange = document.getElementById('decisionRange');
+
+    const scopeLabel = document.getElementById('scopeLabel');
+    const constructionLabel = document.getElementById('constructionLabel');
+    const decisionLabel = document.getElementById('decisionLabel');
+
+    const timelineValue = document.getElementById('timelineValue');
+    const feeValue = document.getElementById('feeValue');
+    const supportValue = document.getElementById('supportValue');
+
+    function updatePlanner() {
+      const scope = Number(scopeRange.value); // 1–3
+      const construction = Number(constructionRange.value); // 1–3
+      const decision = Number(decisionRange.value); // 1–3
+
+      const scopeTexts = ['Single room', 'Key areas', 'Whole home'];
+      const constructionTexts = ['Cosmetic', 'Moderate', 'Heavy'];
+      const decisionTexts = ['Fast-paced', 'I like to sit with options', 'I need time to ponder'];
+
+      scopeLabel.textContent = scopeTexts[scope - 1];
+      constructionLabel.textContent = constructionTexts[construction - 1];
+      decisionLabel.textContent = decisionTexts[decision - 1];
+
+      // Basic estimation logic
+      let baseMonths = 2 + scope * 2 + construction * 2;
+      baseMonths += decision === 3 ? 2 : decision === 2 ? 1 : 0;
+
+      const minMonths = Math.max(3, baseMonths - 2);
+      const maxMonths = baseMonths + 1;
+
+      timelineValue.textContent = `${minMonths}1${maxMonths} months`.replace('\u0011\u0001', '–');
+
+      // Fee estimate (rough)
+      let minFee = 8000 * scope + 5000 * construction;
+      let maxFee = minFee * 1.6;
+      if (decision === 3) {
+        maxFee *= 1.15;
+      }
+
+      function formatMoney(v) {
+        return '$' + Math.round(v / 1000) * 1 + 'k';
+      }
+
+      feeValue.textContent = `${formatMoney(minFee)}–${formatMoney(maxFee)}`;
+
+      const intensity = scope + construction + (4 - decision); // higher = more support
+      supportValue.textContent = intensity >= 7 ? 'High-touch' : intensity >= 5 ? 'Guided' : 'Light-touch';
+    }
+
+    [scopeRange, constructionRange, decisionRange].forEach((el) => {
+      el.addEventListener('input', updatePlanner);
+    });
+
+    updatePlanner();
+
+    // Testimonials carousel
+    const testimonials = [
+      {
+        name: 'Leah & Marcus',
+        type: 'Residential · Family home',
+        location: 'Seattle, WA',
+        quote: 'The biggest change? We actually use every room now. The kids gravitate to the reading nook Ava designed, and our living room finally fits how we host.',
+      },
+      {
+        name: 'Iris, hotelier',
+        type: 'Hospitality · Boutique hotel',
+        location: 'Santa Fe, NM',
+        quote: 'Lumina translated our brand story into finishes and lighting in a way our guests instantly feel. Reviews constantly mention the atmosphere.',
+      },
+      {
+        name: 'Noah, creative director',
+        type: 'Workspace · Creative studio',
+        location: 'Portland, OR',
+        quote: 'Our team feels both focused and energized in the new studio. The way they planned acoustics and flow has made a noticeable difference in our work.',
+      },
+    ];
+
+    const testimonialTrack = document.getElementById('testimonialTrack');
+    const testimonialMeta = document.getElementById('testimonialMeta');
+    const testimonialPrev = document.getElementById('testimonialPrev');
+    const testimonialNext = document.getElementById('testimonialNext');
+    let testimonialIndex = 0;
+    let testimonialInterval;
+
+    function renderTestimonials() {
+      testimonialTrack.innerHTML = '';
+      testimonials.forEach((t) => {
+        const slide = document.createElement('div');
+        slide.className = 'inline-block align-top w-full pr-4';
+        slide.innerHTML = `
+          <figure class="h-full flex flex-col justify-between">
+            <blockquote class="text-sm sm:text-base text-slate-700 dark:text-slate-100">“${t.quote}”</blockquote>
+            <figcaption class="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div>
+                <p class="font-medium text-slate-900 dark:text-slate-50">${t.name}</p>
+                <p>${t.type}</p>
+              </div>
+              <p>${t.location}</p>
+            </figcaption>
+          </figure>
+        `;
+        testimonialTrack.appendChild(slide);
+      });
+      updateTestimonialPosition();
+    }
+
+    function updateTestimonialPosition() {
+      const offset = -testimonialIndex * 100;
+      testimonialTrack.style.transform = `translateX(${offset}%)`;
+      const metaIndex = String(testimonialIndex + 1).padStart(2, '0');
+      testimonialMeta.textContent = `${metaIndex} / ${String(testimonials.length).padStart(2, '0')} · ${testimonials[testimonialIndex].type}`;
+    }
+
+    function nextTestimonial() {
+      testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+      updateTestimonialPosition();
+    }
+
+    function prevTestimonial() {
+      testimonialIndex = (testimonialIndex - 1 + testimonials.length) % testimonials.length;
+      updateTestimonialPosition();
+    }
+
+    testimonialNext.addEventListener('click', () => {
+      nextTestimonial();
+      restartTestimonialInterval();
+    });
+
+    testimonialPrev.addEventListener('click', () => {
+      prevTestimonial();
+      restartTestimonialInterval();
+    });
+
+    function startTestimonialInterval() {
+      testimonialInterval = setInterval(nextTestimonial, 10000);
+    }
+
+    function restartTestimonialInterval() {
+      clearInterval(testimonialInterval);
+      startTestimonialInterval();
+    }
+
+    renderTestimonials();
+    startTestimonialInterval();
+
+    // Contact form (fake submit)
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMessage.textContent = 'Thank you—your inquiry has been captured for this demo.';
+      contactForm.reset();
+      setTimeout(() => {
+        formMessage.textContent = '';
+      }, 6000);
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

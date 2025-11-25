@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Navigation Component</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Smooth transition for dropdowns */
+        .desktop-dropdown {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Show dropdown on hover of the group parent */
+        .group:hover .desktop-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu Transitions */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 100vh; /* Large enough to fit content */
+            opacity: 1;
+        }
+
+        /* Mobile Submenu Transitions */
+        .mobile-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .rotate-icon {
+            transition: transform 0.2s;
+        }
+        .expanded .rotate-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                
+                <!-- Logo Section -->
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center gap-2">
+                        <div class="bg-indigo-600 text-white p-1.5 rounded-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-gray-900">Nexus<span class="text-indigo-600">Core</span></span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex lg:items-center lg:gap-1">
+                    
+                    <!-- 'Product' Mega Menu Dropdown -->
+                    <div class="group relative px-3 py-2">
+                        <button class="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors outline-none focus:text-indigo-600">
+                            Product
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        
+                        <!-- Mega Menu Content -->
+                        <div class="desktop-dropdown absolute left-1/2 -translate-x-1/2 mt-2 w-screen max-w-md px-4 sm:px-0 z-10">
+                            <div class="overflow-hidden rounded-xl shadow-lg ring-1 ring-black/5 bg-white">
+                                <div class="relative grid gap-6 bg-white px-5 py-6 sm:gap-8 sm:p-8">
+                                    
+                                    <a href="#" class="-m-3 flex items-start rounded-lg p-3 hover:bg-gray-50 transition ease-in-out duration-150">
+                                        <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-indigo-500 text-white sm:h-12 sm:w-12">
+                                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+                                        </div>
+                                        <div class="ml-4 w-full">
+                                            <div class="flex items-center justify-between">
+                                                <p class="text-base font-medium text-gray-900">Analytics Engine</p>
+                                                <span class="ml-auto inline-block rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">New</span>
+                                            </div>
+                                            <p class="mt-1 text-sm text-gray-500">Get real-time insights into your traffic.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#" class="-m-3 flex items-start rounded-lg p-3 hover:bg-gray-50 transition ease-in-out duration-150">
+                                        <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-indigo-500 text-white sm:h-12 sm:w-12">
+                                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-base font-medium text-gray-900">Automations</p>
+                                            <p class="mt-1 text-sm text-gray-500">Build strategic funnels that drive sales.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#" class="-m-3 flex items-start rounded-lg p-3 hover:bg-gray-50 transition ease-in-out duration-150">
+                                        <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-indigo-500 text-white sm:h-12 sm:w-12">
+                                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-base font-medium text-gray-900">Security</p>
+                                            <p class="mt-1 text-sm text-gray-500">Enterprise-grade protection for your data.</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="bg-gray-50 px-5 py-5 sm:px-8 sm:py-8">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-base font-medium text-gray-900">Recent Posts</h3>
+                                        <a href="#" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View all posts &rarr;</a>
+                                    </div>
+                                    <ul role="list" class="mt-4 space-y-4">
+                                        <li class="truncate text-base">
+                                            <a href="#" class="font-medium text-gray-900 hover:text-gray-700">Boost your conversion rate</a>
+                                        </li>
+                                        <li class="truncate text-base">
+                                            <a href="#" class="font-medium text-gray-900 hover:text-gray-700">How to use search engine optimization to drive traffic</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 'Solutions' Simple Dropdown -->
+                    <div class="group relative px-3 py-2">
+                        <button class="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors outline-none focus:text-indigo-600">
+                            Solutions
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        
+                        <div class="desktop-dropdown absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black/5 z-10">
+                            <div class="py-1" role="menu" aria-orientation="vertical">
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600" role="menuitem">For Small Business</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600" role="menuitem">For Enterprise</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600" role="menuitem">For Agencies</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-indigo-600" role="menuitem">Case Studies</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors">Pricing</a>
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors">Docs</a>
+                </div>
+
+                <!-- Desktop Right Actions -->
+                <div class="hidden lg:flex lg:items-center lg:gap-4">
+                    <a href="#" class="text-sm font-medium text-gray-600 hover:text-gray-900">Sign in</a>
+                    <a href="#" class="inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center lg:hidden">
+                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon when menu is closed -->
+                        <svg id="menu-icon-open" class="block h-7 w-7" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <!-- Icon when menu is open -->
+                        <svg id="menu-icon-close" class="hidden h-7 w-7" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="lg:hidden border-t border-gray-200 bg-white">
+            <div class="space-y-1 px-2 pt-2 pb-3 shadow-inner">
+                
+                <!-- Mobile Dropdown 1: Product -->
+                <div class="mobile-group">
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between rounded-md px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-indigo-600" aria-controls="sub-menu-1" aria-expanded="false">
+                        Product
+                        <svg class="rotate-icon h-5 w-5 flex-none text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu space-y-1 pl-4 pr-2" id="sub-menu-1">
+                        <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Analytics Engine</a>
+                        <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Automations</a>
+                        <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Security</a>
+                        <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Integrations</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Dropdown 2: Solutions -->
+                <div class="mobile-group">
+                    <button type="button" class="mobile-accordion-btn w-full flex items-center justify-between rounded-md px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-indigo-600" aria-controls="sub-menu-2" aria-expanded="false">
+                        Solutions
+                        <svg class="rotate-icon h-5 w-5 flex-none text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu space-y-1 pl-4 pr-2" id="sub-menu-2">
+                        <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Small Business</a>
+                        <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Enterprise</a>
+                        <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Agencies</a>
+                    </div>
+                </div>
+
+                <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-indigo-600">Pricing</a>
+                <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-indigo-600">Docs</a>
+            </div>
+            
+            <div class="border-t border-gray-200 px-4 py-6">
+                <a href="#" class="block w-full text-center rounded-md border border-transparent bg-indigo-600 px-4 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700">Get Started</a>
+                <div class="mt-4 flex justify-center">
+                    <a href="#" class="text-base font-medium text-gray-900 hover:underline">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Hero Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
+            Build <span class="text-indigo-600">better</span> products
+        </h1>
+        <p class="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
+            The navigation bar above demonstrates a high-quality, responsive design with mega-menus, dropdowns, and a mobile-optimized drawer.
+        </p>
+        <div class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
+            <div class="rounded-md shadow">
+                <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg md:px-10">
+                    View Demo
+                </a>
+            </div>
+            <div class="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
+                <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        btn.addEventListener('click', () => {
+            const isOpen = menu.classList.contains('open');
+            
+            if (isOpen) {
+                menu.classList.remove('open');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+            } else {
+                menu.classList.add('open');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        // Mobile Accordion Logic
+        const accordionBtns = document.querySelectorAll('.mobile-accordion-btn');
+
+        accordionBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                const contentId = button.getAttribute('aria-controls');
+                const content = document.getElementById(contentId);
+                const parent = button.parentElement;
+                
+                // Check if currently open
+                const isExpanded = parent.classList.contains('expanded');
+
+                // Close all other accordions (optional behavior, keeps it clean)
+                document.querySelectorAll('.mobile-group').forEach(group => {
+                    if (group !== parent) {
+                        group.classList.remove('expanded');
+                        const otherContent = group.querySelector('.mobile-submenu');
+                        if (otherContent) otherContent.style.maxHeight = null;
+                    }
+                });
+
+                if (isExpanded) {
+                    parent.classList.remove('expanded');
+                    button.setAttribute('aria-expanded', 'false');
+                    content.style.maxHeight = null;
+                } else {
+                    parent.classList.add('expanded');
+                    button.setAttribute('aria-expanded', 'true');
+                    // Set max-height to scrollHeight for transition
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Auto Sales - Luxury & Performance Vehicles</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Extra Large Navigation Styles */
+        .mega-nav {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            height: 120px;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffd93d;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .dropdown-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Mega Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 800px;
+            padding: 40px;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.4s ease;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-column {
+            border-right: 1px solid #e0e0e0;
+            padding-right: 30px;
+        }
+
+        .dropdown-column:last-child {
+            border-right: none;
+        }
+
+        .dropdown-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #ff6b6b;
+        }
+
+        .dropdown-item {
+            display: block;
+            color: #555;
+            text-decoration: none;
+            padding: 12px 16px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 2.5rem;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .mobile-menu.active {
+            max-height: 2000px;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 20px;
+        }
+
+        .mobile-nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: block;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .mobile-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-left: 20px;
+        }
+
+        .mobile-dropdown-content.active {
+            max-height: 1000px;
+            margin-top: 15px;
+        }
+
+        .mobile-dropdown-item {
+            color: #ffd93d;
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: block;
+            padding: 12px 20px;
+            margin-bottom: 8px;
+            background: rgba(255, 217, 61, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-dropdown-item:hover {
+            background: rgba(255, 217, 61, 0.2);
+            transform: translateX(8px);
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            padding: 150px 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+
+            .nav-content {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mega Navigation Bar -->
+    <nav class="mega-nav">
+        <div class="nav-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; height: 120px;">
+                <div class="logo">PREMIUM AUTO</div>
+                
+                <!-- Desktop Navigation -->
+                <div class="nav-links">
+                    <!-- New Vehicles -->
+                    <div class="nav-item">
+                        <a href="#" class="nav-link">
+                            New Vehicles
+                            <span class="dropdown-icon">▼</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Luxury Sedans</div>
+                                <a href="#" class="dropdown-item">Mercedes-Benz S-Class</a>
+                                <a href="#" class="dropdown-item">BMW 7 Series</a>
+                                <a href="#" class="dropdown-item">Audi A8</a>
+                                <a href="#" class="dropdown-item">Lexus LS</a>
+                                <a href="#" class="dropdown-item">Genesis G90</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">SUVs & Trucks</div>
+                                <a href="#" class="dropdown-item">Range Rover</a>
+                                <a href="#" class="dropdown-item">Porsche Cayenne</a>
+                                <a href="#" class="dropdown-item">BMW X7</a>
+                                <a href="#" class="dropdown-item">Cadillac Escalade</a>
+                                <a href="#" class="dropdown-item">Ford F-150 Raptor</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Sports Cars</div>
+                                <a href="#" class="dropdown-item">Porsche 911</a>
+                                <a href="#" class="dropdown-item">Chevrolet Corvette</a>
+                                <a href="#" class="dropdown-item">BMW M4</a>
+                                <a href="#" class="dropdown-item">Audi R8</a>
+                                <a href="#" class="dropdown-item">Mercedes AMG GT</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pre-Owned -->
+                    <div class="nav-item">
+                        <a href="#" class="nav-link">
+                            Pre-Owned
+                            <span class="dropdown-icon">▼</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Certified Pre-Owned</div>
+                                <a href="#" class="dropdown-item">CPO Luxury Sedans</a>
+                                <a href="#" class="dropdown-item">CPO SUVs</a>
+                                <a href="#" class="dropdown-item">CPO Sports Cars</a>
+                                <a href="#" class="dropdown-item">CPO Electric Vehicles</a>
+                                <a href="#" class="dropdown-item">CPO Warranties</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">By Price Range</div>
+                                <a href="#" class="dropdown-item">Under $30,000</a>
+                                <a href="#" class="dropdown-item">$30,000 - $50,000</a>
+                                <a href="#" class="dropdown-item">$50,000 - $75,000</a>
+                                <a href="#" class="dropdown-item">$75,000 - $100,000</a>
+                                <a href="#" class="dropdown-item">Over $100,000</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Special Offers</div>
+                                <a href="#" class="dropdown-item">Manager's Specials</a>
+                                <a href="#" class="dropdown-item">Clearance Deals</a>
+                                <a href="#" class="dropdown-item">Low Mileage Vehicles</a>
+                                <a href="#" class="dropdown-item">Trade-In Programs</a>
+                                <a href="#" class="dropdown-item">Financing Options</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="nav-item">
+                        <a href="#" class="nav-link">
+                            Services
+                            <span class="dropdown-icon">▼</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Maintenance</div>
+                                <a href="#" class="dropdown-item">Oil Changes</a>
+                                <a href="#" class="dropdown-item">Tire Services</a>
+                                <a href="#" class="dropdown-item">Brake Inspection</a>
+                                <a href="#" class="dropdown-item">Engine Diagnostics</a>
+                                <a href="#" class="dropdown-item">Scheduled Maintenance</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Repairs</div>
+                                <a href="#" class="dropdown-item">Collision Repair</a>
+                                <a href="#" class="dropdown-item">Paint & Body Work</a>
+                                <a href="#" class="dropdown-item">Transmission Service</a>
+                                <a href="#" class="dropdown-item">Electrical Systems</a>
+                                <a href="#" class="dropdown-item">AC/Heating Repair</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Customization</div>
+                                <a href="#" class="dropdown-item">Custom Wheels</a>
+                                <a href="#" class="dropdown-item">Window Tinting</a>
+                                <a href="#" class="dropdown-item">Audio Systems</a>
+                                <a href="#" class="dropdown-item">Performance Upgrades</a>
+                                <a href="#" class="dropdown-item">Detailing Services</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financing -->
+                    <div class="nav-item">
+                        <a href="#" class="nav-link">
+                            Financing
+                            <span class="dropdown-icon">▼</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Loan Options</div>
+                                <a href="#" class="dropdown-item">Auto Loans</a>
+                                <a href="#" class="dropdown-item">Lease Programs</a>
+                                <a href="#" class="dropdown-item">Refinancing</a>
+                                <a href="#" class="dropdown-item">Payment Calculator</a>
+                                <a href="#" class="dropdown-item">Apply Online</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Credit Services</div>
+                                <a href="#" class="dropdown-item">Credit Check</a>
+                                <a href="#" class="dropdown-item">Bad Credit Options</a>
+                                <a href="#" class="dropdown-item">First-Time Buyers</a>
+                                <a href="#" class="dropdown-item">Military Financing</a>
+                                <a href="#" class="dropdown-item">Student Programs</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Resources</div>
+                                <a href="#" class="dropdown-item">Financing FAQ</a>
+                                <a href="#" class="dropdown-item">Current Rates</a>
+                                <a href="#" class="dropdown-item">Trade-In Value</a>
+                                <a href="#" class="dropdown-item">Insurance Options</a>
+                                <a href="#" class="dropdown-item">Extended Warranties</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="cta-button">Schedule Test Drive</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" onclick="toggleDropdown(event, 'mobile-new')">
+                    New Vehicles ▼
+                </a>
+                <div class="mobile-dropdown-content" id="mobile-new">
+                    <a href="#" class="mobile-dropdown-item">Luxury Sedans</a>
+                    <a href="#" class="mobile-dropdown-item">SUVs & Trucks</a>
+                    <a href="#" class="mobile-dropdown-item">Sports Cars</a>
+                    <a href="#" class="mobile-dropdown-item">Electric Vehicles</a>
+                </div>
+            </div>
+
+            <div class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" onclick="toggleDropdown(event, 'mobile-preowned')">
+                    Pre-Owned ▼
+                </a>
+                <div class="mobile-dropdown-content" id="mobile-preowned">
+                    <a href="#" class="mobile-dropdown-item">Certified Pre-Owned</a>
+                    <a href="#" class="mobile-dropdown-item">By Price Range</a>
+                    <a href="#" class="mobile-dropdown-item">Special Offers</a>
+                    <a href="#" class="mobile-dropdown-item">Trade-In Programs</a>
+                </div>
+            </div>
+
+            <div class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" onclick="toggleDropdown(event, 'mobile-services')">
+                    Services ▼
+                </a>
+                <div class="mobile-dropdown-content" id="mobile-services">
+                    <a href="#" class="mobile-dropdown-item">Maintenance</a>
+                    <a href="#" class="mobile-dropdown-item">Repairs</a>
+                    <a href="#" class="mobile-dropdown-item">Customization</a>
+                    <a href="#" class="mobile-dropdown-item">Detailing</a>
+                </div>
+            </div>
+
+            <div class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" onclick="toggleDropdown(event, 'mobile-financing')">
+                    Financing ▼
+                </a>
+                <div class="mobile-dropdown-content" id="mobile-financing">
+                    <a href="#" class="mobile-dropdown-item">Auto Loans</a>
+                    <a href="#" class="mobile-dropdown-item">Lease Programs</a>
+                    <a href="#" class="mobile-dropdown-item">Credit Services</a>
+                    <a href="#" class="mobile-dropdown-item">Apply Online</a>
+                </div>
+            </div>
+
+            <div class="mobile-nav-item">
+                <a href="#contact" class="mobile-nav-link">Schedule Test Drive</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Premium Auto Sales</h1>
+        <p>Your premier destination for luxury and performance vehicles. Experience excellence in every drive with our extensive collection of new and certified pre-owned vehicles.</p>
+    </section>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        function toggleDropdown(event, dropdownId) {
+            event.preventDefault();
+            const dropdown = document.getElementById(dropdownId);
+            
+            // Close all other dropdowns
+            const allDropdowns = document.querySelectorAll('.mobile-dropdown-content');
+            allDropdowns.forEach(d => {
+                if (d.id !== dropdownId) {
+                    d.classList.remove('active');
+                }
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!mobileMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

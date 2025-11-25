@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Wardrobe · Dynamic Hero Suite</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --hero-accent: #67e8f9;
+    }
+
+    body {
+      font-family: "Inter", "Satoshi", "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #030712;
+      min-height: 100vh;
+    }
+
+    #heroSection {
+      background-image: linear-gradient(135deg, #030712 0%, #082032 45%, #1f3a5f 100%);
+    }
+
+    .glass {
+      backdrop-filter: blur(18px);
+      background-color: rgb(15 23 42 / 0.75);
+    }
+
+    .glow-border {
+      box-shadow: 0 20px 70px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-image {
+      filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.6));
+    }
+  </style>
+</head>
+<body class="text-white antialiased">
+  <main class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+    <header class="mb-10 text-center">
+      <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Three hero modes · Automatically orchestrated</p>
+      <h1 class="mt-4 text-3xl md:text-4xl font-semibold text-slate-100">Lumen Wardrobe · Signature hero laboratory</h1>
+    </header>
+    <section id="heroSection" class="relative overflow-hidden rounded-3xl px-6 py-12 md:px-12 md:py-16 shadow-2xl transition-all duration-700">
+      <div class="absolute inset-0 opacity-40 mix-blend-screen pointer-events-none">
+        <div class="absolute -top-32 -right-10 w-80 h-80 bg-cyan-400 blur-[120px]"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-fuchsia-500 blur-[140px]"></div>
+      </div>
+      <div class="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+        <div id="heroContent" class="space-y-8 transition-all duration-500">
+          <div class="flex flex-wrap items-center gap-4 text-xs uppercase tracking-[0.3em] text-slate-300">
+            <span id="heroBadge" class="rounded-full px-4 py-1 text-[0.65rem] font-semibold bg-white/10 border border-white/20">Image hero · Atelier denim</span>
+            <span class="text-slate-400">Auto-rotating experiences</span>
+          </div>
+          <div class="space-y-5">
+            <p id="heroTagline" class="text-sm font-semibold text-slate-200">Editorial silhouettes · Image-first impact</p>
+            <h2 id="heroTitle" class="text-4xl md:text-5xl xl:text-6xl font-semibold leading-tight">Sculpted silhouettes for the city stride</h2>
+            <p id="heroDescription" class="text-lg text-slate-200/90 max-w-2xl">Precision-cut denim and leather-laced layers curated for decisive wardrobes that move before the crowd does.</p>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <button id="heroPrimaryCta" type="button" class="px-6 py-3 rounded-full text-sm font-semibold shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Shop the Studio Edit
+            </button>
+            <button id="heroSecondaryCta" type="button" class="px-6 py-3 rounded-full text-sm font-semibold border border-white/30 bg-white/5 hover:bg-white/10 transition">
+              Preview Lookbook
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-10 text-sm text-slate-300">
+            <div>
+              <p id="heroStatValue" class="text-4xl font-semibold text-white">24</p>
+              <p id="heroStatLabel" class="uppercase tracking-[0.3em] text-xs">Looks mastered</p>
+            </div>
+            <div class="space-y-2">
+              <p class="text-xs tracking-[0.3em] uppercase text-slate-400">Next release</p>
+              <p id="heroNextRelease" class="text-lg text-white">May 28 · 09:00 GMT</p>
+            </div>
+          </div>
+        </div>
+        <div id="heroVisual" class="relative transition-all duration-500">
+          <div class="glass rounded-2xl p-4 md:p-6 glow-border border border-white/5">
+            <div class="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.3em] text-slate-300">
+              <span id="heroVisualLabel">Look 01 · Indigo Vault</span>
+              <span class="text-slate-500">Wardrobe pulse</span>
+            </div>
+            <div class="mt-6">
+              <img id="heroImage" class="w-full rounded-2xl object-cover hero-image aspect-[3/4]" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Editorial fashion look" loading="lazy" />
+            </div>
+            <div class="mt-6 grid gap-4 text-sm text-slate-200">
+              <div class="flex items-center justify-between">
+                <span>Fabrication tier</span>
+                <span id="heroFabric" class="font-semibold">Selvedge + Vegan Leather</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Stylist cue</span>
+                <span id="heroCue" class="font-semibold text-cyan-200">Contrast the understatement</span>
+              </div>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center gap-3 glass border border-white/10 px-5 py-3 rounded-full text-[0.65rem] uppercase tracking-[0.4em] text-slate-200 absolute -left-6 -bottom-6">
+            <div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>
+            <span id="heroTicker">Image · Text · Appearance rotation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const heroData = [
+      {
+        category: "Image hero · Atelier denim",
+        tagline: "Editorial silhouettes · Image-first impact",
+        title: "Sculpted silhouettes for the city stride",
+        description: "Precision-cut denim and leather-laced layers curated for decisive wardrobes that move before the crowd does.",
+        primaryCta: "Shop the Studio Edit",
+        secondaryCta: "Preview Lookbook",
+        statValue: "24",
+        statLabel: "Looks mastered",
+        nextRelease: "May 28 · 09:00 GMT",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+        visualLabel: "Look 01 · Indigo Vault",
+        fabric: "Selvedge + Vegan Leather",
+        cue: "Contrast the understatement",
+        accent: "#67e8f9",
+        background: "linear-gradient(135deg, #030712 0%, #082032 45%, #1f3a5f 100%)",
+        primaryButtonBackground: "linear-gradient(120deg, #67e8f9, #22d3ee)",
+        primaryButtonText: "#020617",
+        primaryButtonShadow: "0 20px 40px rgba(103, 232, 249, 0.25)",
+        secondaryButtonBorder: "rgba(103, 232, 249, 0.4)",
+        secondaryButtonText: "#e2e8f0",
+        secondaryButtonBackground: "rgba(15, 23, 42, 0.4)",
+        ticker: "Image hero in motion"
+      },
+      {
+        category: "Text hero · Manifesto drop",
+        tagline: "Statement-first copy",
+        title: "Words that fit sharper than seams",
+        description: "Minimalist prose to headline capsule announcements and nourish editorial mood boards in seconds.",
+        primaryCta: "Read the Manifesto",
+        secondaryCta: "Request Styling Memo",
+        statValue: "03",
+        statLabel: "Manifests live",
+        nextRelease: "June 02 · 08:00 GMT",
+        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80",
+        visualLabel: "Verse 02 · Quiet Alloy",
+        fabric: "Mercerized Cotton",
+        cue: "Layer tonal typography",
+        accent: "#c084fc",
+        background: "linear-gradient(135deg, #1a103d 0%, #2d1f5c 50%, #120e1f 100%)",
+        primaryButtonBackground: "linear-gradient(120deg, #c084fc, #a855f7)",
+        primaryButtonText: "#0f0a1f",
+        primaryButtonShadow: "0 20px 40px rgba(192, 132, 252, 0.35)",
+        secondaryButtonBorder: "rgba(255, 255, 255, 0.35)",
+        secondaryButtonText: "#f8fafc",
+        secondaryButtonBackground: "rgba(255, 255, 255, 0.08)",
+        ticker: "Text hero takes over"
+      },
+      {
+        category: "Appearance hero · Luxe athleisure",
+        tagline: "Color + texture modulation",
+        title: "Effortless forms for the off-duty brief",
+        description: "Clean athleisure architecture that slips from studio floor to late-night runway with one layer.",
+        primaryCta: "Build Your Capsule",
+        secondaryCta: "Book Digital Fitting",
+        statValue: "12",
+        statLabel: "Looks refreshed",
+        nextRelease: "June 12 · 07:30 GMT",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80",
+        visualLabel: "Form 07 · Lumen Drift",
+        fabric: "Recycled Tech Knit",
+        cue: "Dial up tonal contrast",
+        accent: "#fbbf24",
+        background: "linear-gradient(135deg, #1f2608 0%, #4a3000 60%, #0f0a03 100%)",
+        primaryButtonBackground: "linear-gradient(120deg, #fbbf24, #f59e0b)",
+        primaryButtonText: "#1c1404",
+        primaryButtonShadow: "0 20px 40px rgba(251, 191, 36, 0.35)",
+        secondaryButtonBorder: "rgba(251, 191, 36, 0.4)",
+        secondaryButtonText: "#fef3c7",
+        secondaryButtonBackground: "rgba(251, 191, 36, 0.08)",
+        ticker: "Appearance hero refresh"
+      }
+    ];
+
+    const heroSection = document.getElementById('heroSection');
+    const heroContent = document.getElementById('heroContent');
+    const heroVisual = document.getElementById('heroVisual');
+    const heroBadge = document.getElementById('heroBadge');
+    const heroTagline = document.getElementById('heroTagline');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroDescription = document.getElementById('heroDescription');
+    const heroPrimaryCta = document.getElementById('heroPrimaryCta');
+    const heroSecondaryCta = document.getElementById('heroSecondaryCta');
+    const heroStatValue = document.getElementById('heroStatValue');
+    const heroStatLabel = document.getElementById('heroStatLabel');
+    const heroNextRelease = document.getElementById('heroNextRelease');
+    const heroImage = document.getElementById('heroImage');
+    const heroVisualLabel = document.getElementById('heroVisualLabel');
+    const heroFabric = document.getElementById('heroFabric');
+    const heroCue = document.getElementById('heroCue');
+    const heroTicker = document.getElementById('heroTicker');
+
+    let heroIndex = 0;
+    let heroTimer;
+    const intervalMs = 6000;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const applyHero = (data) => {
+      heroBadge.textContent = data.category;
+      heroBadge.style.background = `${data.accent}1a`;
+      heroBadge.style.borderColor = `${data.accent}40`;
+      heroBadge.style.color = '#0f172a';
+
+      heroTagline.textContent = data.tagline;
+      heroTitle.textContent = data.title;
+      heroDescription.textContent = data.description;
+      heroPrimaryCta.textContent = data.primaryCta;
+      heroSecondaryCta.textContent = data.secondaryCta;
+      heroStatValue.textContent = data.statValue;
+      heroStatLabel.textContent = data.statLabel;
+      heroNextRelease.textContent = data.nextRelease;
+      heroImage.src = data.image;
+      heroVisualLabel.textContent = data.visualLabel;
+      heroFabric.textContent = data.fabric;
+      heroCue.textContent = data.cue;
+      heroCue.style.color = data.accent;
+      heroTicker.textContent = data.ticker;
+
+      heroSection.style.backgroundImage = data.background;
+      heroPrimaryCta.style.background = data.primaryButtonBackground;
+      heroPrimaryCta.style.color = data.primaryButtonText;
+      heroPrimaryCta.style.boxShadow = data.primaryButtonShadow;
+      heroSecondaryCta.style.borderColor = data.secondaryButtonBorder;
+      heroSecondaryCta.style.color = data.secondaryButtonText;
+      heroSecondaryCta.style.background = data.secondaryButtonBackground;
+    };
+
+    const animateHero = (index) => {
+      heroContent.classList.add('opacity-0', 'translate-y-2');
+      heroVisual.classList.add('opacity-0', 'scale-95');
+
+      setTimeout(() => {
+        applyHero(heroData[index]);
+        requestAnimationFrame(() => {
+          heroContent.classList.remove('opacity-0', 'translate-y-2');
+          heroVisual.classList.remove('opacity-0', 'scale-95');
+        });
+      }, 350);
+    };
+
+    const startCycle = () => {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        heroIndex = (heroIndex + 1) % heroData.length;
+        animateHero(heroIndex);
+      }, intervalMs);
+    };
+
+    applyHero(heroData[0]);
+
+    if (!prefersReducedMotion.matches) {
+      startCycle();
+    }
+
+    prefersReducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        clearInterval(heroTimer);
+      } else {
+        startCycle();
+      }
+    });
+
+    heroSection.addEventListener('mouseenter', () => {
+      clearInterval(heroTimer);
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      if (!prefersReducedMotion.matches) {
+        startCycle();
+      }
+    });
+  </script>
+</body>
+</html>

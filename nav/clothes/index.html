@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE Retail - Premium Clothing</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .dropdown-menu {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        /* Hide scrollbar for horizontal scrolling areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+
+  <nav class="bg-gray-50 font-sans antialiased text-gray-800">   
+    <!-- Announcement Bar -->
+    <div class="bg-gray-900 text-white text-xs py-2 text-center font-medium tracking-wide">
+        <p>FREE SHIPPING ON ORDERS OVER $150 | FREE RETURNS</p>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <!-- Top Section: Logo, Search, Actions -->
+        <div class="container mx-auto px-4 lg:px-8 py-4 flex items-center justify-between">
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-gray-600 focus:outline-none p-2">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Logo -->
+            <div class="flex-shrink-0 flex items-center justify-center lg:justify-start w-full lg:w-auto">
+                <a href="#" class="text-3xl font-bold tracking-tighter text-gray-900">LUXE<span class="text-indigo-600">.</span></a>
+            </div>
+
+            <!-- Desktop Search Bar -->
+            <div class="hidden lg:flex flex-1 max-w-xl mx-8 relative">
+                <input type="text" placeholder="Search for products, brands and more..." class="w-full bg-gray-100 border-none rounded-full py-2.5 pl-4 pr-12 focus:ring-2 focus:ring-indigo-200 focus:bg-white transition-colors text-sm">
+                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-indigo-600">
+                    <i class="fas fa-search text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Icons -->
+            <div class="hidden lg:flex items-center space-x-6">
+                <a href="#" class="text-gray-600 hover:text-indigo-600 flex flex-col items-center group">
+                    <i class="far fa-user text-xl mb-1"></i>
+                    <span class="text-xs font-medium">Account</span>
+                </a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600 flex flex-col items-center group">
+                    <i class="far fa-heart text-xl mb-1"></i>
+                    <span class="text-xs font-medium">Wishlist</span>
+                </a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600 flex flex-col items-center group relative">
+                    <i class="fas fa-shopping-bag text-xl mb-1"></i>
+                    <span class="absolute -top-1 right-1 bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+                    <span class="text-xs font-medium">Cart</span>
+                </a>
+            </div>
+
+            <!-- Mobile Search & Cart Icons (Visible on mobile) -->
+            <div class="lg:hidden absolute right-4 flex items-center space-x-4">
+                <button class="text-gray-600"><i class="fas fa-search text-xl"></i></button>
+                <a href="#" class="text-gray-600 relative">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation Links (Desktop) -->
+        <nav class="hidden lg:block border-t border-gray-100">
+            <div class="container mx-auto px-8">
+                <ul class="flex justify-center space-x-8 text-sm font-semibold tracking-wide">
+                    
+                    <!-- New Arrivals -->
+                    <li class="group py-4">
+                        <a href="#" class="hover:text-indigo-600 border-b-2 border-transparent hover:border-indigo-600 pb-1 transition-colors">NEW ARRIVALS</a>
+                    </li>
+
+                    <!-- Women Dropdown (Mega Menu) -->
+                    <li class="group py-4 static">
+                        <a href="#" class="hover:text-indigo-600 border-b-2 border-transparent group-hover:border-indigo-600 pb-1 transition-colors flex items-center">
+                            WOMEN <i class="fas fa-chevron-down text-xs ml-1 text-gray-400"></i>
+                        </a>
+                        
+                        <!-- Mega Menu Content -->
+                        <div class="absolute left-0 w-full bg-white shadow-lg border-t border-gray-100 invisible opacity-0 transform translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-40 top-full">
+                            <div class="container mx-auto px-8 py-8">
+                                <div class="grid grid-cols-4 gap-8">
+                                    <!-- Column 1 -->
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Clothing</h3>
+                                        <ul class="space-y-2 text-gray-600">
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Dresses</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Tops & Tees</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Coats & Jackets</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Jeans</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Sweaters</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Activewear</a></li>
+                                        </ul>
+                                    </div>
+                                    <!-- Column 2 -->
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Shoes</h3>
+                                        <ul class="space-y-2 text-gray-600">
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Sneakers</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Boots</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Heels</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Flats</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Sandals</a></li>
+                                        </ul>
+                                    </div>
+                                    <!-- Column 3 -->
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Accessories</h3>
+                                        <ul class="space-y-2 text-gray-600">
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Bags & Purses</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Jewelry</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Belts</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Sunglasses</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Scarves & Hats</a></li>
+                                        </ul>
+                                    </div>
+                                    <!-- Column 4 (Image) -->
+                                    <div class="relative overflow-hidden rounded-lg group/img">
+                                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Women's Collection" class="w-full h-64 object-cover transform group-hover/img:scale-105 transition-transform duration-700">
+                                        <div class="absolute inset-0 bg-black/20 flex items-end p-6">
+                                            <div>
+                                                <p class="text-white font-bold text-lg">Summer Collection</p>
+                                                <a href="#" class="text-white text-sm underline mt-1 inline-block hover:text-indigo-200">Shop Now</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Men Dropdown (Mega Menu) -->
+                    <li class="group py-4 static">
+                        <a href="#" class="hover:text-indigo-600 border-b-2 border-transparent group-hover:border-indigo-600 pb-1 transition-colors flex items-center">
+                            MEN <i class="fas fa-chevron-down text-xs ml-1 text-gray-400"></i>
+                        </a>
+                        
+                         <!-- Mega Menu Content -->
+                         <div class="absolute left-0 w-full bg-white shadow-lg border-t border-gray-100 invisible opacity-0 transform translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-40 top-full">
+                            <div class="container mx-auto px-8 py-8">
+                                <div class="grid grid-cols-4 gap-8">
+                                    <!-- Column 1 -->
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Clothing</h3>
+                                        <ul class="space-y-2 text-gray-600">
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">T-Shirts</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Shirts</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Pants & Chinos</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Jeans</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Suits & Blazers</a></li>
+                                        </ul>
+                                    </div>
+                                    <!-- Column 2 -->
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Shoes</h3>
+                                        <ul class="space-y-2 text-gray-600">
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Sneakers</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Boots</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Formal Shoes</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Loafers</a></li>
+                                        </ul>
+                                    </div>
+                                    <!-- Column 3 -->
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Accessories</h3>
+                                        <ul class="space-y-2 text-gray-600">
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Watches</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Bags & Wallets</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Belts</a></li>
+                                            <li><a href="#" class="hover:text-indigo-600 hover:translate-x-1 transition-transform inline-block">Sunglasses</a></li>
+                                        </ul>
+                                    </div>
+                                    <!-- Column 4 (Image) -->
+                                    <div class="relative overflow-hidden rounded-lg group/img">
+                                        <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Men's Collection" class="w-full h-64 object-cover transform group-hover/img:scale-105 transition-transform duration-700">
+                                        <div class="absolute inset-0 bg-black/20 flex items-end p-6">
+                                            <div>
+                                                <p class="text-white font-bold text-lg">New Season</p>
+                                                <a href="#" class="text-white text-sm underline mt-1 inline-block hover:text-indigo-200">Discover</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Kids -->
+                    <li class="group py-4">
+                        <a href="#" class="hover:text-indigo-600 border-b-2 border-transparent hover:border-indigo-600 pb-1 transition-colors">KIDS</a>
+                    </li>
+
+                    <!-- Collections Dropdown -->
+                    <li class="group py-4 relative">
+                        <a href="#" class="hover:text-indigo-600 border-b-2 border-transparent group-hover:border-indigo-600 pb-1 transition-colors flex items-center">
+                            COLLECTIONS <i class="fas fa-chevron-down text-xs ml-1 text-gray-400"></i>
+                        </a>
+                        <div class="absolute left-0 w-56 bg-white shadow-lg border border-gray-100 rounded-b-lg mt-0 invisible opacity-0 transform translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 z-40 top-full">
+                            <ul class="py-2">
+                                <li><a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Summer 2024</a></li>
+                                <li><a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Winter Essentials</a></li>
+                                <li><a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Designer Collabs</a></li>
+                                <li><a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-50 hover:text-indigo-600">Sustainable Edit</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Sale -->
+                    <li class="group py-4">
+                        <a href="#" class="text-red-600 hover:text-red-700 font-bold border-b-2 border-transparent hover:border-red-600 pb-1 transition-colors">SALE</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay (Hidden by default) -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/50 transition-opacity opacity-0"></div>
+        
+        <!-- Sidebar -->
+        <div id="mobile-menu-sidebar" class="absolute left-0 top-0 bottom-0 w-[85%] max-w-xs bg-white shadow-xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+            
+            <!-- Header -->
+            <div class="p-4 border-b border-gray-100 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-gray-900">LUXE<span class="text-indigo-600">.</span></a>
+                <button id="close-menu-btn" class="text-gray-500 hover:text-red-500 p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Content -->
+            <div class="flex-1 overflow-y-auto">
+                
+                <!-- Tabs for categories could go here, but we'll use a list for simplicity -->
+                <div class="flex border-b border-gray-200">
+                    <button class="flex-1 py-3 text-center font-bold text-indigo-600 border-b-2 border-indigo-600">Menu</button>
+                    <button class="flex-1 py-3 text-center font-medium text-gray-500">Account</button>
+                </div>
+
+                <ul class="p-4 space-y-1">
+                    <li>
+                        <a href="#" class="block py-3 px-2 text-gray-800 font-medium border-b border-gray-50">New Arrivals</a>
+                    </li>
+                    
+                    <!-- Mobile Dropdown: Women -->
+                    <li class="border-b border-gray-50">
+                        <button class="w-full flex justify-between items-center py-3 px-2 text-gray-800 font-medium focus:outline-none group" onclick="toggleMobileDropdown('mobile-women')">
+                            <span>Women</span>
+                            <i id="icon-mobile-women" class="fas fa-plus text-xs text-gray-400 transition-transform"></i>
+                        </button>
+                        <div id="mobile-women" class="hidden pl-4 pb-2 bg-gray-50 rounded-md mb-2">
+                            <a href="#" class="block py-2 text-sm text-gray-600">Clothing</a>
+                            <a href="#" class="block py-2 text-sm text-gray-600">Shoes</a>
+                            <a href="#" class="block py-2 text-sm text-gray-600">Accessories</a>
+                            <a href="#" class="block py-2 text-sm text-gray-600 font-bold text-indigo-600">Shop All Women</a>
+                        </div>
+                    </li>
+
+                    <!-- Mobile Dropdown: Men -->
+                    <li class="border-b border-gray-50">
+                        <button class="w-full flex justify-between items-center py-3 px-2 text-gray-800 font-medium focus:outline-none" onclick="toggleMobileDropdown('mobile-men')">
+                            <span>Men</span>
+                            <i id="icon-mobile-men" class="fas fa-plus text-xs text-gray-400 transition-transform"></i>
+                        </button>
+                        <div id="mobile-men" class="hidden pl-4 pb-2 bg-gray-50 rounded-md mb-2">
+                            <a href="#" class="block py-2 text-sm text-gray-600">Clothing</a>
+                            <a href="#" class="block py-2 text-sm text-gray-600">Shoes</a>
+                            <a href="#" class="block py-2 text-sm text-gray-600">Accessories</a>
+                            <a href="#" class="block py-2 text-sm text-gray-600 font-bold text-indigo-600">Shop All Men</a>
+                        </div>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-3 px-2 text-gray-800 font-medium border-b border-gray-50">Kids</a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-3 px-2 text-gray-800 font-medium border-b border-gray-50">Collections</a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-3 px-2 text-red-600 font-bold">Sale</a>
+                    </li>
+                </ul>
+                
+                <!-- Mobile Footer Actions -->
+                <div class="p-4 mt-4 bg-gray-50">
+                    <a href="#" class="flex items-center text-gray-600 mb-4">
+                        <i class="fas fa-user w-6 text-center mr-2"></i> My Account
+                    </a>
+                    <a href="#" class="flex items-center text-gray-600 mb-4">
+                        <i class="fas fa-heart w-6 text-center mr-2"></i> Wishlist
+                    </a>
+                    <a href="#" class="flex items-center text-gray-600">
+                        <i class="fas fa-question-circle w-6 text-center mr-2"></i> Help & Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    </nav>
+    <!-- Main Content Placeholder -->
+
+    <script>
+        // Mobile Menu Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileMenuSidebar = document.getElementById('mobile-menu-sidebar');
+
+        // Open Mobile Menu
+        mobileMenuBtn.addEventListener('click', () => {
+            document.body.style.overflow = 'hidden'; // Prevent body scroll
+            mobileMenu.classList.remove('hidden');
+            // Small timeout to allow display:block to apply before transition
+            setTimeout(() => {
+                mobileMenuBackdrop.classList.remove('opacity-0');
+                mobileMenuSidebar.classList.remove('-translate-x-full');
+            }, 10);
+        });
+
+        // Close Mobile Menu
+        function closeMobileMenu() {
+            document.body.style.overflow = ''; // Restore body scroll
+            mobileMenuBackdrop.classList.add('opacity-0');
+            mobileMenuSidebar.classList.add('-translate-x-full');
+            
+            // Wait for transition to finish before hiding
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 300);
+        }
+
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+
+        // Mobile Dropdown Toggle
+        function toggleMobileDropdown(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            }
+        }
+    </script>
+</body>
+</html>

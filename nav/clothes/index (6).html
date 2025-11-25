@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clothing Retail - Mega Navbar</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    /* Basic scrollbar styling for dropdown panels */
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.8);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!-- NAVBAR WRAPPER -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-4">
+        <!-- LEFT: LOGO -->
+        <div class="flex items-center gap-6 flex-shrink-0">
+          <a href="#" class="flex items-center gap-2">
+            <div class="h-9 w-9 rounded-full bg-slate-900 flex items-center justify-center text-white text-lg font-semibold tracking-tight">
+              CR
+            </div>
+            <div class="hidden sm:flex flex-col leading-tight">
+              <span class="text-base font-semibold tracking-tight uppercase">Clothery</span>
+              <span class="text-xs text-slate-500 tracking-[0.18em] uppercase">Retail Studio</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- CENTER: PRIMARY NAV (DESKTOP) -->
+        <div class="hidden lg:flex flex-1 items-stretch justify-center">
+          <ul class="flex gap-4 xl:gap-6 text-sm font-medium">
+            <!-- Women -->
+            <li class="relative group">
+              <button type="button" class="flex items-center gap-1 px-3 py-2 rounded-full text-slate-800 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-expanded="false" data-nav-trigger="women">
+                <span>Women</span>
+                <svg class="h-4 w-4 text-slate-400 group-hover:text-slate-500 transition-colors" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <!-- Mega Panel -->
+              <div data-nav-panel="women" class="invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[720px] max-w-[90vw]">
+                <div class="rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 p-6 grid grid-cols-12 gap-6">
+                  <!-- Column 1 -->
+                  <div class="col-span-5 border-r border-slate-100 pr-6">
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Featured</h3>
+                    <div class="mt-4 space-y-4 text-sm">
+                      <a href="#" class="flex items-center justify-between rounded-xl px-3 py-3 hover:bg-slate-50 group/feature">
+                        <div>
+                          <p class="font-medium text-slate-900 group-hover/feature:text-slate-950">Spring Capsule Wardrobe</p>
+                          <p class="text-xs text-slate-500 mt-0.5">Curated looks built from 12 essential pieces.</p>
+                        </div>
+                        <span class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">New</span>
+                      </a>
+                      <a href="#" class="flex items-center justify-between rounded-xl px-3 py-3 hover:bg-slate-50 group/feature">
+                        <div>
+                          <p class="font-medium text-slate-900 group-hover/feature:text-slate-950">Occasion Edit</p>
+                          <p class="text-xs text-slate-500 mt-0.5">Eveningwear, tailored suits and statement dresses.</p>
+                        </div>
+                      </a>
+                      <a href="#" class="flex items-center justify-between rounded-xl px-3 py-3 hover:bg-slate-50 group/feature">
+                        <div>
+                          <p class="font-medium text-slate-900 group-hover/feature:text-slate-950">Essential Denim</p>
+                          <p class="text-xs text-slate-500 mt-0.5">Wide-leg, barrel, straight and slim fits.</p>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Lookbook</span>
+                      </a>
+                    </div>
+                  </div>
+                  <!-- Column 2 -->
+                  <div class="col-span-4 border-r border-slate-100 pr-6">
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Clothing</h3>
+                    <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Dresses</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Tops & Blouses</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Tailoring</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Knitwear</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Denim</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Outerwear</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Loungewear</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Activewear</a>
+                    </div>
+                  </div>
+                  <!-- Column 3 -->
+                  <div class="col-span-3">
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Accessories</h3>
+                    <div class="mt-4 space-y-3 text-sm">
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Bags</span>
+                        <span class="text-[11px] text-slate-400">Leather, canvas</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Shoes</span>
+                        <span class="text-[11px] text-slate-400">Heels, flats, boots</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Jewellery</span>
+                        <span class="text-[11px] text-slate-400">Fine & fashion</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Scarves & Wraps</span>
+                        <span class="text-[11px] text-slate-400">Silk, wool, cashmere</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Men -->
+            <li class="relative group">
+              <button type="button" class="flex items-center gap-1 px-3 py-2 rounded-full text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-expanded="false" data-nav-trigger="men">
+                <span>Men</span>
+                <svg class="h-4 w-4 text-slate-400 group-hover:text-slate-500 transition-colors" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div data-nav-panel="men" class="invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[640px] max-w-[90vw]">
+                <div class="rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 p-6 grid grid-cols-12 gap-6">
+                  <div class="col-span-6 border-r border-slate-100 pr-6">
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Tailoring</h3>
+                    <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Suits</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Blazers</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Formal Shirts</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Trousers</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Outerwear</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Knitwear</a>
+                    </div>
+                  </div>
+                  <div class="col-span-6">
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Weekend</h3>
+                    <div class="mt-4 space-y-3 text-sm">
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Everyday Essentials</span>
+                        <span class="text-[11px] text-slate-400">Tees, polos, chinos</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Denim Studio</span>
+                        <span class="text-[11px] text-slate-400">Fits & washes</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Footwear</span>
+                        <span class="text-[11px] text-slate-400">Loafers, sneakers, boots</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Accessories</span>
+                        <span class="text-[11px] text-slate-400">Belts, bags, small leather</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Kids -->
+            <li class="relative group">
+              <button type="button" class="flex items-center gap-1 px-3 py-2 rounded-full text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-expanded="false" data-nav-trigger="kids">
+                <span>Kids</span>
+                <svg class="h-4 w-4 text-slate-400 group-hover:text-slate-500 transition-colors" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div data-nav-panel="kids" class="invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[520px] max-w-[90vw]">
+                <div class="rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 p-6 grid grid-cols-12 gap-6">
+                  <div class="col-span-7 border-r border-slate-100 pr-6">
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">By Age</h3>
+                    <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Baby 0–2 yrs</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Toddler 2–4 yrs</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Girls 4–12 yrs</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Boys 4–12 yrs</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Teens 12–16 yrs</a>
+                    </div>
+                  </div>
+                  <div class="col-span-5">
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">Highlights</h3>
+                    <div class="mt-4 space-y-3 text-sm">
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Back to School</span>
+                        <span class="text-[11px] text-amber-600 font-semibold">Featured</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Playwear</span>
+                        <span class="text-[11px] text-slate-400">Durable basics</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-slate-900">
+                        <span>Outerwear</span>
+                        <span class="text-[11px] text-slate-400">Rain & cold weather</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- New In -->
+            <li class="relative group">
+              <button type="button" class="flex items-center gap-1 px-3 py-2 rounded-full text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-expanded="false" data-nav-trigger="new">
+                <span>New In</span>
+                <svg class="h-4 w-4 text-slate-400 group-hover:text-slate-500 transition-colors" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div data-nav-panel="new" class="invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[520px] max-w-[90vw]">
+                <div class="rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 p-6 grid grid-cols-2 gap-6">
+                  <div>
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">This Week</h3>
+                    <div class="mt-4 space-y-3 text-sm">
+                      <a href="#" class="flex flex-col gap-0.5 hover:text-slate-900">
+                        <span>Modern Minimal</span>
+                        <span class="text-[11px] text-slate-500">Monochrome sets and soft tailoring.</span>
+                      </a>
+                      <a href="#" class="flex flex-col gap-0.5 hover:text-slate-900">
+                        <span>Color Studio</span>
+                        <span class="text-[11px] text-slate-500">Seasonal colour refresh.</span>
+                      </a>
+                      <a href="#" class="flex flex-col gap-0.5 hover:text-slate-900">
+                        <span>Resort Preview</span>
+                        <span class="text-[11px] text-slate-500">Lightweight pieces for warmer days.</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">By Category</h3>
+                    <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                      <a href="#" class="text-slate-700 hover:text-slate-900">New Clothing</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">New Accessories</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">New Shoes</a>
+                      <a href="#" class="text-slate-700 hover:text-slate-900">Limited Editions</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Sale -->
+            <li class="relative group">
+              <button type="button" class="flex items-center gap-1 px-3 py-2 rounded-full text-rose-600 hover:text-rose-700 hover:bg-rose-50 transition-colors" aria-expanded="false" data-nav-trigger="sale">
+                <span>Sale</span>
+                <svg class="h-4 w-4 text-rose-300 group-hover:text-rose-400 transition-colors" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div data-nav-panel="sale" class="invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[520px] max-w-[90vw]">
+                <div class="rounded-2xl border border-rose-100 bg-white shadow-xl shadow-rose-200/40 p-6 grid grid-cols-2 gap-6">
+                  <div>
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-rose-500 uppercase">Women</h3>
+                    <div class="mt-4 space-y-2 text-sm">
+                      <a href="#" class="flex justify-between hover:text-rose-700">
+                        <span>Clothing</span>
+                        <span class="text-[11px] font-semibold text-rose-600">Up to 50% off</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-rose-700">
+                        <span>Shoes</span>
+                        <span class="text-[11px] font-semibold text-rose-600">Up to 40% off</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-rose-700">
+                        <span>Accessories</span>
+                        <span class="text-[11px] font-semibold text-rose-600">Extra 20% off</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-xs font-semibold tracking-[0.2em] text-rose-500 uppercase">Men & Kids</h3>
+                    <div class="mt-4 space-y-2 text-sm">
+                      <a href="#" class="flex justify-between hover:text-rose-700">
+                        <span>Menswear</span>
+                        <span class="text-[11px] font-semibold text-rose-600">Up to 40% off</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-rose-700">
+                        <span>Kids</span>
+                        <span class="text-[11px] font-semibold text-rose-600">Up to 30% off</span>
+                      </a>
+                      <a href="#" class="flex justify-between hover:text-rose-700">
+                        <span>Last Chance</span>
+                        <span class="text-[11px] font-semibold text-rose-600">Final reductions</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- RIGHT: SEARCH + ICONS -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Search (desktop and medium) -->
+          <div class="hidden md:flex items-center min-w-[220px] lg:min-w-[260px]"><label class="relative w-full">
+              <span class="absolute inset-y-0 left-3 flex items-center">
+                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M9.167 4.167a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M14.167 14.167L16.667 16.667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <input type="search" placeholder="Search products" class="w-full rounded-full border border-slate-200 bg-slate-50/60 pl-9 pr-3 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition" />
+            </label></div>
+
+          <!-- Icons -->
+          <div class="flex items-center gap-1 sm:gap-2">
+            <button type="button" class="hidden sm:inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white transition">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 13a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6 20a6 6 0 1112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Sign in</span>
+            </button>
+
+            <button type="button" class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-900 hover:text-white transition" aria-label="Favourite items">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12.1 5.3L12 5.4l-.1-.1a4.25 4.25 0 00-6.01.03 4.25 4.25 0 00.03 6.01L12 17.4l6.08-6.06a4.25 4.25 0 00.03-6.01 4.25 4.25 0 00-6.01-.03z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="absolute -top-1 -right-0 inline-flex items-center justify-center rounded-full bg-rose-500 px-1.5 text-[10px] font-semibold text-white">3</span>
+            </button>
+
+            <button type="button" class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-900 hover:text-white transition" aria-label="Shopping bag">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9h12l-.8 9.2A1.5 1.5 0 0115.7 20H8.3a1.5 1.5 0 01-1.5-1.8L6 9z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9 9a3 3 0 016 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="absolute -top-1 -right-0 inline-flex items-center justify-center rounded-full bg-slate-900 px-1.5 text-[10px] font-semibold text-white">2</span>
+            </button>
+
+            <!-- Mobile search icon -->
+            <button type="button" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-900 hover:text-white transition" aria-label="Search" data-mobile-search-toggle>
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M9.167 4.167a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.167 14.167L16.667 16.667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <!-- Mobile menu button -->
+            <button type="button" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-900 hover:text-white transition" aria-label="Open navigation" data-mobile-menu-toggle>
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon="menu">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon="close">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile search bar -->
+      <div class="md:hidden pb-3 hidden" data-mobile-search-panel>
+        <label class="relative flex items-center">
+          <span class="absolute inset-y-0 left-3 flex items-center">
+            <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M9.167 4.167a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14.167 14.167L16.667 16.667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <input type="search" placeholder="Search products" class="w-full rounded-full border border-slate-200 bg-slate-50/60 pl-9 pr-3 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition" />
+        </label>
+      </div>
+
+      <!-- Mobile nav panel -->
+      <div class="lg:hidden pb-4 hidden" data-mobile-menu-panel>
+        <div class="rounded-2xl border border-slate-200 bg-white/80 shadow-md shadow-slate-900/5 p-3 space-y-1 text-sm max-h-[70vh] overflow-y-auto scrollbar-thin">
+          <!-- Sections -->
+          <div class="border-b border-slate-100 pb-2 mb-1">
+            <button class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-slate-800 hover:bg-slate-50" data-mobile-accordion-trigger="women">
+              <span>Women</span>
+              <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="none" aria-hidden="true" data-state="closed">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="mt-1 hidden space-y-1 pl-3 text-[13px] text-slate-600" data-mobile-accordion-panel="women">
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Spring Capsule Wardrobe</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Occasion Edit</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Essential Denim</a>
+              <div class="pt-1 text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">Clothing</div>
+              <div class="grid grid-cols-2 gap-1 pt-1">
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Dresses</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Tops & Blouses</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Tailoring</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Outerwear</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Denim</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Activewear</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-b border-slate-100 pb-2 mb-1">
+            <button class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-slate-800 hover:bg-slate-50" data-mobile-accordion-trigger="men">
+              <span>Men</span>
+              <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="none" aria-hidden="true" data-state="closed">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="mt-1 hidden space-y-1 pl-3 text-[13px] text-slate-600" data-mobile-accordion-panel="men">
+              <div class="text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">Tailoring</div>
+              <div class="grid grid-cols-2 gap-1 pt-1">
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Suits</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Blazers</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Formal Shirts</a>
+                <a href="#" class="rounded-lg px-2 py-1 hover:bg-slate-50">Trousers</a>
+              </div>
+              <div class="pt-2 text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">Weekend</div>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Everyday Essentials</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Denim Studio</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Footwear</a>
+            </div>
+          </div>
+
+          <div class="border-b border-slate-100 pb-2 mb-1">
+            <button class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-slate-800 hover:bg-slate-50" data-mobile-accordion-trigger="kids">
+              <span>Kids</span>
+              <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="none" aria-hidden="true" data-state="closed">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="mt-1 hidden space-y-1 pl-3 text-[13px] text-slate-600" data-mobile-accordion-panel="kids">
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Baby 0–2 yrs</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Toddler 2–4 yrs</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Girls 4–12 yrs</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Boys 4–12 yrs</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Teens 12–16 yrs</a>
+            </div>
+          </div>
+
+          <div class="border-b border-slate-100 pb-2 mb-1">
+            <button class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-slate-800 hover:bg-slate-50" data-mobile-accordion-trigger="new">
+              <span>New In</span>
+              <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="none" aria-hidden="true" data-state="closed">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="mt-1 hidden space-y-1 pl-3 text-[13px] text-slate-600" data-mobile-accordion-panel="new">
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Modern Minimal</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Color Studio</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">Resort Preview</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">New Clothing</a>
+              <a href="#" class="block rounded-lg px-2 py-1 hover:bg-slate-50">New Accessories</a>
+            </div>
+          </div>
+
+          <div>
+            <button class="flex w-full items-center justify-between rounded-xl bg-rose-50 px-3 py-2 text-left font-medium text-rose-700 hover:bg-rose-100" data-mobile-accordion-trigger="sale">
+              <span>Sale</span>
+              <svg class="h-4 w-4 text-rose-400" viewBox="0 0 20 20" fill="none" aria-hidden="true" data-state="closed">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="mt-1 hidden space-y-1 pl-3 text-[13px] text-rose-700" data-mobile-accordion-panel="sale">
+              <a href="#" class="flex justify-between rounded-lg px-2 py-1 hover:bg-rose-50">
+                <span>Women</span>
+                <span class="text-[11px] font-semibold text-rose-600">Up to 50% off</span>
+              </a>
+              <a href="#" class="flex justify-between rounded-lg px-2 py-1 hover:bg-rose-50">
+                <span>Men</span>
+                <span class="text-[11px] font-semibold text-rose-600">Up to 40% off</span>
+              </a>
+              <a href="#" class="flex justify-between rounded-lg px-2 py-1 hover:bg-rose-50">
+                <span>Kids</span>
+                <span class="text-[11px] font-semibold text-rose-600">Up to 30% off</span>
+              </a>
+              <a href="#" class="flex justify-between rounded-lg px-2 py-1 hover:bg-rose-50">
+                <span>Last Chance</span>
+                <span class="text-[11px] font-semibold text-rose-600">Final reductions</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Account actions -->
+          <div class="pt-3 mt-1 border-t border-slate-100 flex flex-col gap-2 text-[13px]">
+            <button class="flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-black">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 13a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6 20a6 6 0 1112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Sign in / Create account</span>
+            </button>
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <a href="#" class="hover:text-slate-700">Order tracking</a>
+              <a href="#" class="hover:text-slate-700">Store locator</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- PAGE CONTENT PLACEHOLDER -->
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+    <section class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="space-y-6">
+        <p class="text-xs font-semibold tracking-[0.3em] text-slate-500 uppercase">Flagship collection</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900">
+          A navigation system designed for modern retail.
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-xl">
+          This demo shows a scalable, responsive mega-navigation suitable for large clothing retailers. It supports desktop hover panels, mobile accordions, search integration and quick access to key commerce actions.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-black">
+            Explore womenswear
+          </button>
+          <button class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50">
+            Browse all categories
+          </button>
+        </div>
+        <dl class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200 max-w-md text-xs text-slate-600">
+          <div>
+            <dt class="font-semibold text-slate-900">Optimized</dt>
+            <dd class="mt-1">Responsive layouts for phones, tablets and large desktops.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-900">Scalable</dt>
+            <dd class="mt-1">Supports extensive category trees and campaign slots.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-900">Accessible</dt>
+            <dd class="mt-1">Keyboard-friendly triggers and focusable controls.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-slate-100 via-white to-slate-100"></div>
+        <div class="relative rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-[0_24px_80px_rgba(15,23,42,0.18)] flex flex-col gap-4">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span>Navigation preview</span>
+            <span>Desktop & mobile states</span>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="space-y-2 text-[11px] text-slate-600">
+              <p class="font-semibold text-slate-900 text-xs">Desktop</p>
+              <p>Hover over the main categories (Women, Men, Kids, New In, Sale) to reveal large content-rich panels with featured stories and subcategories.</p>
+              <p class="pt-1">This layout is ideal for extensive assortments and seasonal campaign storytelling.</p>
+            </div>
+            <div class="space-y-2 text-[11px] text-slate-600">
+              <p class="font-semibold text-slate-900 text-xs">Mobile</p>
+              <p>Use the menu button to open an accordion-style navigation with category groups, actions, and compact search.</p>
+              <p class="pt-1">Panels collapse independently to keep navigation quick and scannable on smaller screens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Utility functions
+    function toggleHidden(el, show) {
+      if (!el) return;
+      if (show) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    // Mobile menu toggle
+    (function () {
+      const menuToggle = document.querySelector('[data-mobile-menu-toggle]');
+      const menuPanel = document.querySelector('[data-mobile-menu-panel]');
+      if (!menuToggle || !menuPanel) return;
+
+      const icons = {
+        menu: menuToggle.querySelector('[data-icon="menu"]'),
+        close: menuToggle.querySelector('[data-icon="close"]'),
+      };
+
+      let open = false;
+
+      menuToggle.addEventListener('click', () => {
+        open = !open;
+        toggleHidden(menuPanel, open);
+        if (icons.menu && icons.close) {
+          toggleHidden(icons.menu, !open);
+          toggleHidden(icons.close, open);
+        }
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+
+      // Close on escape
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && open) {
+          open = false;
+          toggleHidden(menuPanel, false);
+          if (icons.menu && icons.close) {
+            toggleHidden(icons.menu, true);
+            toggleHidden(icons.close, false);
+          }
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
+    // Mobile search toggle
+    (function () {
+      const searchToggle = document.querySelector('[data-mobile-search-toggle]');
+      const searchPanel = document.querySelector('[data-mobile-search-panel]');
+      if (!searchToggle || !searchPanel) return;
+
+      let open = false;
+      searchToggle.addEventListener('click', () => {
+        open = !open;
+        toggleHidden(searchPanel, open);
+        searchToggle.setAttribute('aria-expanded', String(open));
+        if (open) {
+          const input = searchPanel.querySelector('input[type="search"]');
+          if (input) setTimeout(() => input.focus(), 50);
+        }
+      });
+    })();
+
+    // Mobile accordion panels
+    (function () {
+      const triggers = document.querySelectorAll('[data-mobile-accordion-trigger]');
+      if (!triggers.length) return;
+
+      triggers.forEach((trigger) => {
+        const id = trigger.getAttribute('data-mobile-accordion-trigger');
+        const panel = document.querySelector('[data-mobile-accordion-panel="' + id + '"]');
+        if (!panel) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = !panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', isOpen);
+
+          const icon = trigger.querySelector('svg[data-state]');
+          if (icon) {
+            if (isOpen) {
+              icon.setAttribute('data-state', 'closed');
+              icon.style.transform = 'rotate(0deg)';
+            } else {
+              icon.setAttribute('data-state', 'open');
+              icon.style.transform = 'rotate(180deg)';
+            }
+          }
+        });
+      });
+    })();
+
+    // Desktop: make dropdowns accessible on focus (not just hover)
+    (function () {
+      const triggers = document.querySelectorAll('[data-nav-trigger]');
+
+      triggers.forEach((trigger) => {
+        const id = trigger.getAttribute('data-nav-trigger');
+        const panel = document.querySelector('[data-nav-panel="' + id + '"]');
+        if (!panel) return;
+
+        let hideTimeout;
+
+        const showPanel = () => {
+          clearTimeout(hideTimeout);
+          panel.classList.remove('invisible', 'opacity-0', 'pointer-events-none');
+          trigger.setAttribute('aria-expanded', 'true');
+        };
+
+        const hidePanel = () => {
+          hideTimeout = setTimeout(() => {
+            panel.classList.add('invisible', 'opacity-0', 'pointer-events-none');
+            trigger.setAttribute('aria-expanded', 'false');
+          }, 80);
+        };
+
+        trigger.addEventListener('focus', showPanel);
+        trigger.addEventListener('blur', hidePanel);
+        panel.addEventListener('mouseenter', () => {
+          clearTimeout(hideTimeout);
+        });
+        panel.addEventListener('mouseleave', hidePanel);
+
+        // Close on Escape key when focus is within panel
+        panel.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            panel.classList.add('invisible', 'opacity-0', 'pointer-events-none');
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

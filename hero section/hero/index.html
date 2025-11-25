@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinnacle Hero</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background: radial-gradient(circle at top left, rgba(93,143,255,0.25), transparent 50%),
+                  radial-gradient(circle at bottom right, rgba(16,255,203,0.15), transparent 45%),
+                  #05060a;
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f5f5ff;
+      overflow-x: hidden;
+    }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 6vw, 5rem) clamp(2rem, 7vw, 5rem);
+    }
+    .blur-orb {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(88,133,255,0.55), rgba(88,133,255,0));
+      filter: blur(35px);
+      opacity: 0.65;
+      z-index: -1;
+    }
+    .blur-orb--1 {
+      top: -120px;
+      right: -80px;
+    }
+    .blur-orb--2 {
+      bottom: -180px;
+      left: -150px;
+      background: radial-gradient(circle, rgba(53,255,205,0.65), rgba(53,255,205,0));
+    }
+    .glass-panel {
+      backdrop-filter: blur(25px);
+      background-color: rgba(8,12,20,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .stat-card {
+      transition: transform 300ms ease, border-color 300ms ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(94,234,212,0.6);
+    }
+    .pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1px dashed rgba(94,234,212,0.5);
+      animation: pulse 6s linear infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="blur-orb blur-orb--1"></div>
+    <div class="blur-orb blur-orb--2"></div>
+
+    <div class="grid gap-12 xl:grid-cols-2 items-center">
+      <div class="space-y-8">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-1 text-xs uppercase tracking-[0.3em] text-white/70">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Quantum-grade delivery
+        </span>
+
+        <div class="space-y-6">
+          <h1 class="text-4xl sm:text-5xl xl:text-6xl font-semibold leading-tight">
+            Orchestrate intelligent experiences with <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400">hyper-contextual AI</span>
+          </h1>
+          <p class="text-lg text-white/70 max-w-2xl">
+            Launch production-ready intelligence stacks in days, not months. SynapseOS unifies data fabrics, reasoning engines, and adaptive UX primitives under a single programmable hero surface.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button class="glass-panel rounded-full px-8 py-3 text-base font-semibold text-white/90 border border-white/10 hover:border-cyan-300 transition">
+            Deploy a Pilot
+          </button>
+          <button class="rounded-full px-8 py-3 text-base font-semibold text-black bg-white hover:bg-slate-100 transition">
+            See Live Choreography
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="glass-panel stat-card rounded-2xl p-5 border border-white/5">
+            <p class="text-xs uppercase tracking-[0.3em] text-white/40">Latency</p>
+            <p class="text-3xl font-bold">38 ms</p>
+            <p class="text-sm text-white/60">Adaptive inference</p>
+          </div>
+          <div class="glass-panel stat-card rounded-2xl p-5 border border-white/5">
+            <p class="text-xs uppercase tracking-[0.3em] text-white/40">Coverage</p>
+            <p class="text-3xl font-bold">212%</p>
+            <p class="text-sm text-white/60">Signal coherence</p>
+          </div>
+          <div class="glass-panel stat-card rounded-2xl p-5 border border-white/5">
+            <p class="text-xs uppercase tracking-[0.3em] text-white/40">Savings</p>
+            <p class="text-3xl font-bold">$4.7M</p>
+            <p class="text-sm text-white/60">Ops automation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-[2.5rem] blur-3xl bg-gradient-to-br from-cyan-500/40 via-blue-500/20 to-purple-500/40 opacity-70"></div>
+        <div class="glass-panel relative z-10 rounded-[2.5rem] p-8 border border-white/10">
+          <div class="pulse-ring"></div>
+          <div class="grid gap-6">
+            <div>
+              <p class="text-sm uppercase tracking-[0.4em] text-white/40">Live orchestration</p>
+              <p class="text-4xl font-semibold mt-2">92.4% alignment</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 p-4 flex items-center justify-between">
+              <div>
+                <p class="text-white/70 text-sm">Cognitive bandwidth</p>
+                <p class="text-2xl font-semibold">78%</p>
+              </div>
+              <div class="flex items-center gap-2 text-emerald-300 text-sm font-semibold">
+                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 12l4.5-4.5L13 12l6.5-6" />
+                </svg>
+                +12%
+              </div>
+            </div>
+            <div class="rounded-2xl border border-white/10 p-4">
+              <div class="flex items-center justify-between text-sm text-white/60">
+                <span>Real-time data mesh</span>
+                <span>Load 64%</span>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-white/10">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400" style="width: 64%"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-white/10 p-4">
+              <div class="flex items-center justify-between text-sm text-white/60">
+                <span>Reasoning clusters</span>
+                <span>Load 92%</span>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-white/10">
+                <div class="h-full rounded-full bg-gradient-to-r from-violet-400 to-fuchsia-400" style="width: 92%"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-white/10 p-4">
+              <div class="flex items-center justify-between text-sm text-white/60">
+                <span>Experience layer</span>
+                <span>Load 48%</span>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-white/10">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-300 to-blue-500" style="width: 48%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const hero = document.querySelector('.hero');
+    const stats = document.querySelectorAll('.stat-card');
+
+    window.addEventListener('mousemove', (event) => {
+      const { innerWidth, innerHeight } = window;
+      const x = (event.clientX / innerWidth - 0.5) * 12;
+      const y = (event.clientY / innerHeight - 0.5) * 12;
+      hero.style.transform = `perspective(1200px) rotateX(${y}deg) rotateY(${x}deg)`;
+    });
+
+    stats.forEach((card) => {
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        card.style.setProperty('--x', `${x}px`);
+        card.style.setProperty('--y', `${y}px`);
+        card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(94,234,212,0.25), transparent 60%)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.background = 'transparent';
+      });
+    });
+  </script>
+</body>
+</html>

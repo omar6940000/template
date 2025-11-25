@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Vivid Spaces</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Fonts */
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-sans { font-family: 'Montserrat', sans-serif; }
+
+        /* Custom Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        
+        /* Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0f766e;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #115e59;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased selection:bg-teal-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-3xl font-bold text-teal-800 tracking-tighter">
+                        VIVID<span class="text-orange-500">.</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-teal-600 font-medium transition-colors">Home</a>
+                    <a href="about.html" class="text-teal-600 font-bold transition-colors">About</a>
+                    <a href="services.html" class="text-gray-600 hover:text-teal-600 font-medium transition-colors">Services</a>
+                    <a href="index.html#portfolio" class="text-gray-600 hover:text-teal-600 font-medium transition-colors">Portfolio</a>
+                    <a href="index.html#contact" class="px-6 py-2 rounded-full bg-teal-700 text-white hover:bg-teal-800 transition-all transform hover:scale-105 shadow-lg">Start Project</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="mobile-menu-button text-gray-600 hover:text-teal-600 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
+            <a href="index.html" class="block py-3 px-4 text-sm hover:bg-teal-50 text-gray-700">Home</a>
+            <a href="about.html" class="block py-3 px-4 text-sm bg-teal-50 text-teal-700 font-bold">About</a>
+            <a href="services.html" class="block py-3 px-4 text-sm hover:bg-teal-50 text-gray-700">Services</a>
+            <a href="index.html#portfolio" class="block py-3 px-4 text-sm hover:bg-teal-50 text-gray-700">Portfolio</a>
+            <a href="index.html#contact" class="block py-3 px-4 text-sm bg-teal-700 text-white">Start Project</a>
+        </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="relative h-[60vh] flex items-center justify-center overflow-hidden bg-stone-100">
+        <div class="absolute top-0 left-0 w-full h-full z-0">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop" alt="Studio Environment" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-100/50 to-stone-100"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4 animate-fade-in-up">
+            <span class="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold tracking-wide mb-4 uppercase">Est. 2012</span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-gray-900 leading-tight mb-6">
+                We Are Vivid Spaces
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+                A collective of architects, designers, and dreamers dedicated to the art of living well.
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2 reveal">
+                    <h3 class="text-teal-600 font-bold uppercase tracking-widest mb-2 text-sm">Our Story</h3>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-6">From Humble Beginnings to Design Excellence</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Vivid Spaces began in a small garage studio in 2012, founded by Sarah Jenkins with a simple laptop and a boundless passion for textiles. Frustrated by the disconnect between high-end design and livable comfort, she set out to bridge the gap.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Over the last decade, we have grown into a multi-disciplinary team handling projects across the globe. Yet, our core philosophy remains unchanged: we don't just fill rooms; we curate experiences. Every texture, light fixture, and color choice is intentional.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div>
+                            <h4 class="font-bold text-2xl text-orange-500 font-serif">2012</h4>
+                            <p class="text-sm text-gray-500">Studio Founded</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-2xl text-orange-500 font-serif">2018</h4>
+                            <p class="text-sm text-gray-500">Opened NY Office</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-2xl text-orange-500 font-serif">2021</h4>
+                            <p class="text-sm text-gray-500">AD100 Award</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-2xl text-orange-500 font-serif">2023</h4>
+                            <p class="text-sm text-gray-500">Sustainable Future Initiative</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=800&auto=format&fit=crop" alt="Sketching" class="rounded-2xl shadow-lg w-full h-64 object-cover mt-12">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&auto=format&fit=crop" alt="Material Selection" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                    </div>
+                    <div class="absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-teal-50/50 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="py-24 bg-teal-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl font-bold mb-4">Our Core Values</h2>
+                <p class="text-teal-200 max-w-2xl mx-auto">The principles that guide every sketch, selection, and installation.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center reveal">
+                    <div class="w-20 h-20 mx-auto bg-white/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Client-Centric</h3>
+                    <p class="text-gray-300 leading-relaxed">We don't have a "signature style" that we force on you. Our signature is listening to you and interpreting your unique vision.</p>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 0.1s;">
+                    <div class="w-20 h-20 mx-auto bg-white/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Sustainability</h3>
+                    <p class="text-gray-300 leading-relaxed">We prioritize eco-friendly materials, energy-efficient designs, and ethical sourcing to minimize our environmental footprint.</p>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 0.2s;">
+                    <div class="w-20 h-20 mx-auto bg-white/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Integrity</h3>
+                    <p class="text-gray-300 leading-relaxed">Transparent pricing, honest timelines, and clear communication. We treat your budget and time with the utmost respect.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h3 class="text-teal-600 font-bold uppercase tracking-widest mb-2 text-sm">The Creatives</h3>
+                <h2 class="font-serif text-4xl font-bold text-gray-900">Meet The Team</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="group reveal">
+                    <div class="relative overflow-hidden rounded-xl mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop" alt="Sarah Jenkins" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900">Sarah Jenkins</h3>
+                    <p class="text-teal-600 text-sm font-bold uppercase">Founder & Lead Principal</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="group reveal" style="transition-delay: 0.1s;">
+                    <div class="relative overflow-hidden rounded-xl mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="David Chen" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900">David Chen</h3>
+                    <p class="text-teal-600 text-sm font-bold uppercase">Senior Architect</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="group reveal" style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden rounded-xl mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" alt="Elena Rodriguez" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900">Elena Rodriguez</h3>
+                    <p class="text-teal-600 text-sm font-bold uppercase">Interior Stylist</p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="group reveal" style="transition-delay: 0.3s;">
+                    <div class="relative overflow-hidden rounded-xl mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop" alt="Michael Ross" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900">Michael Ross</h3>
+                    <p class="text-teal-600 text-sm font-bold uppercase">Project Manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 text-center reveal">
+            <h2 class="font-serif text-4xl font-bold text-gray-900 mb-6">Join Our Journey</h2>
+            <p class="text-xl text-gray-600 mb-10">Whether you are looking to design your dream home or looking to join our creative team, we'd love to hear from you.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="px-8 py-4 rounded-full bg-teal-700 text-white font-bold hover:bg-teal-800 transition-all shadow-lg hover:shadow-xl">Work With Us</a>
+                <a href="#" class="px-8 py-4 rounded-full bg-white text-gray-700 font-bold border border-gray-200 hover:bg-gray-50 transition-all shadow-sm">Careers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <a href="index.html" class="font-serif text-2xl font-bold text-white">VIVID<span class="text-orange-500">.</span></a>
+                <p class="text-gray-500 text-sm mt-2">© 2023 Vivid Spaces. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.querySelector('button.mobile-menu-button');
+        const menu = document.querySelector('.mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.add('py-0');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('py-0');
+            }
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>

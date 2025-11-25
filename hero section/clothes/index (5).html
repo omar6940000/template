@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - Premium Fashion Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .pulse-button {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+        }
+        
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/seed/fashion/1920/1080') center/cover;
+            transform: translateZ(-1px) scale(1.1);
+        }
+        
+        .overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(102, 126, 234, 0.3) 100%);
+        }
+        
+        .notification {
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .size-option {
+            transition: all 0.2s ease;
+        }
+        
+        .size-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .size-option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold playfair text-gradient">LUXE</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">New Arrivals</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">Collections</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">Sale</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition">About</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative">
+                        <i class="fas fa-search text-gray-700 hover:text-purple-600 transition"></i>
+                    </button>
+                    <button class="relative">
+                        <i class="fas fa-heart text-gray-700 hover:text-purple-600 transition"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button class="relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-gray-700 hover:text-purple-600 transition"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-purple-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="parallax-bg"></div>
+        <div class="overlay absolute inset-0"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full floating"></div>
+        <div class="absolute bottom-20 right-10 w-32 h-32 bg-white/10 rounded-full floating" style="animation-delay: 2s;"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 bg-white/10 rounded-full floating" style="animation-delay: 4s;"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-white slide-in-left">
+                    <div class="inline-block mb-4">
+                        <span class="bg-white/20 backdrop-blur px-4 py-2 rounded-full text-sm shimmer">
+                            <i class="fas fa-fire mr-2"></i>Limited Edition Collection
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-bold playfair mb-6">
+                        Define Your
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-400">
+                            Style Statement
+                        </span>
+                    </h1>
+                    
+                    <p class="text-xl mb-8 text-gray-200 fade-in-up">
+                        Discover our curated collection of premium fashion pieces that blend contemporary design with timeless elegance. Elevate your wardrobe with exclusive designs crafted for the modern individual.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-8 fade-in-up">
+                        <button onclick="scrollToProducts()" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-semibold hover:shadow-2xl transform hover:scale-105 transition pulse-button">
+                            Shop Now
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition">
+                            View Lookbook
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-8 text-sm fade-in-up">
+                        <div class="flex items-center">
+                            <i class="fas fa-truck mr-2"></i>
+                            <span>Free Shipping</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            <span>Secure Payment</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-undo mr-2"></i>
+                            <span>Easy Returns</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Product Showcase -->
+                <div class="slide-in-right">
+                    <div class="relative">
+                        <div class="bg-white/10 backdrop-blur rounded-3xl p-8">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="product-card bg-white rounded-2xl overflow-hidden" onclick="selectProduct(this, 'Elegant Dress', 299)">
+                                    <div class="relative">
+                                        <img src="https://picsum.photos/seed/dress1/300/400" alt="Product" class="w-full h-48 object-cover">
+                                        <span class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs">-30%</span>
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="font-semibold">Elegant Dress</h3>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span class="text-purple-600 font-bold">$299</span>
+                                            <span class="text-gray-400 line-through">$429</span>
+                                        </div>
+                                        <div class="flex gap-1 mt-2">
+                                            <span class="w-4 h-4 bg-black rounded-full"></span>
+                                            <span class="w-4 h-4 bg-red-500 rounded-full"></span>
+                                            <span class="w-4 h-4 bg-blue-500 rounded-full"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="product-card bg-white rounded-2xl overflow-hidden" onclick="selectProduct(this, 'Designer Jacket', 459)">
+                                    <div class="relative">
+                                        <img src="https://picsum.photos/seed/jacket1/300/400" alt="Product" class="w-full h-48 object-cover">
+                                        <span class="absolute top-2 right-2 bg-green-500 text-white px-2 py-1 rounded-full text-xs">New</span>
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="font-semibold">Designer Jacket</h3>
+                                        <span class="text-purple-600 font-bold">$459</span>
+                                        <div class="flex gap-1 mt-2">
+                                            <span class="w-4 h-4 bg-gray-800 rounded-full"></span>
+                                            <span class="w-4 h-4 bg-brown-600 rounded-full"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="product-card bg-white rounded-2xl overflow-hidden" onclick="selectProduct(this, 'Luxury Handbag', 189)">
+                                    <div class="relative">
+                                        <img src="https://picsum.photos/seed/bag1/300/400" alt="Product" class="w-full h-48 object-cover">
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="font-semibold">Luxury Handbag</h3>
+                                        <span class="text-purple-600 font-bold">$189</span>
+                                        <div class="flex gap-1 mt-2">
+                                            <span class="w-4 h-4 bg-pink-400 rounded-full"></span>
+                                            <span class="w-4 h-4 bg-yellow-600 rounded-full"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="product-card bg-white rounded-2xl overflow-hidden" onclick="selectProduct(this, 'Premium Watch', 899)">
+                                    <div class="relative">
+                                        <img src="https://picsum.photos/seed/watch1/300/400" alt="Product" class="w-full h-48 object-cover">
+                                        <span class="absolute top-2 right-2 bg-purple-500 text-white px-2 py-1 rounded-full text-xs">Limited</span>
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="font-semibold">Premium Watch</h3>
+                                        <span class="text-purple-600 font-bold">$899</span>
+                                        <div class="flex gap-1 mt-2">
+                                            <span class="w-4 h-4 bg-gray-300 rounded-full"></span>
+                                            <span class="w-4 h-4 bg-yellow-400 rounded-full"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 bg-black/50 backdrop-blur z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <h2 class="text-3xl font-bold playfair" id="modalProductName">Product Name</h2>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <img id="modalProductImage" src="https://picsum.photos/seed/product/600/800" alt="Product" class="w-full rounded-2xl">
+                        </div>
+                        
+                        <div>
+                            <div class="mb-6">
+                                <span class="text-3xl font-bold text-purple-600" id="modalProductPrice">$299</span>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-6">
+                                Experience luxury and comfort with our premium collection. Each piece is carefully crafted with attention to detail and quality materials.
+                            </p>
+                            
+                            <div class="mb-6">
+                                <h3 class="font-semibold mb-3">Select Size</h3>
+                                <div class="flex gap-2">
+                                    <button class="size-option border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-purple-600" onclick="selectSize(this, 'XS')">XS</button>
+                                    <button class="size-option border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-purple-600" onclick="selectSize(this, 'S')">S</button>
+                                    <button class="size-option border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-purple-600" onclick="selectSize(this, 'M')">M</button>
+                                    <button class="size-option border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-purple-600" onclick="selectSize(this, 'L')">L</button>
+                                    <button class="size-option border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-purple-600" onclick="selectSize(this, 'XL')">XL</button>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h3 class="font-semibold mb-3">Color Options</h3>
+                                <div class="flex gap-2">
+                                    <button class="w-10 h-10 bg-black rounded-full border-2 border-gray-300 hover:border-purple-600"></button>
+                                    <button class="w-10 h-10 bg-white rounded-full border-2 border-gray-300 hover:border-purple-600"></button>
+                                    <button class="w-10 h-10 bg-red-500 rounded-full border-2 border-gray-300 hover:border-purple-600"></button>
+                                    <button class="w-10 h-10 bg-blue-500 rounded-full border-2 border-gray-300 hover:border-purple-600"></button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <button onclick="addToCart()" class="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-full font-semibold hover:shadow-xl transform hover:scale-105 transition">
+                                    <i class="fas fa-shopping-bag mr-2"></i>Add to Cart
+                                </button>
+                                <button class="border-2 border-gray-300 px-6 py-3 rounded-full hover:border-purple-600 transition">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="mt-8 pt-8 border-t">
+                                <div class="flex items-center gap-4 text-sm text-gray-600">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-truck mr-2 text-purple-600"></i>
+                                        Free Delivery
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-shield-alt mr-2 text-purple-600"></i>
+                                        Secure Payment
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-undo mr-2 text-purple-600"></i>
+                                        30 Days Return
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification fixed top-20 right-4 bg-white rounded-lg shadow-2xl p-4 z-50 max-w-sm">
+        <div class="flex items-center gap-3">
+            <div class="bg-green-100 rounded-full p-3">
+                <i class="fas fa-check text-green-600"></i>
+            </div>
+            <div>
+                <h4 class="font-semibold">Added to Cart!</h4>
+                <p class="text-sm text-gray-600" id="notificationText">Product has been added to your cart</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cartCount = 0;
+        let selectedProduct = null;
+        let selectedSize = null;
+
+        function scrollToProducts() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        function selectProduct(element, name, price) {
+            selectedProduct = { name, price };
+            document.getElementById('modalProductName').textContent = name;
+            document.getElementById('modalProductPrice').textContent = `$${price}`;
+            document.getElementById('quickViewModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            selectedSize = null;
+            document.querySelectorAll('.size-option').forEach(btn => btn.classList.remove('selected'));
+        }
+
+        function selectSize(element, size) {
+            document.querySelectorAll('.size-option').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedSize = size;
+        }
+
+        function addToCart() {
+            if (!selectedSize) {
+                showNotification('Please select a size', 'warning');
+                return;
+            }
+            
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            const productName = document.getElementById('modalProductName').textContent;
+            showNotification(`${productName} (Size: ${selectedSize}) added to cart!`, 'success');
+            closeModal();
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            const icon = notification.querySelector('i');
+            const iconContainer = notification.querySelector('.bg-green-100');
+            
+            notificationText.textContent = message;
+            
+            if (type === 'warning') {
+                icon.className = 'fas fa-exclamation text-yellow-600';
+                iconContainer.className = 'bg-yellow-100 rounded-full p-3';
+            } else {
+                icon.className = 'fas fa-check text-green-600';
+                iconContainer.className = 'bg-green-100 rounded-full p-3';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function toggleCart() {
+            showNotification('Cart feature coming soon!', 'info');
+        }
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

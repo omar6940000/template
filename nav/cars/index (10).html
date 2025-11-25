@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoElite Motors - Premium Car Sales</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mega-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .mega-dropdown:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.open {
+            max-height: 2000px;
+        }
+        
+        .mobile-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .mobile-submenu.open {
+            max-height: 500px;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+        }
+        
+        .gold-accent {
+            color: #f59e0b;
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Top Bar -->
+    <div class="bg-slate-900 text-white py-3 px-4">
+        <div class="max-w-8xl mx-auto flex flex-wrap justify-between items-center text-sm lg:text-base">
+            <div class="flex items-center space-x-6">
+                <a href="#" class="flex items-center hover:text-amber-400 transition">
+                    <i class="fas fa-phone-alt mr-2 text-amber-500"></i>
+                    <span class="hidden sm:inline">1-800-AUTO-ELITE</span>
+                </a>
+                <a href="#" class="flex items-center hover:text-amber-400 transition">
+                    <i class="fas fa-envelope mr-2 text-amber-500"></i>
+                    <span class="hidden md:inline">sales@autoelite.com</span>
+                </a>
+                <a href="#" class="flex items-center hover:text-amber-400 transition">
+                    <i class="fas fa-map-marker-alt mr-2 text-amber-500"></i>
+                    <span class="hidden lg:inline">Find a Dealership</span>
+                </a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-amber-400 transition"><i class="fab fa-facebook-f text-lg"></i></a>
+                <a href="#" class="hover:text-amber-400 transition"><i class="fab fa-instagram text-lg"></i></a>
+                <a href="#" class="hover:text-amber-400 transition"><i class="fab fa-twitter text-lg"></i></a>
+                <a href="#" class="hover:text-amber-400 transition"><i class="fab fa-youtube text-lg"></i></a>
+                <span class="hidden lg:inline text-gray-400 mx-2">|</span>
+                <a href="#" class="hidden lg:flex items-center hover:text-amber-400 transition">
+                    <i class="fas fa-user mr-2"></i> Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="gradient-bg shadow-2xl sticky top-0 z-50">
+        <!-- Logo and Search Bar -->
+        <div class="max-w-8xl mx-auto px-4 py-6 lg:py-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-br from-amber-400 to-amber-600 p-3 lg:p-5 rounded-xl">
+                        <i class="fas fa-car-side text-slate-900 text-3xl lg:text-5xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white text-2xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight">
+                            AUTO<span class="gold-accent">ELITE</span>
+                        </h1>
+                        <p class="text-gray-400 text-xs lg:text-sm tracking-widest">PREMIUM MOTORS</p>
+                    </div>
+                </div>
+
+                <!-- Search Bar - Desktop -->
+                <div class="hidden lg:flex flex-1 max-w-2xl mx-8">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Search inventory by make, model, or keyword..." 
+                               class="w-full py-4 xl:py-5 px-6 pr-14 rounded-xl text-lg bg-slate-800 border-2 border-slate-700 text-white placeholder-gray-400 focus:border-amber-500 focus:outline-none transition">
+                        <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-amber-500 hover:bg-amber-600 text-slate-900 p-3 xl:p-4 rounded-lg transition">
+                            <i class="fas fa-search text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons - Desktop -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="#" class="flex items-center bg-slate-800 hover:bg-slate-700 text-white px-6 py-4 xl:py-5 rounded-xl text-lg font-semibold transition">
+                        <i class="fas fa-heart mr-3 text-red-500 text-xl"></i>
+                        Saved <span class="bg-red-500 text-white text-sm px-2 py-1 rounded-full ml-2">3</span>
+                    </a>
+                    <a href="#" class="pulse-btn flex items-center bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 px-8 py-4 xl:py-5 rounded-xl text-lg font-bold transition">
+                        <i class="fas fa-calculator mr-3 text-xl"></i>
+                        Get Pre-Approved
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white p-3 bg-slate-800 rounded-xl">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Menu Items -->
+        <div class="border-t border-slate-700 hidden lg:block">
+            <div class="max-w-8xl mx-auto px-4">
+                <div class="flex items-center justify-between">
+                    <ul class="flex items-center space-x-1 xl:space-x-2">
+                        <!-- Home -->
+                        <li>
+                            <a href="#" class="nav-link flex items-center text-white hover:text-amber-400 px-5 xl:px-6 py-6 xl:py-8 text-lg xl:text-xl font-semibold transition">
+                                <i class="fas fa-home mr-2"></i> Home
+                            </a>
+                        </li>
+
+                        <!-- New Cars Mega Menu -->
+                        <li class="mega-dropdown relative">
+                            <a href="#" class="nav-link flex items-center text-white hover:text-amber-400 px-5 xl:px-6 py-6 xl:py-8 text-lg xl:text-xl font-semibold transition">
+                                <i class="fas fa-car mr-2"></i> New Cars <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                            </a>
+                            <div class="mega-menu absolute left-0 top-full bg-white shadow-2xl rounded-b-2xl w-[900px] p-8 z-50">
+                                <div class="grid grid-cols-4 gap-8">
+                                    <div>
+                                        <h3 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b-2 border-amber-500">Body Type</h3>
+                                        <ul class="space-y-3">
+                                            <li><a href="#" class="flex items-center text-gray-700 hover:text-amber-600 text-base"><i class="fas fa-car-side mr-3 text-amber-500"></i> Sedans</a></li>
+                                            <li><a href="#" class="flex items-center text-gray-700 hover:text-amber-600 text-base"><i class="fas fa-truck-pickup mr-3 text-amber-500"></i> Trucks</a></li>
+                                            <li><a href="#" class="flex items-center text-gray-700 hover:text-amber-600 text-base"><i class="fas fa-shuttle-van mr-3 text-amber-500"></i> SUVs</a></li>
+                                            <li><a href="#" class="flex items-center text-gray-700 hover:text-amber-600 text-base"><i class="fas fa-car mr-3 text-amber-500"></i> Coupes</a></li>
+                                            <li><a href="#" class="flex items-center text-gray-700 hover:text-amber-600 text-base"><i class="fas fa-car-alt mr-3 text-amber-500"></i> Convertibles</a></li>
+                                            <li><a href="#" class="flex items-center text-gray-700 hover:text-amber-600 text-base"><i class="fas fa-bus mr-3 text-amber-500"></i> Vans</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b-2 border-amber-500">Popular Brands</h3>
+                                        <ul class="space-y-3">
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">BMW</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Mercedes-Benz</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Audi</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Lexus</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Porsche</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Tesla</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b-2 border-amber-500">Shop By Price</h3>
+                                        <ul class="space-y-3">
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Under $30,000</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">$30,000 - $50,000</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">$50,000 - $75,000</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">$75,000 - $100,000</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">$100,000+</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-5 text-white">
+                                        <h3 class="text-lg font-bold mb-3">🔥 Hot Deal</h3>
+                                        <p class="text-sm text-gray-300 mb-4">2024 BMW X5 M Sport</p>
+                                        <p class="text-2xl font-bold text-amber-400 mb-4">$62,995</p>
+                                        <a href="#" class="block text-center bg-amber-500 hover:bg-amber-600 text-slate-900 py-3 rounded-lg font-bold transition">View Deal</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Used Cars Mega Menu -->
+                        <li class="mega-dropdown relative">
+                            <a href="#" class="nav-link flex items-center text-white hover:text-amber-400 px-5 xl:px-6 py-6 xl:py-8 text-lg xl:text-xl font-semibold transition">
+                                <i class="fas fa-car-alt mr-2"></i> Used Cars <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                            </a>
+                            <div class="mega-menu absolute left-0 top-full bg-white shadow-2xl rounded-b-2xl w-[800px] p-8 z-50">
+                                <div class="grid grid-cols-3 gap-8">
+                                    <div>
+                                        <h3 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b-2 border-amber-500">Certified Pre-Owned</h3>
+                                        <ul class="space-y-3">
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">BMW Certified</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Mercedes Certified</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Audi Certified</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Lexus Certified</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">All CPO Vehicles</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b-2 border-amber-500">Shop By Mileage</h3>
+                                        <ul class="space-y-3">
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">Under 10,000 miles</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">10,000 - 30,000 miles</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">30,000 - 60,000 miles</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">60,000+ miles</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b-2 border-amber-500">Shop By Year</h3>
+                                        <ul class="space-y-3">
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">2024 Models</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">2023 Models</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">2022 Models</a></li>
+                                            <li><a href="#" class="text-gray-700 hover:text-amber-600 text-base">2021 & Older</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Electric Vehicles -->
+                        <li class="dropdown relative">
+                            <a href="#" class="nav-link flex items-center text-white hover:text-amber-400 px-5 xl:px-6 py-6 xl:py-8 text-lg xl:text-xl font-semibold transition">
+                                <i class="fas fa-bolt mr-2"></i> Electric <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                            </a>
+                            <div class="dropdown-menu absolute left-0 top-full bg-white shadow-2xl rounded-b-xl w-72 py-4 z-50">
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-charging-station mr-3 text-amber-500"></i> All Electric Vehicles
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-leaf mr-3 text-amber-500"></i> Hybrid Vehicles
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-plug mr-3 text-amber-500"></i> Plug-in Hybrids
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-map-marked-alt mr-3 text-amber-500"></i> EV Charging Map
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-dollar-sign mr-3 text-amber-500"></i> EV Incentives
+                                </a>
+                            </div>
+                        </li>
+
+                        <!-- Financing -->
+                        <li class="dropdown relative">
+                            <a href="#" class="nav-link flex items-center text-white hover:text-amber-400 px-5 xl:px-6 py-6 xl:py-8 text-lg xl:text-xl font-semibold transition">
+                                <i class="fas fa-hand-holding-usd mr-2"></i> Financing <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                            </a>
+                            <div class="dropdown-menu absolute left-0 top-full bg-white shadow-2xl rounded-b-xl w-72 py-4 z-50">
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-calculator mr-3 text-amber-500"></i> Payment Calculator
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-file-signature mr-3 text-amber-500"></i> Apply for Financing
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-percentage mr-3 text-amber-500"></i> Current Rates
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-shield-alt mr-3 text-amber-500"></i> Protection Plans
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-exchange-alt mr-3 text-amber-500"></i> Trade-In Value
+                                </a>
+                            </div>
+                        </li>
+
+                        <!-- Services -->
+                        <li class="dropdown relative">
+                            <a href="#" class="nav-link flex items-center text-white hover:text-amber-400 px-5 xl:px-6 py-6 xl:py-8 text-lg xl:text-xl font-semibold transition">
+                                <i class="fas fa-tools mr-2"></i> Services <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                            </a>
+                            <div class="dropdown-menu absolute left-0 top-full bg-white shadow-2xl rounded-b-xl w-72 py-4 z-50">
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-wrench mr-3 text-amber-500"></i> Service Center
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-calendar-check mr-3 text-amber-500"></i> Schedule Service
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-cogs mr-3 text-amber-500"></i> Parts & Accessories
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-car-crash mr-3 text-amber-500"></i> Body Shop
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-oil-can mr-3 text-amber-500"></i> Oil Change Specials
+                                </a>
+                            </div>
+                        </li>
+
+                        <!-- About -->
+                        <li class="dropdown relative">
+                            <a href="#" class="nav-link flex items-center text-white hover:text-amber-400 px-5 xl:px-6 py-6 xl:py-8 text-lg xl:text-xl font-semibold transition">
+                                <i class="fas fa-building mr-2"></i> About <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                            </a>
+                            <div class="dropdown-menu absolute right-0 top-full bg-white shadow-2xl rounded-b-xl w-72 py-4 z-50">
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-info-circle mr-3 text-amber-500"></i> About Us
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-map-marker-alt mr-3 text-amber-500"></i> Dealership Locations
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-users mr-3 text-amber-500"></i> Our Team
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-briefcase mr-3 text-amber-500"></i> Careers
+                                </a>
+                                <a href="#" class="flex items-center px-6 py-4 text-gray-700 hover:bg-amber-50 hover:text-amber-600 text-base">
+                                    <i class="fas fa-phone mr-3 text-amber-500"></i> Contact Us
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- Special Offers Badge -->
+                    <a href="#" class="flex items-center bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 xl:px-8 py-4 xl:py-5 rounded-xl text-lg xl:text-xl font-bold transition animate-pulse">
+                        <i class="fas fa-tag mr-3"></i> Special Offers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu lg:hidden bg-slate-800 border-t border-slate-700">
+            <!-- Mobile Search -->
+            <div class="p-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search vehicles..." 
+                           class="w-full py-4 px-5 pr-12 rounded-xl bg-slate-700 border border-slate-600 text-white placeholder-gray-400 focus:border-amber-500 focus:outline-none">
+                    <button class="absolute right-3 top-1/2 -translate-y-1/2 text-amber-500">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Items -->
+            <div class="px-4 pb-6">
+                <a href="#" class="flex items-center text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                    <i class="fas fa-home mr-4 text-amber-500 w-6"></i> Home
+                </a>
+                
+                <!-- New Cars Mobile -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                        <span><i class="fas fa-car mr-4 text-amber-500 w-6"></i> New Cars</span>
+                        <i class="fas fa-chevron-down text-amber-500 transition-transform"></i>
+                    </button>
+                    <div class="mobile-submenu bg-slate-900 rounded-xl mx-2 mt-1">
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Sedans</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Trucks</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">SUVs</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Coupes</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">View All New Cars</a>
+                    </div>
+                </div>
+
+                <!-- Used Cars Mobile -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                        <span><i class="fas fa-car-alt mr-4 text-amber-500 w-6"></i> Used Cars</span>
+                        <i class="fas fa-chevron-down text-amber-500 transition-transform"></i>
+                    </button>
+                    <div class="mobile-submenu bg-slate-900 rounded-xl mx-2 mt-1">
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Certified Pre-Owned</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Under $30,000</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Low Mileage</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">View All Used Cars</a>
+                    </div>
+                </div>
+
+                <!-- Electric Mobile -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                        <span><i class="fas fa-bolt mr-4 text-amber-500 w-6"></i> Electric</span>
+                        <i class="fas fa-chevron-down text-amber-500 transition-transform"></i>
+                    </button>
+                    <div class="mobile-submenu bg-slate-900 rounded-xl mx-2 mt-1">
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">All Electric</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Hybrid</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">EV Incentives</a>
+                    </div>
+                </div>
+
+                <!-- Financing Mobile -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                        <span><i class="fas fa-hand-holding-usd mr-4 text-amber-500 w-6"></i> Financing</span>
+                        <i class="fas fa-chevron-down text-amber-500 transition-transform"></i>
+                    </button>
+                    <div class="mobile-submenu bg-slate-900 rounded-xl mx-2 mt-1">
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Payment Calculator</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Apply for Financing</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Trade-In Value</a>
+                    </div>
+                </div>
+
+                <!-- Services Mobile -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                        <span><i class="fas fa-tools mr-4 text-amber-500 w-6"></i> Services</span>
+                        <i class="fas fa-chevron-down text-amber-500 transition-transform"></i>
+                    </button>
+                    <div class="mobile-submenu bg-slate-900 rounded-xl mx-2 mt-1">
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Service Center</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Schedule Service</a>
+                        <a href="#" class="block py-3 px-6 text-gray-300 hover:text-amber-400">Parts & Accessories</a>
+                    </div>
+                </div>
+
+                <a href="#" class="flex items-center text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                    <i class="fas fa-building mr-4 text-amber-500 w-6"></i> About Us
+                </a>
+
+                <a href="#" class="flex items-center text-white py-4 px-4 text-lg font-semibold hover:bg-slate-700 rounded-xl">
+                    <i class="fas fa-phone mr-4 text-amber-500 w-6"></i> Contact
+                </a>
+
+                <!-- Mobile CTA Buttons -->
+                <div class="mt-6 space-y-3">
+                    <a href="#" class="flex items-center justify-center bg-gradient-to-r from-amber-500 to-amber-600 text-slate-900 py-5 rounded-xl text-lg font-bold">
+                        <i class="fas fa-calculator mr-3"></i> Get Pre-Approved
+                    </a>
+                    <a href="#" class="flex items-center justify-center bg-red-500 text-white py-5 rounded-xl text-lg font-bold">
+                        <i class="fas fa-tag mr-3"></i> Special Offers
+                    </a>
+                    <a href="#" class="flex items-center justify-center bg-slate-700 text-white py-5 rounded-xl text-lg font-bold">
+                        <i class="fas fa-heart mr-3 text-red-500"></i> Saved Vehicles (3)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Content Area -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="bg-white rounded-3xl shadow-xl p-12 text-center">
+            <h2 class="text-4xl font-bold text-slate-900 mb-4">Welcome to AutoElite Motors</h2>
+            <p class="text-xl text-gray-600 mb-8">Your premium destination for luxury and performance vehicles</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 text-white">
+                    <i class="fas fa-car text-5xl text-amber-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">500+</h3>
+                    <p class="text-gray-400">Vehicles in Stock</p>
+                </div>
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 text-white">
+                    <i class="fas fa-award text-5xl text-amber-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">25 Years</h3>
+                    <p class="text-gray-400">Trusted Excellence</p>
+                </div>
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 text-white">
+                    <i class="fas fa-smile text-5xl text-amber-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">50,000+</h3>
+                    <p class="text-gray-400">Happy Customers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Mobile Dropdown Toggles
+        const mobileDropdowns = document.querySelectorAll('.mobile-dropdown');
+        
+        mobileDropdowns.forEach(dropdown => {
+            const btn = dropdown.querySelector('.mobile-dropdown-btn');
+            const submenu = dropdown.querySelector('.mobile-submenu');
+            const icon = btn.querySelector('.fa-chevron-down');
+            
+            btn.addEventListener('click', () => {
+                submenu.classList.toggle('open');
+                icon.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.remove('open');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            }
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-2xl');
+            } else {
+                nav.classList.remove('shadow-2xl');
+            }
+        });
+    </script>
+</body>
+</html>

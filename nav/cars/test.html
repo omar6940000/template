@@ -1,0 +1,1565 @@
+Below is a complete, self-contained example of a **very large, professional, responsive navigation bar** with dropdown / mega-menu behavior, suitable for a large car sales website.
+
+You can paste this into an `.html` file and open it in a browser. Customize colors, fonts, and menu labels as needed.
+
+---
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Large Car Sales Navigation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --brand-bg: #050814;
+      --brand-bg-alt: #12172b;
+      --brand-accent: #ffbf00;
+      --brand-accent-soft: rgba(255, 191, 0, 0.15);
+      --text-primary: #ffffff;
+      --text-muted: #b2b7c5;
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --danger: #ff4b4b;
+
+      --nav-height-desktop: 112px;  /* Very tall desktop navbar */
+      --nav-height-mobile: 80px;    /* Large mobile navbar */
+      --max-width-wrapper: 1400px;  /* Very wide container */
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: #050814;
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================
+       HEADER / NAV WRAPPER
+    ========================== */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at top left, #1b2440, #050814 55%);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .header-inner {
+      max-width: var(--max-width-wrapper);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: var(--nav-height-desktop);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    /* =========================
+       LOGO AREA
+    ========================== */
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 0 0 auto;
+      min-width: 240px;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 30%, #ffbf00, #f75f19);
+      box-shadow:
+        0 0 0 4px rgba(255, 191, 0, 0.2),
+        0 14px 30px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #050814;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       SEARCH BAR (DESKTOP)
+    ========================== */
+
+    .header-search {
+      flex: 1 1 auto;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 52px 16px 48px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(8, 12, 28, 0.92);
+      color: var(--text-primary);
+      font-size: 16px;
+      outline: none;
+      box-shadow: 0 6px 26px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon,
+    .search-submit {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-icon {
+      left: 16px;
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    .search-submit {
+      right: 8px;
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: var(--brand-accent);
+      border: none;
+      color: #050814;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 191, 0, 0.35);
+      transition: background var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .search-submit:hover {
+      background: #ffd54f;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(255, 191, 0, 0.5);
+    }
+
+    /* =========================
+       ACTION BUTTONS
+    ========================== */
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 0 0 auto;
+    }
+
+    .header-pill {
+      position: relative;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: rgba(10, 16, 40, 0.85);
+      backdrop-filter: blur(8px);
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .header-pill span.icon {
+      font-size: 16px;
+      opacity: 0.85;
+    }
+
+    .header-pill:hover {
+      background: rgba(24, 33, 74, 0.95);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .header-cta {
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffbf00, #ff6b00);
+      color: #050814;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      border: none;
+      cursor: pointer;
+      box-shadow:
+        0 0 0 3px rgba(255, 191, 0, 0.2),
+        0 16px 34px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition-med),
+        box-shadow var(--transition-med), filter var(--transition-med);
+    }
+
+    .header-cta span.icon {
+      font-size: 18px;
+    }
+
+    .header-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+      box-shadow:
+        0 0 0 3px rgba(255, 191, 0, 0.35),
+        0 20px 40px rgba(0, 0, 0, 1);
+    }
+
+    /* =========================
+       PRIMARY NAVBAR (DESKTOP)
+    ========================== */
+
+    .primary-nav {
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      background: rgba(5, 8, 20, 0.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width-wrapper);
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 64px; /* Large secondary nav */
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .nav-item {
+      position: relative;
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      gap: 8px;
+      cursor: pointer;
+      transition: background var(--transition-fast),
+        color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-link span.icon {
+      font-size: 18px;
+      opacity: 0.75;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      background: var(--brand-accent-soft);
+      color: var(--brand-accent);
+    }
+
+    .nav-link.has-dropdown::after {
+      content: "▾";
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    /* =========================
+       RIGHT SIDE SMALL STATS
+    ========================== */
+
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .nav-meta > div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-meta strong {
+      color: var(--brand-accent);
+      font-weight: 700;
+    }
+
+    /* =========================
+       DROPDOWN / MEGA MENU
+    ========================== */
+
+    .dropdown-panel {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 12px);
+      width: 880px; /* Extremely wide mega-menu */
+      max-width: min(100vw - 64px, 1000px);
+      padding: 24px 28px;
+      background: radial-gradient(circle at top left, #202744, #050814);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--transition-med),
+        transform var(--transition-med);
+      z-index: 999;
+    }
+
+    .nav-item:hover > .dropdown-panel {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dropdown-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1.8fr 1.5fr;
+      gap: 24px;
+    }
+
+    .dropdown-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .dropdown-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .dropdown-link small {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dropdown-link:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .dropdown-highlight {
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 191, 0, 0.16), rgba(5, 8, 20, 0.95));
+      border: 1px solid rgba(255, 191, 0, 0.3);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dropdown-highlight .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(5, 8, 20, 0.9);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--brand-accent);
+    }
+
+    .dropdown-highlight strong {
+      font-size: 15px;
+    }
+
+    .dropdown-highlight-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .dropdown-highlight-footer span.cta {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: var(--brand-accent);
+    }
+
+    .dropdown-featured {
+      border-radius: 18px;
+      background: radial-gradient(circle at 0 0, rgba(255, 191, 0, 0.3), rgba(5, 8, 20, 0.95));
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dropdown-featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dropdown-featured-header span.label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .dropdown-featured-header span.price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brand-accent);
+    }
+
+    .dropdown-featured-body {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .dropdown-featured-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dropdown-featured-footer span.tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(5, 8, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    /* =========================
+       MOBILE NAV
+    ========================== */
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .mobile-nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #1a2446, #040613 52%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-med), visibility var(--transition-med);
+      z-index: 998;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 360px;
+      max-width: 88vw;
+      background: rgba(3, 6, 18, 0.98);
+      backdrop-filter: blur(16px);
+      box-shadow: -18px 0 40px rgba(0, 0, 0, 0.95);
+      transform: translateX(100%);
+      transition: transform var(--transition-med);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-nav-header {
+      height: var(--nav-height-mobile);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mobile-nav-header .brand-name {
+      font-size: 20px;
+    }
+
+    .mobile-nav-close {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .mobile-nav-body {
+      padding: 18px 20px 32px;
+      overflow-y: auto;
+    }
+
+    .mobile-search {
+      margin-bottom: 22px;
+    }
+
+    .mobile-search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(8, 12, 28, 0.92);
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .mobile-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .mobile-menu-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .mobile-menu-button {
+      width: 100%;
+      background: none;
+      border: none;
+      color: inherit;
+      text-align: left;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      background: rgba(8, 12, 28, 0.96);
+    }
+
+    .mobile-menu-button span.left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-menu-button span.icon {
+      font-size: 20px;
+      opacity: 0.85;
+    }
+
+    .mobile-menu-icon-toggle {
+      font-size: 18px;
+      opacity: 0.7;
+    }
+
+    .mobile-submenu {
+      max-height: 0;
+      overflow: hidden;
+      background: rgba(10, 14, 30, 0.96);
+      transition: max-height var(--transition-med);
+    }
+
+    .mobile-submenu.open {
+      padding: 8px 0 10px;
+    }
+
+    .mobile-submenu a {
+      display: block;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mobile-submenu a span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mobile-submenu a:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+    }
+
+    .mobile-cta-area {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-cta-area button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .mobile-cta-secondary {
+      width: 100%;
+      border-radius: 999px;
+      padding: 11px 18px;
+      border: 1px solid var(--border-soft);
+      background: rgba(10, 16, 40, 0.85);
+      color: var(--text-muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .mobile-meta {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-meta strong {
+      color: var(--brand-accent);
+    }
+
+    /* =========================
+       RESPONSIVE BREAKPOINTS
+    ========================== */
+
+    @media (max-width: 1080px) {
+      .header-inner {
+        padding: 0 20px;
+        gap: 16px;
+      }
+
+      .nav-inner {
+        padding: 0 20px;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+
+      .brand-mark {
+        width: 60px;
+        height: 60px;
+      }
+
+      .search-input {
+        padding-left: 44px;
+      }
+
+      .dropdown-panel {
+        width: 760px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        height: var(--nav-height-mobile);
+      }
+
+      .header-search {
+        display: none;
+      }
+
+      .header-actions {
+        display: none;
+      }
+
+      .primary-nav {
+        display: none; /* Hide desktop nav */
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .brand-area {
+        min-width: 0;
+      }
+    }
+
+    /* When mobile nav is open */
+    body.nav-open {
+      overflow: hidden;
+    }
+
+    body.nav-open .mobile-nav-overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    body.nav-open .mobile-nav {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================
+       LARGE HEADER
+  ========================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- LOGO AREA -->
+      <div class="brand-area">
+        <div class="brand-mark">AX</div>
+        <div class="brand-text">
+          <div class="brand-name">AutoXchange</div>
+          <div class="brand-tagline">Premium Vehicle Marketplace</div>
+        </div>
+      </div>
+
+      <!-- SEARCH (DESKTOP) -->
+      <div class="header-search">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            class="search-input"
+            type="text"
+            placeholder="Search by make, model, keyword or stock ID..."
+          />
+          <button class="search-submit" type="button">Search</button>
+        </div>
+      </div>
+
+      <!-- ACTIONS (DESKTOP) -->
+      <div class="header-actions">
+        <button class="header-pill">
+          <span class="icon">⭐</span>
+          Saved
+        </button>
+        <button class="header-pill">
+          <span class="icon">🚗</span>
+          My Garage
+        </button>
+        <button class="header-cta">
+          <span class="icon">＋</span>
+          Sell Your Car
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button class="mobile-toggle" aria-label="Open navigation">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- PRIMARY NAV (DESKTOP) -->
+    <nav class="primary-nav" aria-label="Main navigation">
+      <div class="nav-inner">
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a href="#" class="nav-link active">
+              <span class="icon">🏠</span>
+              Home
+            </a>
+          </li>
+
+          <!-- BUY CARS - MEGA MENU -->
+          <li class="nav-item">
+            <button class="nav-link has-dropdown" type="button">
+              <span class="icon">🚘</span>
+              Buy Cars
+            </button>
+            <div class="dropdown-panel" aria-label="Buy cars submenu">
+              <div class="dropdown-grid">
+                <!-- Column 1: By Type -->
+                <div>
+                  <div class="dropdown-section-title">Browse by body style</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Sedans &amp; Saloons
+                        <small>Executive comfort and everyday practicality</small>
+                      </div>
+                      <span>2,845</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        SUVs &amp; Crossovers
+                        <small>Family-ready with commanding presence</small>
+                      </div>
+                      <span>5,112</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Coupes &amp; Sports
+                        <small>Performance-focused, driver-centric</small>
+                      </div>
+                      <span>934</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Electric &amp; Hybrid
+                        <small>Next-generation efficiency and tech</small>
+                      </div>
+                      <span>1,203</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Vans &amp; Pickups
+                        <small>Work-ready payload and towing capacity</small>
+                      </div>
+                      <span>642</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Column 2: By Budget / Condition -->
+                <div>
+                  <div class="dropdown-section-title">Filter by budget &amp; ownership</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Under $20,000
+                        <small>First-time buyers &amp; value seekers</small>
+                      </div>
+                      <span>3,187</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Certified Pre-Owned
+                        <small>Inspected, warranted, and guaranteed</small>
+                      </div>
+                      <span>1,759</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Nearly New (0–2 years)
+                        <small>Latest tech with minimal depreciation</small>
+                      </div>
+                      <span>987</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Ex-Demonstrator &amp; Fleet
+                        <small>Low miles, dealer-maintained history</small>
+                      </div>
+                      <span>432</span>
+                    </a>
+                  </div>
+
+                  <div class="dropdown-highlight" style="margin-top: 10px;">
+                    <span class="badge">
+                      ⚡ Instant Match
+                    </span>
+                    <strong>Build your perfect car in 30 seconds.</strong>
+                    <p>
+                      Answer a few questions and we’ll surface real, in-stock vehicles
+                      that match your lifestyle, payment, and preferences.
+                    </p>
+                    <div class="dropdown-highlight-footer">
+                      <span>Average time to first match: <strong>12 seconds</strong></span>
+                      <span class="cta">Get matched →</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Column 3: Featured -->
+                <div>
+                  <div class="dropdown-section-title">Featured inventory</div>
+                  <div class="dropdown-featured">
+                    <div class="dropdown-featured-header">
+                      <span class="label">Flagship of the week</span>
+                      <span class="price">From $699/mo</span>
+                    </div>
+                    <div class="dropdown-featured-body">
+                      2024 Lexus RX 500h F Sport Performance, fully loaded with
+                      premium tech, adaptive suspension, and full driver-assistance suite.
+                    </div>
+                    <div class="dropdown-featured-footer">
+                      <span>In stock at <strong>12 locations</strong></span>
+                      <span class="tag">Book 24h test drive</span>
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 12px; font-size: 11px; color: var(--text-muted);">
+                    Need something specific?
+                    <a href="#" style="color: var(--brand-accent); font-weight: 600;">Request a locate →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- SELL CARS - DROPDOWN -->
+          <li class="nav-item">
+            <button class="nav-link has-dropdown" type="button">
+              <span class="icon">💰</span>
+              Sell &amp; Trade
+            </button>
+            <div class="dropdown-panel" aria-label="Sell and trade submenu">
+              <div class="dropdown-grid">
+                <div>
+                  <div class="dropdown-section-title">Selling options</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Instant Online Offer
+                        <small>Bank-beating quotes in under 2 minutes</small>
+                      </div>
+                      <span>Get estimate →</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Concierge Sale
+                        <small>We photograph, market and negotiate for you</small>
+                      </div>
+                      <span>High return</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Trade-In at Appointment
+                        <small>Apply equity directly to your next purchase</small>
+                      </div>
+                      <span>Most popular</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="dropdown-section-title">Tools &amp; calculators</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Vehicle Valuation
+                        <small>Live market comparison for your VIN</small>
+                      </div>
+                      <span>Check value</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Equity &amp; Payoff Check
+                        <small>See what you owe and what you’ll net</small>
+                      </div>
+                      <span>Connect lender</span>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Upgrade Path
+                        <small>Compare costs across 3 upgrade scenarios</small>
+                      </div>
+                      <span>Visualize</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="dropdown-section-title">Why sell with AutoXchange?</div>
+                  <div class="dropdown-featured">
+                    <div class="dropdown-featured-body">
+                      <ul style="padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px;">
+                        <li>Same-day payment on qualifying vehicles.</li>
+                        <li>Zero obligation quotes and on-site inspections.</li>
+                        <li>Professional detailing and photography included on concierge listings.</li>
+                      </ul>
+                    </div>
+                    <div class="dropdown-featured-footer">
+                      <span>Rated <strong>4.9 / 5.0</strong> by 18,000+ sellers</span>
+                      <span class="tag">Start selling</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- FINANCE -->
+          <li class="nav-item">
+            <button class="nav-link has-dropdown" type="button">
+              <span class="icon">📊</span>
+              Finance
+            </button>
+            <div class="dropdown-panel" aria-label="Finance submenu">
+              <div class="dropdown-grid">
+                <div>
+                  <div class="dropdown-section-title">Finance programs</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Loan &amp; HP
+                        <small>Flexible terms across major lenders</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Lease &amp; PCP
+                        <small>Low monthly payments with future flexibility</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Business &amp; Fleet
+                        <small>Tax-efficient options for companies</small>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <div class="dropdown-section-title">Calculators &amp; tools</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Payment Calculator
+                        <small>Estimate your monthly investment</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Credit Pre-Approval
+                        <small>Soft search with no score impact</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Compare Offers
+                        <small>Side-by-side lender comparison</small>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <div class="dropdown-section-title">Guides &amp; support</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        First-time Buyer Guide
+                        <small>Everything you need, step-by-step</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Finance FAQs
+                        <small>Clear answers from our experts</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Speak to a Specialist
+                        <small>1:1 consultation by phone or video</small>
+                      </div>
+                      <span>Book slot</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- SERVICE & SUPPORT -->
+          <li class="nav-item">
+            <button class="nav-link has-dropdown" type="button">
+              <span class="icon">🛠️</span>
+              Service &amp; Support
+            </button>
+            <div class="dropdown-panel" aria-label="Service submenu">
+              <div class="dropdown-grid">
+                <div>
+                  <div class="dropdown-section-title">Ownership services</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Service &amp; Maintenance
+                        <small>Book manufacturer-approved servicing</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Protection Plans
+                        <small>Extended warranties, GAP, and tire/wheel</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Delivery &amp; Pickup
+                        <small>Nationwide delivery and valet service</small>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <div class="dropdown-section-title">Support</div>
+                  <div class="dropdown-links">
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Help Centre
+                        <small>Browse help articles and support topics</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Chat with an Expert
+                        <small>Live chat 7 days a week</small>
+                      </div>
+                    </a>
+                    <a href="#" class="dropdown-link">
+                      <div>
+                        Track Your Order
+                        <small>Real-time status and handover scheduling</small>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <div class="dropdown-section-title">Peace of mind</div>
+                  <div class="dropdown-featured">
+                    <div class="dropdown-featured-body">
+                      Every AutoXchange vehicle includes a <strong>multi-point inspection</strong>,
+                      <strong>7-day return window</strong>, and <strong>90-day warranty</strong> as standard.
+                    </div>
+                    <div class="dropdown-featured-footer">
+                      <span>View our inspection checklist</span>
+                      <span class="tag">Download PDF</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- REVIEWS -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="icon">⭐</span>
+              Reviews
+            </a>
+          </li>
+
+          <!-- ABOUT -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="icon">🏢</span>
+              About
+            </a>
+          </li>
+
+          <!-- CONTACT -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="icon">☎️</span>
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <!-- RIGHT SIDE META -->
+        <div class="nav-meta">
+          <div>
+            Inventory:
+            <strong>11,783</strong>
+          </div>
+          <div>
+            Stores:
+            <strong>27</strong>
+          </div>
+          <div>
+            Support:
+            <span>7d / week</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       MOBILE NAV OVERLAY
+  ========================== -->
+  <div class="mobile-nav-overlay"></div>
+  <aside class="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-header">
+      <div class="brand-name">AutoXchange</div>
+      <button class="mobile-nav-close" aria-label="Close navigation">×</button>
+    </div>
+    <div class="mobile-nav-body">
+      <div class="mobile-search">
+        <input
+          type="text"
+          class="mobile-search-input"
+          placeholder="Search vehicles..."
+        />
+      </div>
+
+      <ul class="mobile-menu">
+        <li class="mobile-menu-item">
+          <button class="mobile-menu-button" data-submenu="buy">
+            <span class="left">
+              <span class="icon">🚘</span>
+              Buy Cars
+            </span>
+            <span class="mobile-menu-icon-toggle">▾</span>
+          </button>
+          <div class="mobile-submenu" id="submenu-buy">
+            <a href="#">
+              Sedans &amp; Saloons
+              <span>Executive comfort &amp; city-ready</span>
+            </a>
+            <a href="#">
+              SUVs &amp; Crossovers
+              <span>Family-ready with extra space</span>
+            </a>
+            <a href="#">
+              Electric &amp; Hybrid
+              <span>Efficient, quiet, next-gen tech</span>
+            </a>
+            <a href="#">
+              Vans &amp; Pickups
+              <span>Work-ready payload and towing</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="mobile-menu-item">
+          <button class="mobile-menu-button" data-submenu="sell">
+            <span class="left">
+              <span class="icon">💰</span>
+              Sell &amp; Trade
+            </span>
+            <span class="mobile-menu-icon-toggle">▾</span>
+          </button>
+          <div class="mobile-submenu" id="submenu-sell">
+            <a href="#">
+              Instant Online Offer
+              <span>Get a price in under 2 minutes</span>
+            </a>
+            <a href="#">
+              Concierge Sale
+              <span>We handle everything for you</span>
+            </a>
+            <a href="#">
+              Trade-In Appointment
+              <span>Apply equity to your next car</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="mobile-menu-item">
+          <button class="mobile-menu-button" data-submenu="finance">
+            <span class="left">
+              <span class="icon">📊</span>
+              Finance
+            </span>
+            <span class="mobile-menu-icon-toggle">▾</span>
+          </button>
+          <div class="mobile-submenu" id="submenu-finance">
+            <a href="#">
+              Loan &amp; HP
+              <span>Classic finance options</span>
+            </a>
+            <a href="#">
+              Lease &amp; PCP
+              <span>Lower monthly payments</span>
+            </a>
+            <a href="#">
+              Payment Calculator
+              <span>Estimate your budget</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="mobile-menu-item">
+          <button class="mobile-menu-button" data-submenu="service">
+            <span class="left">
+              <span class="icon">🛠️</span>
+              Service &amp; Support
+            </span>
+            <span class="mobile-menu-icon-toggle">▾</span>
+          </button>
+          <div class="mobile-submenu" id="submenu-service">
+            <a href="#">
+              Service &amp; Maintenance
+              <span>Book your next visit</span>
+            </a>
+            <a href="#">
+              Protection Plans
+              <span>Warranty &amp; coverage options</span>
+            </a>
+            <a href="#">
+              Help Centre
+              <span>Browse FAQs and guides</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="mobile-menu-item">
+          <a class="mobile-menu-button" style="text-decoration: none;" href="#">
+            <span class="left">
+              <span class="icon">⭐</span>
+              Reviews
+            </span>
+          </a>
+        </li>
+
+        <li class="mobile-menu-item">
+          <a class="mobile-menu-button" style="text-decoration: none;" href="#">
+            <span class="left">
+              <span class="icon">🏢</span>
+              About
+            </span>
+          </a>
+        </li>
+
+        <li class="mobile-menu-item">
+          <a class="mobile-menu-button" style="text-decoration: none;" href="#">
+            <span class="left">
+              <span class="icon">☎️</span>
+              Contact
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="mobile-cta-area">
+        <button class="header-cta">
+          <span class="icon">＋</span>
+          Sell Your Car
+        </button>
+        <button class="mobile-cta-secondary">
+          <span class="icon">⭐</span>
+          View Saved &amp; Garage
+        </button>
+      </div>
+
+      <div class="mobile-meta">
+        <div>Inventory available: <strong>11,783 vehicles</strong></div>
+        <div>Showrooms: <strong>27 nationwide</strong></div>
+        <div>Customer support: 7 days a week</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================
+       PAGE CONTENT (DEMO)
+  ========================== -->
+  <main style="max-width: var(--max-width-wrapper); margin: 40px auto; padding: 0 32px; color: #d4d7e5;">
+    <h1 style="font-size: 34px; margin-bottom: 12px;">Welcome to AutoXchange</h1>
+    <p style="max-width: 640px; line-height: 1.7;">
+      Scroll to see that the navigation remains sticky, and resize the window to explore the full
+      desktop mega-menu experience and the mobile slide-out navigation.
+    </p>
+    <div style="height: 1200px;"></div>
+  </main>
+
+  <script>
+    // =========================
+    // MOBILE NAV TOGGLE
+    // =========================
+    const body = document.body;
+    const mobileToggle = document.querySelector(".mobile-toggle");
+    const mobileNavClose = document.querySelector(".mobile-nav-close");
+    const mobileOverlay = document.querySelector(".mobile-nav-overlay");
+
+    function openMobileNav() {
+      body.classList.add("nav-open");
+    }
+
+    function closeMobileNav() {
+      body.classList.remove("nav-open");
+      // Close all submenus
+      document
+        .querySelectorAll(".mobile-submenu")
+        .forEach((menu) => {
+          menu.style.maxHeight = null;
+          menu.classList.remove("open");
+        });
+    }
+
+    mobileToggle?.addEventListener("click", openMobileNav);
+    mobileNavClose?.addEventListener("click", closeMobileNav);
+    mobileOverlay?.addEventListener("click", closeMobileNav);
+
+    // Close mobile nav on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMobileNav();
+    });
+
+    // =========================
+    // MOBILE SUBMENU ACCORDIONS
+    // =========================
+    const submenuButtons = document.querySelectorAll(".mobile-menu-button[data-submenu]");
+
+    submenuButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const submenuId = button.getAttribute("data-submenu");
+        const submenu = document.getElementById("submenu-" + submenuId);
+
+        if (!submenu) return;
+
+        const isOpen = submenu.classList.contains("open");
+
+        // Close all other submenus
+        document.querySelectorAll(".mobile-submenu").forEach((menu) => {
+          if (menu !== submenu) {
+            menu.style.maxHeight = null;
+            menu.classList.remove("open");
+          }
+        });
+
+        if (isOpen) {
+          submenu.style.maxHeight = null;
+          submenu.classList.remove("open");
+        } else {
+          submenu.classList.add("open");
+          submenu.style.maxHeight = submenu.scrollHeight + "px";
+        }
+      });
+    });
+
+    // =========================
+    // DESKTOP DROPDOWN ACCESSIBILITY
+    // Show on focus as well as hover for keyboard users
+    // =========================
+    const desktopDropdownTriggers = document.querySelectorAll(
+      ".primary-nav .nav-item > .nav-link.has-dropdown"
+    );
+
+    desktopDropdownTriggers.forEach((trigger) => {
+      const parentItem = trigger.parentElement;
+      const panel = parentItem.querySelector(".dropdown-panel");
+
+      // Show panel on focus
+      trigger.addEventListener("focus", () => {
+        if (panel) {
+          panel.style.display = "block";
+          requestAnimationFrame(() => {
+            panel.style.opacity = "1";
+            panel.style.transform = "translateY(0)";
+          });
+        }
+      });
+
+      // Hide panel when focus leaves the parent item
+      parentItem.addEventListener("focusout", (e) => {
+        if (!parentItem.contains(e.relatedTarget) && panel) {
+          panel.style.opacity = "0";
+          panel.style.transform = "translateY(10px)";
+          setTimeout(() => {
+            panel.style.display = "none";
+          }, 180);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```
+
+If you’d like, I can trim or simplify this for a lighter implementation, or adjust the styling (colors, fonts, height) to fit your existing brand.

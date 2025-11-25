@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Fashion - Premium Clothing Store</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a202c',
+                        secondary: '#4a5568',
+                        accent: '#e53e3e',
+                        gold: '#d69e2e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .nav-link:hover {
+            color: #d69e2e;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.show {
+            transform: translateX(0);
+        }
+        
+        .search-dropdown {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .search-dropdown.show {
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Top Banner -->
+    <div class="bg-primary text-white py-2 text-center text-sm">
+        Free shipping on orders over $75 | Easy returns | Customer service: 1-800-LUXE
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Row - Logo, Search, Account -->
+            <div class="flex items-center justify-between py-4 border-b border-gray-200">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-3xl font-bold text-primary">LUXE<span class="text-gold">FASHION</span></h1>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                    <input type="text" 
+                           placeholder="Search for brands, products..." 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent"
+                           id="searchInput">
+                    <button class="bg-gold hover:bg-yellow-600 text-white px-6 py-2 rounded-r-lg transition-colors" onclick="toggleSearch()">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <!-- Search Dropdown -->
+                    <div class="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg search-dropdown" id="searchDropdown">
+                        <div class="p-4">
+                            <h3 class="text-sm font-semibold text-gray-700 mb-2">Trending Searches</h3>
+                            <div class="space-y-2">
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold">Designer Handbags</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold">Summer Dresses</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold">Men's Suits</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold">Wedding Guest Outfits</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Account & Cart -->
+                <div class="flex items-center space-x-6">
+                    <div class="hidden md:flex items-center space-x-4">
+                        <a href="#" class="nav-link text-gray-700 hover:text-gold transition-colors font-medium">Sign In</a>
+                        <a href="#" class="nav-link text-gray-700 hover:text-gold transition-colors font-medium">Register</a>
+                    </div>
+                    <div class="relative">
+                        <button class="nav-link text-gray-700 hover:text-gold transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                            <span class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">2</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="py-4">
+                <div class="hidden lg:flex items-center space-x-8">
+                    <!-- Women Dropdown -->
+                    <div class="relative group">
+                        <button class="nav-link text-primary hover:text-gold transition-colors font-semibold text-lg py-2">
+                            WOMEN
+                            <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu absolute top-full left-0 w-80 bg-white border border-gray-200 rounded-lg shadow-xl p-6 group-hover:show">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-3">Categories</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Dresses</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Tops & Blouses</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Pants & Jeans</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Skirts</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Outerwear</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Activewear</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-3">Special Collections</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Designer Collection</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Work Wear</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Evening Wear</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Resort Collection</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Bridal</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="border-t border-gray-200 pt-4 mt-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500">Starting from $49</span>
+                                    <a href="#" class="bg-gold text-white px-4 py-2 rounded text-sm hover:bg-yellow-600 transition-colors">Shop All Women</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Men Dropdown -->
+                    <div class="relative group">
+                        <button class="nav-link text-primary hover:text-gold transition-colors font-semibold text-lg py-2">
+                            MEN
+                            <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu absolute top-full left-0 w-80 bg-white border border-gray-200 rounded-lg shadow-xl p-6 group-hover:show">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-3">Categories</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Suits</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Dress Shirts</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Casual Wear</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Pants & Chinos</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Outerwear</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Sportswear</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-3">Special Collections</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Business Professional</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Casual Friday</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Weekend Wear</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Formal Events</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Big & Tall</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="border-t border-gray-200 pt-4 mt-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500">Starting from $59</span>
+                                    <a href="#" class="bg-gold text-white px-4 py-2 rounded text-sm hover:bg-yellow-600 transition-colors">Shop All Men</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kids Dropdown -->
+                    <div class="relative group">
+                        <button class="nav-link text-primary hover:text-gold transition-colors font-semibold text-lg py-2">
+                            KIDS
+                            <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu absolute top-full left-0 w-72 bg-white border border-gray-200 rounded-lg shadow-xl p-6 group-hover:show">
+                            <div class="grid grid-cols-1 gap-4">
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-3">Age Groups</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Baby (0-24 months)</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Toddler (2-4 years)</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Little Kids (5-8 years)</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Big Kids (9-14 years)</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-3">Categories</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">School Uniforms</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Play Clothes</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Special Occasion</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-gold block">Sports & Activities</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="border-t border-gray-200 pt-4 mt-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500">Starting from $19</span>
+                                    <a href="#" class="bg-gold text-white px-4 py-2 rounded text-sm hover:bg-yellow-600 transition-colors">Shop All Kids</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Brands Dropdown -->
+                    <div class="relative group">
+                        <button class="nav-link text-primary hover:text-gold transition-colors font-semibold text-lg py-2">
+                            BRANDS
+                            <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu absolute top-full left-0 w-64 bg-white border border-gray-200 rounded-lg shadow-xl p-6 group-hover:show">
+                            <div class="space-y-3">
+                                <h3 class="font-semibold text-gray-900 mb-3">Designer Brands</h3>
+                                <a href="#" class="block text-gray-600 hover:text-gold">Chanel</a>
+                                <a href="#" class="block text-gray-600 hover:text-gold">Gucci</a>
+                                <a href="#" class="block text-gray-600 hover:text-gold">Prada</a>
+                                <a href="#" class="block text-gray-600 hover:text-gold">Louis Vuitton</a>
+                                <a href="#" class="block text-gray-600 hover:text-gold">Versace</a>
+                                <a href="#" class="block text-gray-600 hover:text-gold">Armani</a>
+                                <a href="#" class="block text-gray-600 hover:text-gold">Dolce & Gabbana</a>
+                            </div>
+                            <div class="border-t border-gray-200 pt-4 mt-4">
+                                <h3 class="font-semibold text-gray-900 mb-3">Popular Brands</h3>
+                                <div class="grid grid-cols-2 gap-2 text-sm">
+                                    <a href="#" class="text-gray-600 hover:text-gold">Nike</a>
+                                    <a href="#" class="text-gray-600 hover:text-gold">Adidas</a>
+                                    <a href="#" class="text-gray-600 hover:text-gold">Zara</a>
+                                    <a href="#" class="text-gray-600 hover:text-gold">H&M</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sale -->
+                    <a href="#" class="nav-link text-accent hover:text-red-700 transition-colors font-semibold text-lg py-2">SALE</a>
+                    
+                    <!-- New Arrivals -->
+                    <a href="#" class="nav-link text-primary hover:text-gold transition-colors font-semibold text-lg py-2">NEW ARRIVALS</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-gold focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 left-0 w-80 h-full bg-white shadow-xl z-50 lg:hidden" id="mobileMenu">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-primary">LUXE FASHION</h2>
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="mt-4 space-y-3">
+                    <a href="#" class="block text-gray-700 hover:text-gold font-medium">Sign In</a>
+                    <a href="#" class="block text-gray-700 hover:text-gold font-medium">Register</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Search -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex">
+                    <input type="text" placeholder="Search..." class="flex-1 px-3 py-2 border border-gray-300 rounded-l focus:outline-none focus:ring-2 focus:ring-gold">
+                    <button class="bg-gold text-white px-4 py-2 rounded-r">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation Items -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <div class="space-y-6">
+                    <div>
+                        <button onclick="toggleMobileDropdown('women')" class="flex items-center justify-between w-full text-left">
+                            <span class="text-lg font-semibold text-primary">WOMEN</span>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="women" class="hidden mt-3 pl-4 space-y-2">
+                            <a href="#" class="block text-gray-600">Dresses</a>
+                            <a href="#" class="block text-gray-600">Tops & Blouses</a>
+                            <a href="#" class="block text-gray-600">Pants & Jeans</a>
+                            <a href="#" class="block text-gray-600">Skirts</a>
+                            <a href="#" class="block text-gray-600">Outerwear</a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <button onclick="toggleMobileDropdown('men')" class="flex items-center justify-between w-full text-left">
+                            <span class="text-lg font-semibold text-primary">MEN</span>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="men" class="hidden mt-3 pl-4 space-y-2">
+                            <a href="#" class="block text-gray-600">Suits</a>
+                            <a href="#" class="block text-gray-600">Dress Shirts</a>
+                            <a href="#" class="block text-gray-600">Casual Wear</a>
+                            <a href="#" class="block text-gray-600">Pants & Chinos</a>
+                            <a href="#" class="block text-gray-600">Outerwear</a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <button onclick="toggleMobileDropdown('kids')" class="flex items-center justify-between w-full text-left">
+                            <span class="text-lg font-semibold text-primary">KIDS</span>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="kids" class="hidden mt-3 pl-4 space-y-2">
+                            <a href="#" class="block text-gray-600">Baby</a>
+                            <a href="#" class="block text-gray-600">Toddler</a>
+                            <a href="#" class="block text-gray-600">Little Kids</a>
+                            <a href="#" class="block text-gray-600">Big Kids</a>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="block text-lg font-semibold text-accent">SALE</a>
+                    <a href="#" class="block text-lg font-semibold text-primary">NEW ARRIVALS</a>
+                    
+                    <div>
+                        <button onclick="toggleMobileDropdown('brands')" class="flex items-center justify-between w-full text-left">
+                            <span class="text-lg font-semibold text-primary">BRANDS</span>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="brands" class="hidden mt-3 pl-4 space-y-2">
+                            <a href="#" class="block text-gray-600">Chanel</a>
+                            <a href="#" class="block text-gray-600">Gucci</a>
+                            <a href="#" class="block text-gray-600">Prada</a>
+                            <a href="#" class="block text-gray-600">Louis Vuitton</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content for demonstration -->
+    <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Welcome to Luxe Fashion</h2>
+            <p class="text-xl text-gray-600 mb-8">Discover premium clothing and accessories from world-renowned designers</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">Women's Collection</h3>
+                    <p class="text-gray-600">Elegant dresses, professional attire, and casual wear for every occasion.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">Men's Collection</h3>
+                    <p class="text-gray-600">Sophisticated suits, casual wear, and accessories for the modern gentleman.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">Kids Collection</h3>
+                    <p class="text-gray-600">Comfortable and stylish clothing for children of all ages.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dropdown functionality for desktop
+        const dropdownMenus = document.querySelectorAll('.relative.group');
+        
+        dropdownMenus.forEach(dropdown => {
+            const menu = dropdown.querySelector('.dropdown-menu');
+            const button = dropdown.querySelector('button');
+            
+            dropdown.addEventListener('mouseenter', () => {
+                menu.classList.add('show');
+            });
+            
+            dropdown.addEventListener('mouseleave', () => {
+                menu.classList.remove('show');
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('show');
+        }
+
+        // Mobile dropdown toggle
+        function toggleMobileDropdown(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('hidden');
+        }
+
+        // Search functionality
+        function toggleSearch() {
+            const searchDropdown = document.getElementById('searchDropdown');
+            searchDropdown.classList.toggle('show');
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            const searchDropdown = document.getElementById('searchDropdown');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (!e.target.closest('.relative') && !e.target.closest('#searchInput')) {
+                searchDropdown.classList.remove('show');
+            }
+            
+            if (!mobileMenu.contains(e.target) && !e.target.closest('.mobile-menu-button')) {
+                mobileMenu.classList.remove('show');
+            }
+        });
+
+        // Close mobile menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('mobileMenu').classList.remove('show');
+                document.getElementById('searchDropdown').classList.remove('show');
+            }
+        });
+
+        // Add mobile menu button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add mobile menu button event listener
+            const mobileButton = document.querySelector('.lg\\:hidden button');
+            if (mobileButton) {
+                mobileButton.classList.add('mobile-menu-button');
+                mobileButton.onclick = toggleMobileMenu;
+            }
+        });
+    </script>
+</body>
+</html>

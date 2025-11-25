@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE Fashion | Premium Clothing Store</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-slide {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+            position: absolute;
+            inset: 0;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide-content {
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.8s ease-out 0.3s;
+        }
+        .hero-slide.active .slide-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .progress-bar {
+            animation: progress 6s linear;
+        }
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="absolute top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="text-2xl font-playfair font-bold text-white tracking-wider">LUXE</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-white/90 hover:text-white transition font-medium text-sm tracking-wide">NEW ARRIVALS</a>
+                <a href="#" class="text-white/90 hover:text-white transition font-medium text-sm tracking-wide">WOMEN</a>
+                <a href="#" class="text-white/90 hover:text-white transition font-medium text-sm tracking-wide">MEN</a>
+                <a href="#" class="text-white/90 hover:text-white transition font-medium text-sm tracking-wide">COLLECTIONS</a>
+                <a href="#" class="text-white/90 hover:text-white transition font-medium text-sm tracking-wide">SALE</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="text-white hover:text-white/80 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+                <button class="text-white hover:text-white/80 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                </button>
+                <button class="text-white hover:text-white/80 transition relative">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span class="absolute -top-2 -right-2 bg-rose-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen overflow-hidden">
+        <!-- Slide 1 - Luxury Collection -->
+        <div class="hero-slide active" id="slide1">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80');">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+            </div>
+            <div class="relative h-full flex items-center">
+                <div class="max-w-7xl mx-auto px-6 w-full">
+                    <div class="slide-content max-w-2xl">
+                        <span class="inline-block px-4 py-1 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white/90 text-sm mb-6 tracking-widest">NEW COLLECTION 2024</span>
+                        <h1 class="font-playfair text-5xl md:text-7xl text-white font-bold mb-6 leading-tight">
+                            Elevate Your <br><span class="text-amber-400">Elegance</span>
+                        </h1>
+                        <p class="text-white/80 text-lg mb-8 leading-relaxed max-w-lg">
+                            Discover our exclusive collection of premium fashion pieces, crafted for those who appreciate timeless sophistication.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#" class="btn-primary bg-white text-gray-900 px-8 py-4 font-semibold tracking-wide hover:bg-amber-400 transition-all duration-300 rounded-none">
+                                SHOP COLLECTION
+                            </a>
+                            <a href="#" class="border-2 border-white text-white px-8 py-4 font-semibold tracking-wide hover:bg-white hover:text-gray-900 transition-all duration-300">
+                                EXPLORE MORE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 - Summer Vibes -->
+        <div class="hero-slide" id="slide2">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&q=80');">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+            </div>
+            <div class="relative h-full flex items-center justify-center text-center">
+                <div class="max-w-4xl mx-auto px-6">
+                    <div class="slide-content">
+                        <div class="flex items-center justify-center gap-2 mb-6">
+                            <span class="w-12 h-px bg-rose-400"></span>
+                            <span class="text-rose-400 text-sm tracking-[0.3em] uppercase">Summer Essentials</span>
+                            <span class="w-12 h-px bg-rose-400"></span>
+                        </div>
+                        <h1 class="font-playfair text-5xl md:text-8xl text-white font-bold mb-6">
+                            Feel The <span class="italic text-rose-400">Summer</span>
+                        </h1>
+                        <p class="text-white/80 text-xl mb-10 max-w-2xl mx-auto">
+                            Light fabrics, bold colors, and effortless style. Your perfect summer wardrobe awaits.
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a href="#" class="btn-primary bg-rose-500 text-white px-10 py-4 font-semibold tracking-wide hover:bg-rose-600 transition-all duration-300 rounded-full">
+                                DISCOVER NOW
+                            </a>
+                            <a href="#" class="border-2 border-white/50 text-white px-10 py-4 font-semibold tracking-wide hover:border-white hover:bg-white/10 transition-all duration-300 rounded-full">
+                                VIEW LOOKBOOK
+                            </a>
+                        </div>
+                        <div class="mt-12 flex justify-center gap-8">
+                            <div class="text-center">
+                                <span class="text-4xl font-bold text-white">50%</span>
+                                <p class="text-white/60 text-sm mt-1">OFF SELECTED</p>
+                            </div>
+                            <div class="w-px bg-white/30"></div>
+                            <div class="text-center">
+                                <span class="text-4xl font-bold text-white">FREE</span>
+                                <p class="text-white/60 text-sm mt-1">SHIPPING</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 - Premium Menswear -->
+        <div class="hero-slide" id="slide3">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1920&q=80');">
+                <div class="absolute inset-0 bg-gradient-to-l from-black/70 via-black/50 to-transparent"></div>
+            </div>
+            <div class="relative h-full flex items-center justify-end">
+                <div class="max-w-7xl mx-auto px-6 w-full">
+                    <div class="slide-content max-w-xl ml-auto text-right">
+                        <span class="inline-block px-6 py-2 bg-emerald-600 text-white text-sm mb-6 tracking-widest font-semibold">EXCLUSIVE</span>
+                        <h1 class="font-playfair text-5xl md:text-7xl text-white font-bold mb-6 leading-tight">
+                            Refined <br>Masculinity
+                        </h1>
+                        <p class="text-white/80 text-lg mb-8 leading-relaxed">
+                            Premium menswear collection designed for the modern gentleman. Impeccable tailoring meets contemporary style.
+                        </p>
+                        <div class="flex flex-wrap justify-end gap-4">
+                            <a href="#" class="btn-primary bg-emerald-600 text-white px-8 py-4 font-semibold tracking-wide hover:bg-emerald-700 transition-all duration-300">
+                                SHOP MEN'S
+                            </a>
+                            <a href="#" class="bg-white/10 backdrop-blur-sm border border-white/30 text-white px-8 py-4 font-semibold tracking-wide hover:bg-white/20 transition-all duration-300">
+                                NEW ARRIVALS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide Navigation Dots -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex items-center gap-3 z-20">
+            <button class="slide-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300 active" data-slide="0"></button>
+            <button class="slide-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300" data-slide="1"></button>
+            <button class="slide-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300" data-slide="2"></button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20 z-20">
+            <div class="progress-bar h-full bg-white" id="progressBar"></div>
+        </div>
+
+        <!-- Side Navigation Arrows -->
+        <button class="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 border-2 border-white/50 text-white flex items-center justify-center hover:bg-white hover:text-gray-900 transition-all duration-300 z-20" id="prevBtn">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <button class="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 border-2 border-white/50 text-white flex items-center justify-center hover:bg-white hover:text-gray-900 transition-all duration-300 z-20" id="nextBtn">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+        </button>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-24 right-6 flex flex-col items-center gap-2 text-white/60 z-20">
+            <span class="text-xs tracking-widest rotate-90 origin-center translate-y-8">SCROLL</span>
+            <div class="w-px h-16 bg-white/30 mt-8 relative overflow-hidden">
+                <div class="w-full h-1/3 bg-white absolute top-0 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <section class="bg-gray-900 py-6">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex items-center gap-3 text-white">
+                    <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-sm">Free Shipping</p>
+                        <p class="text-white/60 text-xs">On orders over $100</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-white">
+                    <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-sm">Easy Returns</p>
+                        <p class="text-white/60 text-xs">30-day return policy</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-white">
+                    <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-sm">Secure Payment</p>
+                        <p class="text-white/60 text-xs">100% secure checkout</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-white">
+                    <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-sm">24/7 Support</p>
+                        <p class="text-white/60 text-xs">Dedicated support team</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Hero Slider Functionality
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slide-dot');
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        let currentSlide = 0;
+        let slideInterval;
+        const intervalTime = 6000;
+
+        function showSlide(index) {
+            // Handle index bounds
+            if (index >= slides.length) index = 0;
+            if (index < 0) index = slides.length - 1;
+            
+            // Remove active class from all slides and dots
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active', 'bg-white'));
+            dots.forEach(dot => dot.classList.add('bg-white/50'));
+            
+            // Add active class to current slide and dot
+            slides[index].classList.add('active');
+            dots[index].classList.add('active', 'bg-white');
+            dots[index].classList.remove('bg-white/50');
+            
+            currentSlide = index;
+            
+            // Reset progress bar animation
+            progressBar.style.animation = 'none';
+            progressBar.offsetHeight; // Trigger reflow
+            progressBar.style.animation = `progress ${intervalTime}ms linear`;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, intervalTime);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetAutoSlide();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetAutoSlide();
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                resetAutoSlide();
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+                resetAutoSlide();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+                resetAutoSlide();
+            }
+        });
+
+        // Touch/Swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.querySelector('section').addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.querySelector('section').addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+                resetAutoSlide();
+            } else if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+                resetAutoSlide();
+            }
+        }
+
+        // Pause on hover
+        const heroSection = document.querySelector('section');
+        heroSection.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+            progressBar.style.animationPlayState = 'paused';
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+            progressBar.style.animationPlayState = 'running';
+            startAutoSlide();
+        });
+
+        // Initialize
+        showSlide(0);
+        startAutoSlide();
+    </script>
+</body>
+</html>

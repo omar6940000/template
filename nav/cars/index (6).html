@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPrime - Premium Car Sales</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for transitions and mega menu */
+        .mega-menu {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        
+        .group:hover .mega-menu {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Mobile menu transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 100vh;
+            opacity: 1;
+        }
+
+        /* Sub-menu for mobile */
+        .mobile-sub-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .mobile-sub-menu.open {
+            max-height: 1000px; /* Arbitrary large number */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- Navigation Container -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50 border-b border-gray-200">
+        
+        <!-- Top Utility Bar (Optional for large sites) -->
+        <div class="bg-slate-900 text-white text-xs py-2 hidden lg:block">
+            <div class="container mx-auto px-6 flex justify-between items-center">
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fas fa-map-marker-alt mr-1"></i> Find a Dealer</a>
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fas fa-phone mr-1"></i> Support: 1-800-555-AUTO</a>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-blue-400 transition">Saved Cars</a>
+                    <a href="#" class="hover:text-blue-400 transition">Sign In</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <div class="container mx-auto px-6 py-6">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center text-3xl font-extrabold text-slate-900 mr-12">
+                    <i class="fas fa-car-side text-blue-600 mr-3 text-4xl"></i>
+                    <span>Auto<span class="text-blue-600">Prime</span></span>
+                </a>
+
+                <!-- Desktop Menu Items -->
+                <div class="hidden lg:flex items-center space-x-10 h-full">
+                    
+                    <!-- New Cars Dropdown -->
+                    <div class="group h-full flex items-center">
+                        <button class="text-lg font-bold text-gray-800 hover:text-blue-600 transition flex items-center h-full border-b-4 border-transparent hover:border-blue-600 focus:outline-none pt-1">
+                            New Cars <i class="fas fa-chevron-down ml-2 text-sm transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        
+                        <!-- Mega Menu -->
+                        <div class="mega-menu absolute left-0 top-full w-full bg-white shadow-xl border-t border-gray-200 py-8 px-6">
+                            <div class="container mx-auto grid grid-cols-4 gap-8">
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm">Shop by Body Style</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">SUVs & Crossovers</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Sedans</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Trucks</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Coupes & Convertibles</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Vans & Minivans</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Wagons</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm">Popular Brands</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1"><i class="fas fa-star text-yellow-400 mr-2"></i>Toyota</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1"><i class="fas fa-star text-yellow-400 mr-2"></i>Ford</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1"><i class="fas fa-star text-yellow-400 mr-2"></i>Honda</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1"><i class="fas fa-star text-yellow-400 mr-2"></i>Chevrolet</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1"><i class="fas fa-star text-yellow-400 mr-2"></i>BMW</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1"><i class="fas fa-star text-yellow-400 mr-2"></i>Mercedes-Benz</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm">Electric & Hybrid</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">All Electric Vehicles</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Plug-in Hybrids</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Hybrids</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Fuel Cell</a></li>
+                                        <li><a href="#" class="text-blue-600 hover:text-blue-800 font-semibold block py-1 mt-2">Learn about EV Incentives &rarr;</a></li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-bold text-gray-900 mb-2">Featured New Arrival</h3>
+                                    <div class="aspect-video bg-gray-200 rounded mb-2 flex items-center justify-center text-gray-400">
+                                        <i class="fas fa-car text-4xl"></i>
+                                    </div>
+                                    <p class="font-bold text-lg">2024 Hyperion X</p>
+                                    <p class="text-gray-600 text-sm mb-3">Starting at $45,900</p>
+                                    <a href="#" class="block text-center bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Used Cars Dropdown -->
+                    <div class="group h-full flex items-center">
+                        <button class="text-lg font-bold text-gray-800 hover:text-blue-600 transition flex items-center h-full border-b-4 border-transparent hover:border-blue-600 focus:outline-none pt-1">
+                            Used Cars <i class="fas fa-chevron-down ml-2 text-sm transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        
+                        <!-- Mega Menu -->
+                        <div class="mega-menu absolute left-0 top-full w-full bg-white shadow-xl border-t border-gray-200 py-8 px-6">
+                            <div class="container mx-auto grid grid-cols-4 gap-8">
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm">Shop by Price</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Under $10,000</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">$10,000 - $15,000</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">$15,000 - $25,000</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">$25,000 - $50,000</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Over $50,000</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm">Shop by Type</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Certified Pre-Owned</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">One Owner</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Low Mileage</a></li>
+                                        <li><a href="#" class="text-gray-600 hover:text-blue-600 block py-1">Fuel Efficient</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-span-2 bg-blue-50 p-6 rounded-lg flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-xl text-gray-900 mb-2">Sell Your Car</h3>
+                                        <p class="text-gray-600 mb-4">Get an instant cash offer for your current vehicle in minutes.</p>
+                                        <a href="#" class="inline-block bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Get Your Offer</a>
+                                    </div>
+                                    <div class="text-blue-200 text-6xl">
+                                        <i class="fas fa-hand-holding-usd"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Links -->
+                    <a href="#" class="text-lg font-bold text-gray-800 hover:text-blue-600 transition h-full flex items-center border-b-4 border-transparent hover:border-blue-600 pt-1">Sell / Trade</a>
+                    <a href="#" class="text-lg font-bold text-gray-800 hover:text-blue-600 transition h-full flex items-center border-b-4 border-transparent hover:border-blue-600 pt-1">Finance</a>
+                    <a href="#" class="text-lg font-bold text-gray-800 hover:text-blue-600 transition h-full flex items-center border-b-4 border-transparent hover:border-blue-600 pt-1">Service & Parts</a>
+                </div>
+
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-6 lg:space-x-8">
+                    <div class="hidden md:flex relative">
+                        <input type="text" placeholder="Search Make, Model..." class="bg-gray-100 border-2 border-transparent focus:bg-white focus:border-blue-300 rounded-full py-3 px-6 pl-12 w-64 transition-all focus:w-80 outline-none text-base">
+                        <i class="fas fa-search absolute left-4 top-4 text-gray-400 text-lg"></i>
+                    </div>
+                    <a href="#" class="text-gray-600 hover:text-blue-600 text-2xl hidden lg:block p-2"><i class="far fa-heart"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600 text-2xl hidden lg:block p-2"><i class="far fa-user"></i></a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden text-gray-700 text-3xl focus:outline-none p-2">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="bg-white border-t border-gray-200 lg:hidden absolute w-full left-0 top-full shadow-2xl overflow-y-auto" style="max-height: 0;">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <!-- Mobile Search -->
+                <div class="relative">
+                    <input type="text" placeholder="Search cars..." class="w-full bg-gray-100 border border-gray-200 rounded-lg py-3 px-4 pl-10 outline-none focus:border-blue-500">
+                    <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                </div>
+
+                <!-- Mobile Links -->
+                <div class="space-y-2">
+                    <!-- New Cars Mobile Dropdown -->
+                    <div class="border-b border-gray-100 pb-2">
+                        <button onclick="toggleMobileSubmenu('new-cars-sub')" class="flex justify-between items-center w-full py-2 font-bold text-lg text-gray-800">
+                            New Cars <i class="fas fa-chevron-down text-sm text-gray-400 transition-transform" id="arrow-new-cars-sub"></i>
+                        </button>
+                        <div id="new-cars-sub" class="mobile-sub-menu pl-4 space-y-2">
+                            <a href="#" class="block py-2 text-gray-600">All New Inventory</a>
+                            <a href="#" class="block py-2 text-gray-600">SUVs</a>
+                            <a href="#" class="block py-2 text-gray-600">Trucks</a>
+                            <a href="#" class="block py-2 text-gray-600">Sedans</a>
+                            <a href="#" class="block py-2 text-gray-600">Electric & Hybrid</a>
+                        </div>
+                    </div>
+
+                    <!-- Used Cars Mobile Dropdown -->
+                    <div class="border-b border-gray-100 pb-2">
+                        <button onclick="toggleMobileSubmenu('used-cars-sub')" class="flex justify-between items-center w-full py-2 font-bold text-lg text-gray-800">
+                            Used Cars <i class="fas fa-chevron-down text-sm text-gray-400 transition-transform" id="arrow-used-cars-sub"></i>
+                        </button>
+                        <div id="used-cars-sub" class="mobile-sub-menu pl-4 space-y-2">
+                            <a href="#" class="block py-2 text-gray-600">All Used Inventory</a>
+                            <a href="#" class="block py-2 text-gray-600">Certified Pre-Owned</a>
+                            <a href="#" class="block py-2 text-gray-600">Under $15k</a>
+                            <a href="#" class="block py-2 text-gray-600">CarFax 1-Owner</a>
+                        </div>
+                    </div>
+
+                    <a href="#" class="block py-3 font-bold text-lg text-gray-800 border-b border-gray-100">Sell or Trade</a>
+                    <a href="#" class="block py-3 font-bold text-lg text-gray-800 border-b border-gray-100">Finance Center</a>
+                    <a href="#" class="block py-3 font-bold text-lg text-gray-800 border-b border-gray-100">Service & Parts</a>
+                    <a href="#" class="block py-3 font-bold text-lg text-gray-800 border-b border-gray-100">Research & Reviews</a>
+                </div>
+
+                <!-- Mobile Utilities -->
+                <div class="pt-4 space-y-3">
+                    <a href="#" class="flex items-center text-gray-700 py-2"><i class="fas fa-map-marker-alt w-8 text-center text-blue-600"></i> Find a Dealer</a>
+                    <a href="#" class="flex items-center text-gray-700 py-2"><i class="far fa-heart w-8 text-center text-blue-600"></i> Saved Cars</a>
+                    <a href="#" class="flex items-center text-gray-700 py-2"><i class="far fa-user w-8 text-center text-blue-600"></i> Sign In / Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Placeholder (To show nav content context) -->
+    <div class="relative pt-32 lg:pt-40 pb-12 bg-slate-900 min-h-screen">
+        <div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center"></div>
+        <div class="relative container mx-auto px-6 flex flex-col justify-center h-full pt-20">
+            <span class="text-blue-400 font-bold tracking-wider uppercase mb-2">Premium Selection</span>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">Find Your Dream <br>Car Today</h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl">Browse thousands of new and certified pre-owned vehicles from top dealers in your area.</p>
+            
+            <div class="bg-white p-4 rounded-lg shadow-lg max-w-4xl flex flex-col md:flex-row gap-4">
+                <select class="flex-1 bg-gray-100 border-transparent focus:border-blue-500 focus:bg-white focus:ring-0 rounded px-4 py-3">
+                    <option>All Makes</option>
+                    <option>Toyota</option>
+                    <option>BMW</option>
+                    <option>Ford</option>
+                </select>
+                <select class="flex-1 bg-gray-100 border-transparent focus:border-blue-500 focus:bg-white focus:ring-0 rounded px-4 py-3">
+                    <option>All Models</option>
+                </select>
+                <select class="flex-1 bg-gray-100 border-transparent focus:border-blue-500 focus:bg-white focus:ring-0 rounded px-4 py-3">
+                    <option>Max Price</option>
+                    <option>$20,000</option>
+                    <option>$40,000</option>
+                    <option>$60,000</option>
+                </select>
+                <button class="bg-blue-600 text-white font-bold py-3 px-8 rounded hover:bg-blue-700 transition">
+                    Search 12,405 Cars
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            if (mobileMenu.classList.contains('open')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Mobile Submenu Toggle
+        function toggleMobileSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const arrow = document.getElementById('arrow-' + id);
+            
+            submenu.classList.toggle('open');
+            if (submenu.classList.contains('open')) {
+                arrow.classList.add('rotate-180');
+            } else {
+                arrow.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
